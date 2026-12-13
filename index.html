@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research, Innovation &amp; Extension | Zamboanga State College of Marine Sciences and Technology</title>
+  <link rel="stylesheet" href="style.css"> 
+
+
+  <!-- Google Fonts: Merriweather (Traditional Academic Serif), Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+          },
+          colors: {
+            marine: {
+              950: '#001B3A',
+              900: '#002B5B', /* Deep Marine Navy */
+              800: '#00509D', /* Royal Ocean Blue */
+              700: '#006494',
+              600: '#0096C7', /* Aqua Teal */
+              500: '#0096C7', /* Aqua Teal */
+              100: '#E0F4FC',
+              50: '#F0F9FF',
+            },
+            gold: {
+              500: '#F4B400', /* Academic Gold */
+              600: '#D99B00',
+              100: '#FEF6D8',
+            }
+          }
+        }
+      }
+    }
+  </script> 
+</head>
+
+
+<body class="antialiased selection:bg-marine-800 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- ZSCMST MAIN UNIVERSITY HEADER                           -->
+  <!-- ===================================================================== -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 bg-marine-900 text-white border-b-4 border-gold-500 shadow-lg">
+
+      <!-- Main University Navigation Bar -->
+    <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex items-center justify-between h-24 gap-6">
+        <!-- ZSCMST University Identity -->
+        <a href="https://zscmst.edu.ph/" class="flex items-center gap-3.5 group shrink-0">
+          <img
+            src="https://zscmst.edu.ph/wp-content/uploads/2026/01/logo-1.png"
+            alt="ZSCMST Official Seal"
+            class="w-14 h-14 sm:w-16 sm:h-16 object-contain shrink-0"
+          />
+          <div>
+            <h1 class="font-academic font-bold text-white text-sm sm:text-base leading-tight group-hover:text-gold-500 transition-colors max-w-[270px] sm:max-w-[320px]">
+              Zamboanga State College of Marine Sciences and Technology
+            </h1>
+            <p class="text-[11px] uppercase tracking-widest text-marine-100 mt-0.5">
+              Center of Excellence for Fisheries
+            </p>
+          </div>
+        </a>
+
+        <!-- Main Website Navigation Links -->
+        <nav class="hidden xl:flex items-center justify-end flex-1 gap-1.5 2xl:gap-3" aria-label="Main University Navigation">
+          <a href="https://zscmst.edu.ph/" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            Home
+          </a>
+          <a href="https://zscmst.edu.ph/" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            History
+          </a>
+          <a href="https://zscmst.edu.ph/" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            Admission
+          </a>
+          <a href="https://zscmst.edu.ph/" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            Academics
+          </a>
+          <a href="https://zscmst.edu.ph/" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            Career Opportunities
+          </a>
+          <a href="#top" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-marine-800 border-b-2 border-gold-500">
+            Research
+          </a>
+          <a href="https://zscmst.edu.ph/" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            Procurement
+          </a>
+        </nav>
+
+        <!-- Mobile / Tablet Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" class="xl:hidden p-2.5 border border-white/25 text-white hover:bg-marine-800 focus:outline-none shrink-0">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-marine-950 border-t border-white/15 px-4 py-4 space-y-1">
+      <a href="https://zscmst.edu.ph/" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">Home</a>
+      <a href="https://zscmst.edu.ph/" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">History</a>
+      <a href="https://zscmst.edu.ph/" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">Admission</a>
+      <a href="https://zscmst.edu.ph/" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">Academics</a>
+      <a href="https://zscmst.edu.ph/" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">Career Opportunities</a>
+      <a href="#top" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-gold-500 bg-marine-900">Research</a>
+      <a href="https://zscmst.edu.ph/" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">Procurement</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!--                         HERO BANNER                                   -->
+  <!-- ===================================================================== -->
+  <main id="top" class="pt-[100px]">
+    <section class="relative overflow-hidden bg-marine-950 text-white border-b-4 border-marine-800">
+      <!-- Underwater Scuba Diver & Coral Reef Background -->
+      <img
+        src="assets/research_tab_bg.jpeg"
+        onerror="this.onerror=null;this.src='https://placehold.co/1920x850/002B5B/FFFFFF?text=Office+of+the+Vice+President+for+Research,+Innovation+and+Extension';"
+        alt="Scuba diver conducting coral reef research"
+        class="absolute inset-0 w-full h-full object-cover object-top"
+      />
+      <div class="absolute inset-0 hero-scuba-overlay"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 lg:pt-20 lg:pb-28">
+        <div class="max-w-2xl space-y-6">
+          <!-- ZSCMST & RIE Division Badges -->
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 bg-gold-500 text-marine-950 text-xs font-bold uppercase tracking-widest">
+              ZSCMST • RIE Division
+            </span>
+            <span class="px-3 py-1 bg-marine-900/90 border border-white/25 text-white text-xs font-semibold uppercase tracking-wider">
+              OVPREI
+            </span>
+          </div>
+
+          <h2 class="font-academic font-black text-3xl sm:text-4xl lg:text-[42px] leading-tight text-white">
+            Research, Innovation and Extension
+          </h2>
+
+          <p class="text-base sm:text-lg text-slate-100 leading-relaxed">
+            Advancing scientific inquiry, aquaculture innovation, peer-reviewed publication, and community extension programs across Zamboanga Peninsula.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#initiatives-section" class="inline-flex items-center gap-2 px-6 py-3.5 bg-gold-500 hover:bg-gold-600 text-marine-950 font-bold text-xs uppercase tracking-wider transition-colors">
+              <span>Explore Initiatives &amp; Projects</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="https://research.zscmst.edu.ph/currents/index.php/currents/index" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 bg-marine-900/90 hover:bg-marine-800 text-white border border-white/30 font-bold text-xs uppercase tracking-wider transition-colors">
+              <span>Currents Research Journal</span>
+              <i data-lucide="external-link" class="w-4 h-4 text-gold-500"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- OVERLAPPING 2-COLUMN MANDATE BAR (Mission & Vision Only)           -->
+    <!-- ===================================================================== -->
+    <section id="mission-vision" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 bg-white border border-slate-300 shadow-lg">
+        <!-- RIE Mission -->
+        <div class="p-7 sm:p-9 border-t-4 border-t-marine-500 border-b md:border-b-0 md:border-r border-slate-200">
+          <div class="flex items-center gap-3.5 mb-4">
+            <div class="w-11 h-11 bg-marine-900 text-gold-500 flex items-center justify-center shrink-0">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="block text-[11px] font-bold uppercase tracking-widest text-marine-600">Institutional Mandate</span>
+              <h3 class="font-academic font-bold text-xl text-marine-900">RIE Mission</h3>
+            </div>
+          </div>
+          <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+            To generate, develop, and disseminate cutting-edge, science-based knowledge and technologies in fisheries, marine sciences, maritime technology, and related fields that ensure food security, environmental stewardship, and inclusive socio-economic development.
+          </p>
+        </div>
+
+        <!-- RIE Vision -->
+        <div class="p-7 sm:p-9 border-t-4 border-gold-500">
+          <div class="flex items-center gap-3.5 mb-4">
+            <div class="w-11 h-11 bg-gold-500 text-marine-950 flex items-center justify-center shrink-0">
+              <i data-lucide="eye" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="block text-[11px] font-bold uppercase tracking-widest text-gold-600">Strategic Horizon</span>
+              <h3 class="font-academic font-bold text-xl text-marine-900">RIE Vision</h3>
+            </div>
+          </div>
+          <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+            A leading center of excellence in fisheries, marine sciences, and maritime technology research that drives innovation, sustainability, and community transformation in the blue economy.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- THREE-COLUMN RIE GATEWAY CARDS (Replaces Vague & Login-Walled Icons)-->
+    <!-- ===================================================================== -->
+    <section id="rie-gateways" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+      <div class="border-b-2 border-slate-200 pb-4 mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-marine-600">Research &amp; Academic Resources</span>
+        <h2 class="font-academic font-bold text-2xl sm:text-3xl text-marine-900 mt-1">Core RIE Portals &amp; Public Information</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Currents Research Journal (Clear Description + External Link) -->
+        <a href="https://research.zscmst.edu.ph/currents/index.php/currents/index" target="_blank" rel="noopener noreferrer" class="group bg-white border border-slate-300 border-t-4 border-t-gold-500 p-7 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 bg-marine-900 text-gold-500 flex items-center justify-center">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-gold-100 text-marine-950 text-[11px] font-bold uppercase tracking-wider">
+                <span>Vol. 5, No. 2</span>
+              </span>
+            </div>
+            <h3 class="font-academic font-bold text-lg text-marine-900 group-hover:text-marine-800">
+              Currents: ZSCMST Research Journal
+            </h3>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              The official peer-reviewed multidisciplinary research journal of ZSCMST, hosted on Open Journal Systems (OJS) for open-access scholarly articles.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-marine-800">
+            <span>Open Journal Portal</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </a>
+
+        <!-- Card 2: Our Team  -->
+        <div class="bg-white border border-slate-300 border-t-4 border-t-marine-900 p-7 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 bg-marine-800 text-white flex items-center justify-center">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <span class="px-2.5 py-1 bg-marine-50 text-marine-800 text-[11px] font-bold uppercase tracking-wider">
+                Public Directory
+              </span>
+            </div>
+            <h3 class="font-academic font-bold text-lg text-marine-900">
+              Our Team &amp; Division Leadership
+            </h3>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Led by the Vice President for Research, Innovation and Extension alongside the Directors of RPSO, Extension Services, and the Food Innovation Center.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200">
+            <a href="#offices-section" class="inline-flex items-center justify-between w-full text-xs font-bold uppercase tracking-wider text-marine-800 hover:text-marine-600">
+              <span>View Division Units</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3: Affiliations & Partner Agencies-->
+        <div class="bg-white border border-slate-300 border-t-4 border-t-marine-600 p-7 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 bg-marine-600 text-white flex items-center justify-center">
+                <i data-lucide="building-2" class="w-5 h-5"></i>
+              </div>
+              <span class="px-2.5 py-1 bg-marine-50 text-marine-800 text-[11px] font-bold uppercase tracking-wider">
+                Linkages
+              </span>
+            </div>
+            <h3 class="font-academic font-bold text-lg text-marine-900">
+              Institutional Affiliations &amp; Partners
+            </h3>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Active research and technology transfer collaborations with <strong>DOST–PCAARRD</strong>, <strong>DOST Region IX</strong>, <strong>CHED</strong>, <strong>DA–ACEF</strong>, and <strong>DTI Region IX</strong>.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200">
+            <a href="#funded-research-ledger" class="inline-flex items-center justify-between w-full text-xs font-bold uppercase tracking-wider text-marine-800 hover:text-marine-600">
+              <span>See Partner-Funded Grants</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- UNIFIED 3-COLUMN RIE OFFICES & CENTERS (Replaces Empty Subpages)   -->
+    <!-- ===================================================================== -->
+    <section id="offices-section" class="bg-white border-y border-slate-200 py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="border-b-2 border-slate-200 pb-4 mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-marine-600">Division Structure</span>
+          <h2 class="font-academic font-bold text-2xl sm:text-3xl text-marine-900 mt-1">RIE Offices &amp; Centers</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Research and Publication Services Office (RPSO) -->
+          <div class="bg-slate-50 border border-slate-300 border-l-4 border-l-marine-900 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-marine-800">RPSO</span>
+                <i data-lucide="flask-conical" class="w-5 h-5 text-marine-900"></i>
+              </div>
+              <h3 class="font-academic font-bold text-lg text-marine-900">
+                Research and Publication Services Office
+              </h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Oversees externally funded research grants, intellectual property and technology business management (IPTBM), and editorial operations of the <em>Currents</em> journal.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200">
+              <a href="#funded-research-ledger" class="text-xs font-bold uppercase tracking-wider text-marine-800 hover:text-marine-600 inline-flex items-center gap-1">
+                <span>View Ongoing &amp; Completed Projects</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Extension Services Office (ESO) -->
+          <div class="bg-slate-50 border border-slate-300 border-l-4 border-l-marine-600 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-marine-600">ESO</span>
+                <i data-lucide="sprout" class="w-5 h-5 text-marine-600"></i>
+              </div>
+              <h3 class="font-academic font-bold text-lg text-marine-900">
+                Extension Services Office
+              </h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Delivers science-based aquaculture workshops, coastal community livelihood training, and weekly public science broadcasts via <em>RIE Connect</em>.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200">
+              <a href="#initiatives-section" class="text-xs font-bold uppercase tracking-wider text-marine-800 hover:text-marine-600 inline-flex items-center gap-1">
+                <span>View Extension Initiatives</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Food Innovation Center (FIC) -->
+          <div class="bg-slate-50 border border-slate-300 border-l-4 border-l-gold-500 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-600">FIC</span>
+                <i data-lucide="utensils" class="w-5 h-5 text-gold-600"></i>
+              </div>
+              <h3 class="font-academic font-bold text-lg text-marine-900">
+                Zamboanga Peninsula Food Innovation Center
+              </h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                A collaborative DOST-IX and DTI-IX facility supporting post-harvest fisheries value-adding, food product prototyping, and MSME packaging development.
+              </p>
+            </div>
+           <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              
+
+              <a
+                href="https://www.facebook.com/zampenfic/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-bold uppercase tracking-wider text-gold-600 hover:text-marine-900 inline-flex items-center gap-1"
+              >
+                <span>Discover more at FIC Facebook Page</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. RECENT INITIATIVES & INNOVATIONS (Programs + RPSO Project Ledger)  -->
+    <!-- ===================================================================== -->
+    <section id="initiatives-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="border-b-2 border-slate-200 pb-4 mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-marine-600">Outreach &amp; Funded R&amp;D</span>
+        <h2 class="font-academic font-bold text-2xl sm:text-3xl text-marine-900 mt-1">Recent Initiatives &amp; Innovations</h2>
+      </div>
+
+      <!-- Visual Extension Initiatives Row -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <!-- Initiative 1: RIE Connect Radio Program -->
+        <article class="bg-white border border-slate-300 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-gradient-to-r from-marine-950 via-marine-900 to-marine-800 p-6 flex flex-col justify-between text-white border-b-4 border-gold-500">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 bg-gold-500 text-marine-950 text-[10px] font-bold uppercase tracking-wider">106.7 Marino News FM</span>
+                <i data-lucide="radio" class="w-5 h-5 text-gold-500"></i>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-marine-100 font-semibold">Every Wednesday • 3:00 PM – 5:00 PM</p>
+                <h3 class="font-academic font-black text-2xl text-white mt-0.5">RIE CONNECT RADIO PROGRAM</h3>
+              </div>
+            </div>
+            <div class="p-6">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-marine-600">Extension Broadcast Initiative</span>
+              <h4 class="font-academic font-bold text-lg text-marine-900 mt-1">
+                Innovation, Food Security, and Sustainable Fisheries
+              </h4>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                A weekly radio program produced by the Office of the Vice President for Research, Innovation and Extension bringing fisheries science and sustainable aquaculture updates directly to local communities.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200">
+            <button
+              type="button"
+              onclick="openResourceModal('RIE Connect Radio Program', 'Broadcast every Wednesday from 3:00 PM to 5:00 PM on 106.7 Marino News FM, RIE Connect highlights ZSCMST research breakthroughs in food security, sustainable fisheries, and coastal stewardship.')"
+              class="text-xs font-bold uppercase tracking-wider text-marine-800 hover:text-marine-600 inline-flex items-center gap-1"
+            >
+              <span>Broadcast Details</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Initiative 2: Aquaculture Training in Brgy. Mampang -->
+        <article class="bg-white border border-slate-300 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="relative h-44 bg-marine-900 overflow-hidden border-b-4 border-marine-600">
+              <img
+                src="https://research.zscmst.edu.ph/wp-content/uploads/2026/08/MT1-2-1024x538.png"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x400/00509D/FFFFFF?text=Aquaculture+Extension+Training';"
+                alt="Aquaculture field training in Brgy. Mampang"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-marine-900/90 text-white text-[10px] font-bold uppercase tracking-wider">August 12, 2026</span>
+            </div>
+            <div class="p-6">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-marine-600">Community Technology Transfer</span>
+              <h4 class="font-academic font-bold text-lg text-marine-900 mt-1">
+                ZSCMST Conducts Aquaculture-Related Trainings in Brgy. Mampang, Zamboanga City
+              </h4>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                The Office of the Vice President for Research, Innovation, and Extension conducted a two-day training on saline-tolerant aquaculture technologies for local fish farmers.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200">
+            <button
+              type="button"
+              onclick="openArticleModal('mampang')"
+              class="text-xs font-bold uppercase tracking-wider text-marine-800 hover:text-marine-600 inline-flex items-center gap-1">
+              <span>Read Summary</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Funded Research Portfolio (Consolidated from RPSO Tab) -->
+      <div id="funded-research-ledger" class="bg-white border border-slate-300 border-t-4 border-t-marine-900 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-marine-600">Research &amp; Publication Services Office</span>
+            <h3 class="font-academic font-bold text-xl sm:text-2xl text-marine-900 mt-1">
+              Ongoing &amp; Completed Research Projects
+            </h3>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="inline-flex border border-slate-300 bg-slate-50 self-start" role="group" aria-label="Filter Research Projects">
+            <button id="filter-proj-all" type="button" onclick="filterResearchProjects('all')" class="px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-marine-900 text-white transition-colors">
+              All (7)
+            </button>
+            <button id="filter-proj-ongoing" type="button" onclick="filterResearchProjects('ongoing')" class="px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-slate-700 hover:text-marine-900 border-l border-slate-300 transition-colors">
+              Ongoing (6)
+            </button>
+            <button id="filter-proj-completed" type="button" onclick="filterResearchProjects('completed')" class="px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-slate-700 hover:text-marine-900 border-l border-slate-300 transition-colors">
+              Completed (1)
+            </button>
+          </div>
+        </div>
+
+        <div id="projects-ledger-grid" class="divide-y divide-slate-200 mt-2">
+          <!-- Ongoing 1: RAHNINA -->
+          <div data-project-status="ongoing" class="project-card py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 bg-emerald-100 text-emerald-900 text-[11px] font-bold uppercase tracking-wider">Ongoing</span>
+                <span class="text-xs font-semibold text-marine-700">Department of Science and Technology Regional Office No. IX</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">
+                Red Frog Crab Aquaculture: Hatchery and Nursery for Increased Abundance (RAHNINA)
+              </h4>
+            </div>
+            <div class="lg:text-right shrink-0">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Approved Budget</span>
+              <span class="font-academic font-bold text-sm sm:text-base text-marine-900">PhP 1,169,936.00</span>
+            </div>
+          </div>
+
+          <!-- Ongoing 2: Fish Health Diagnostic Laboratory -->
+          <div data-project-status="ongoing" class="project-card py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 bg-emerald-100 text-emerald-900 text-[11px] font-bold uppercase tracking-wider">Ongoing</span>
+                <span class="text-xs font-semibold text-marine-700">Department of Agriculture – Agriculture Competitive Enhancement Fund</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">
+                Upgrading of the Fish Health Diagnostic Laboratory of Zamboanga State College of Marine Sciences and Technology (ZSCMST), Zamboanga City
+              </h4>
+            </div>
+            <div class="lg:text-right shrink-0">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Approved Budget</span>
+              <span class="font-academic font-bold text-sm sm:text-base text-marine-900">PhP 4,999,335.42</span>
+            </div>
+          </div>
+
+          <!-- Ongoing 3: P2P -->
+          <div data-project-status="ongoing" class="project-card py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 bg-emerald-100 text-emerald-900 text-[11px] font-bold uppercase tracking-wider">Ongoing</span>
+                <span class="text-xs font-semibold text-marine-700">DOST – Philippine Council for Agriculture, Aquatic, and Natural Resources Research and Development</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">
+                Pond-to-Plate (P2P): An Ecosystem-Based Aquaculture in Zamboanga Peninsula
+              </h4>
+            </div>
+            <div class="lg:text-right shrink-0">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Approved Budget</span>
+              <span class="font-academic font-bold text-sm sm:text-base text-marine-900">PhP 5,000,000.00</span>
+            </div>
+          </div>
+
+          <!-- Ongoing 4: AACT-SPIN -->
+          <div data-project-status="ongoing" class="project-card py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 bg-emerald-100 text-emerald-900 text-[11px] font-bold uppercase tracking-wider">Ongoing</span>
+                <span class="text-xs font-semibold text-marine-700">DOST – Philippine Council for Agriculture, Aquatic, and Natural Resources Research and Development</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">
+                Accelerated Acclimation and Optimum Transport for Maximum Production of SPIN Tilapia (AACT-SPIN)
+              </h4>
+            </div>
+            <div class="lg:text-right shrink-0">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Approved Budget</span>
+              <span class="font-academic font-bold text-sm sm:text-base text-marine-900">PhP 4,988,603.98</span>
+            </div>
+          </div>
+
+          <!-- Ongoing 5: TIKIMTA -->
+          <div data-project-status="ongoing" class="project-card py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 bg-emerald-100 text-emerald-900 text-[11px] font-bold uppercase tracking-wider">Ongoing</span>
+                <span class="text-xs font-semibold text-marine-700">DOST – PCAARRD (ISLA Program • Great Sta. Cruz Island)</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">
+                Technology Integration through Knowledge Sharing in IMTA (TIKIMTA) under Inclusive Science for Livelihood in Agri-Aqua (ISLA) in Small Islands Enhancing Livelihood through S&amp;T in Great Sta. Cruz Island, Zamboanga City, Philippines
+              </h4>
+            </div>
+            <div class="lg:text-right shrink-0">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Approved Budget</span>
+              <span class="font-academic font-bold text-sm sm:text-base text-marine-900">PhP 2,492,941.00</span>
+            </div>
+          </div>
+
+          <!-- Ongoing 6: STAR -->
+          <div data-project-status="ongoing" class="project-card py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 bg-emerald-100 text-emerald-900 text-[11px] font-bold uppercase tracking-wider">Ongoing</span>
+                <span class="text-xs font-semibold text-marine-700">DOST – PCAARRD (ISLA Program • Great Sta. Cruz Island)</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">
+                SanTa Cruz Artificial Reefs (STAR) Project under Inclusive Science for Livelihood in Agri-Aqua (ISLA) in Small Islands Enhancing Livelihood through S&amp;T in Great Sta. Cruz Island, Zamboanga City, Philippines
+              </h4>
+            </div>
+            <div class="lg:text-right shrink-0">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Approved Budget</span>
+              <span class="font-academic font-bold text-sm sm:text-base text-marine-900">PhP 3,346,850.00</span>
+            </div>
+          </div>
+
+          <!-- Completed 1: IPTBM -->
+          <div data-project-status="completed" class="project-card py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 bg-gold-100 text-marine-950 border border-gold-500 text-[11px] font-bold uppercase tracking-wider">Completed</span>
+                <span class="text-xs font-semibold text-marine-700">DOST – Philippine Council for Agriculture, Aquatic, and Natural Resources Research and Development</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">
+                Project 1D. Establishment of the Intellectual Property and Technology Business Management (IPTBM) in Zamboanga State College of Marine Sciences and Technology (ZSCMST) through the RAISE program
+              </h4>
+            </div>
+            <div class="lg:text-right shrink-0">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Approved Budget</span>
+              <span class="font-academic font-bold text-sm sm:text-base text-marine-900">PhP 2,591,600.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. LATEST RESEARCH NEWS & OPEN CALLS (Asymmetric 60/40 Split)         -->
+    <!-- ===================================================================== -->
+    <section id="news-calls-section" class="bg-white border-t border-slate-200 py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between border-b-2 border-slate-200 pb-4 mb-8 gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-marine-600">ZSCMST Research Updates</span>
+            <h2 class="font-academic font-bold text-2xl sm:text-3xl text-marine-900 mt-1">Latest Research News &amp; Open Calls</h2>
+          </div>
+          <a href="https://www.facebook.com/ZSCMSTPICO" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-marine-900 hover:text-white border border-slate-300 text-marine-900 text-xs font-bold uppercase tracking-wider transition-colors self-start">
+            <span>More Campus Updates on ZSCMST PICO Facebook</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left 60% (7 cols): Single Featured Story -->
+          <div class="lg:col-span-7">
+            <article class="bg-slate-50 border border-slate-300 border-t-4 border-t-gold-500 h-full flex flex-col justify-between shadow-sm">
+              <div>
+                <div class="relative h-64 bg-marine-900 overflow-hidden">
+                  <img
+                    src="https://zscmst.edu.ph/wp-content/uploads/2026/12/viscaya-1024x768.jpg"
+                    onerror="this.onerror=null;this.src='https://placehold.co/1000x500/002B5B/FFFFFF?text=ZSCMST+Research+Recognition';"
+                    alt="ZSCMST Graduate School International Research Conference"
+                    class="w-full h-full object-cover"
+                  />
+                  <span class="absolute top-4 left-4 px-3 py-1 bg-gold-500 text-marine-950 text-xs font-bold uppercase tracking-wider">
+                    December 7, 2026
+                  </span>
+                </div>
+                <div class="p-6 sm:p-8">
+                  <span class="text-xs font-bold uppercase tracking-wider text-marine-600">Featured Research News</span>
+                  <h3 class="font-academic font-bold text-xl sm:text-2xl text-marine-900 mt-1 leading-snug">
+                    ZSCMST Graduate School Earns International Recognition
+                  </h3>
+                  <p class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+                    Graduate school researchers won 13 awards for Best Paper and Best Presenter across innovation, digital technology, and sustainable community development tracks.
+                  </p>
+                </div>
+              </div>
+              <div class="px-6 sm:px-8 py-4 bg-white border-t border-slate-200 flex items-center justify-between">
+                <span class="text-xs text-slate-500">Tagged: #OVPREI • #ZSCMSTResearch</span>
+                <button
+                  type="button"
+                  onclick="openArticleModal('featured')"
+                  class="px-4 py-2 bg-marine-900 hover:bg-marine-800 text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                >
+                  Read Full Story →
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right 40% (5 cols): Compact Recent Headlines + Separated Open Calls -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+            <!-- Recent Headlines -->
+            <div class="bg-slate-50 border border-slate-300 p-6">
+              <h3 class="font-academic font-bold text-base text-marine-900 border-b border-slate-200 pb-3 mb-4">
+                Other Recent Updates
+              </h3>
+              <div class="divide-y divide-slate-200">
+                <div class="py-3 first:pt-0">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-marine-600">December 7, 2026</span>
+                  <h4 class="font-display font-bold text-sm text-slate-900 mt-1">
+                    <button type="button" onclick="openArticleModal('students')" class="text-left hover:text-marine-700 transition-colors">
+                      ZSCMST Students Win Recognition in Graduate School International Research Conference
+                    </button>
+                  </h4>
+                </div>
+                <div class="py-3">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-marine-600">October 6, 2026</span>
+                  <h4 class="font-display font-bold text-sm text-slate-900 mt-1">
+                    <button type="button" onclick="openArticleModal('scopus')" class="text-left hover:text-marine-700 transition-colors">
+                      ZSCMST Recognized Among Top Performing State Colleges in 2026 Scopus Outputs National Ranking
+                    </button>
+                  </h4>
+                </div>
+                <div class="py-3 last:pb-0">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-marine-600">September 14, 2026</span>
+                  <h4 class="font-display font-bold text-sm text-slate-900 mt-1">
+                    <button type="button" onclick="openArticleModal('manamo')" class="text-left hover:text-marine-700 transition-colors">
+                      ZSCMST Opens MANA Mo 2026 Exhibit Through OVPREI
+                    </button>
+                  </h4>
+                </div>
+              </div>
+            </div>
+
+           <!-- Separated Open Calls & Grants -->
+          <div class="bg-marine-900 text-white border-t-4 border-gold-500 p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-widest text-gold-500">Open Calls &amp; Grants</span>
+              <i data-lucide="megaphone" class="w-4 h-4 text-gold-500"></i>
+            </div>
+
+            <div class="bg-marine-950/75 border border-white/15 p-4 space-y-2.5">
+              <p class="text-sm text-slate-200 leading-relaxed">
+                No active grant calls are available at the moment. Regular updates will be posted here for aspiring student and faculty researchers.
+              </p>
+              <div class="pt-2 border-t border-white/10">
+                <a
+                  href="https://research.zscmst.edu.ph/currents/index.php/currents/about/submissions"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-bold text-gold-500 hover:underline"
+                >
+                  <span>Currents Journal Rolling Submissions</span>
+                  <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 8. ZSCMST UNIVERSITY FOOTER                                           -->
+  <!-- ===================================================================== -->
+  <footer class="bg-marine-950 text-slate-300 border-t-4 border-gold-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h4 class="font-academic font-bold text-white text-base">
+            Zamboanga State College of Marine Sciences and Technology
+          </h4>
+          <p class="text-xs text-gold-500 uppercase tracking-wider mt-1">
+            Office of the Vice President for Research, Innovation and Extension
+          </p>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+            Fort Pilar, Zamboanga City, Philippines 7000
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gold-500 mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://zscmst.edu.ph/" class="hover:text-white transition-colors">ZSCMST Main Home</a></li>
+            <li><a href="#mission-vision" class="hover:text-white transition-colors">RIE Mission &amp; Vision</a></li>
+            <li><a href="#offices-section" class="hover:text-white transition-colors">RIE Offices &amp; Centers</a></li>
+            <li><a href="#funded-research-ledger" class="hover:text-white transition-colors">Research Projects</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gold-500 mb-3">Official Portals</h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="https://research.zscmst.edu.ph/currents/index.php/currents/index" target="_blank" rel="noopener noreferrer" class="hover:text-white inline-flex items-center gap-1.5">
+                <span>Currents Research Journal</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-gold-500"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/ZSCMSTPICO" target="_blank" rel="noopener noreferrer" class="hover:text-white inline-flex items-center gap-1.5">
+                <span>ZSCMST PICO Facebook Page</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-gold-500"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/10 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p>© 2026 Zamboanga State College of Marine Sciences and Technology. All Rights Reserved.</p>
+        <p>Transparency Seal • Freedom of Information</p>
+      </div>
+    </div>
+  </footer>
+
+ <!-- ===================================================================== -->
+  <!-- 9. ARTICLE & DISPATCH READER MODAL (With Optional Photo Carousel)     -->
+  <!-- ===================================================================== -->
+  <div id="resource-modal" class="hidden fixed inset-0 z-50 bg-marine-950/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white border-2 border-marine-900 border-t-4 border-t-gold-500 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <!-- Modal Top Header -->
+      <div class="sticky top-0 z-10 px-6 py-4 bg-marine-900 text-white flex items-center justify-between gap-4">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-gold-500">ZSCMST RIE Update</span>
+        <button type="button" onclick="closeResourceModal()" aria-label="Close modal" class="p-1 text-slate-300 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Photo Carousel (Auto-hidden when an update has no images) -->
+      <div id="modal-carousel" class="hidden bg-marine-950 border-b border-slate-300">
+        <div class="relative h-64 sm:h-80 bg-marine-950 flex items-center justify-center overflow-hidden">
+          <img
+            id="modal-carousel-img"
+            src=""
+            onerror="this.onerror=null;this.src='https://placehold.co/900x500/002B5B/FFFFFF?text=ZSCMST+Event+Photo';"
+            alt="Event documentation photo"
+            class="w-full h-full object-contain"
+          />
+
+          <!-- Slide Counter -->
+          <span id="modal-carousel-counter" class="absolute top-3 right-3 px-2.5 py-1 bg-marine-950/85 border border-white/20 text-white text-[11px] font-bold tracking-wider">
+            1 / 1
+          </span>
+
+          <!-- Previous Button -->
+          <button
+            type="button"
+            onclick="changeCarouselSlide(-1)"
+            aria-label="Previous photo"
+            class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 bg-marine-900/90 hover:bg-gold-500 text-white hover:text-marine-950 border border-white/25 flex items-center justify-center transition-colors"
+          >
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Next Button -->
+          <button
+            type="button"
+            onclick="changeCarouselSlide(1)"
+            aria-label="Next photo"
+            class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 bg-marine-900/90 hover:bg-gold-500 text-white hover:text-marine-950 border border-white/25 flex items-center justify-center transition-colors"
+          >
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Caption & Dot Indicators -->
+        <div class="px-6 py-2.5 bg-slate-100 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <p id="modal-carousel-caption" class="text-xs text-slate-600 italic">
+            Photo Credits: Abdullah Diamla &amp; Bonavie Palma
+          </p>
+          <div id="modal-carousel-dots" class="flex items-center gap-1.5 shrink-0"></div>
+        </div>
+      </div>
+
+      <!-- Modal Text Body -->
+      <div class="p-6 sm:p-8">
+        <h3 id="modal-title" class="font-academic font-bold text-lg sm:text-xl text-marine-900 leading-snug">
+          Update Title
+        </h3>
+        <div id="modal-body" class="text-sm text-slate-700 mt-4 leading-relaxed whitespace-pre-line">
+          Update details appear here.
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-200 flex justify-end">
+          <button type="button" onclick="closeResourceModal()" class="px-5 py-2.5 bg-marine-900 hover:bg-marine-800 text-white text-xs font-bold uppercase tracking-wider transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"> </script>
+</body>
+</html>

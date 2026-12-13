@@ -1,0 +1,47 @@
+   body {
+      font-family: 'Inter', sans-serif;
+      color: #0F172A;
+      background-color: #F8FAFC; /* Crisp Off-White */
+    }
+
+    .font-academic {
+      font-family: 'Merriweather', Georgia, serif;
+    }
+
+    h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Smart-Hiding Header Transition (Hides on scroll down, reveals on scroll up) */
+    #main-header {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      will-change: transform;
+    }
+
+    #main-header.header-hidden {
+      transform: translateY(-100%);
+    }
+
+    /* Hero Gradient Overlay (Preserves Scuba Diver Visibility on the Right) */
+    .hero-scuba-overlay {
+      background: linear-gradient(
+        90deg,
+        rgba(0, 27, 58, 0.90) 0%,
+        rgba(0, 43, 91, 0.72) 45%,
+        rgba(0, 80, 157, 0.18) 100%
+      );
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00509D;
+    }
