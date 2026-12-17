@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admission Requirements | ZSCMST</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- Color Palette & Basic Variables --- */
+    :root {
+      --navy-dark: #0A3668;
+      --marine-blue: #0B4F8A;
+      --marine-blue-hover: #083D6B;
+      --nav-bg: #1262A8;
+      --teal-portal: #0E8A78;
+      --teal-portal-hover: #0B7062;
+      --callout-bg: #DCEAFE;
+      --page-bg: #EDF9FF;
+      --surface: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border-light: #CBD5E1;
+      --border-subtle: #E2E8F0;
+      --max-width: 1080px;
+    }
+
+    /* --- Reset --- */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-main);
+      background-color: var(--page-bg);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--marine-blue);
+    }
+
+    /* --- Outer Sheet Wrapper (keeps 1440px screens readable) --- */
+    .page-wrapper {
+      background-color: var(--surface);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Temporary Header*/
+    .site-header {
+      background-color: var(--marine-blue);
+      /* TODO: Optional — replace gradient with your wave header image:
+         background-image: linear-gradient(rgba(11, 79, 138, 0.85), rgba(11, 79, 138, 0.85)), url("assets/header-bg.jpg");
+         background-size: cover;
+         background-position: center;
+      */
+      background-image: linear-gradient(135deg, #0A3E73 0%, #156DB8 100%);
+      color: #FFFFFF;
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px 24px 16px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .college-seal {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-dark);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .college-seal img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      color: #FFFFFF;
+      text-transform: uppercase;
+    }
+
+    .brand-tagline {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(14px, 1.5vw, 17px);
+      color: #E2EEFA;
+      margin-top: 2px;
+      margin-bottom: 12px;
+    }
+
+    .agency-seals {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      background-color: #FFFFFF;
+      border-radius: 2px;
+      width: fit-content;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .agency-seal-item {
+      height: 44px;
+      padding: 4px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border-subtle);
+      color: var(--navy-dark);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .agency-seal-item:last-child {
+      border-right: none;
+    }
+
+    .agency-seal-item img {
+      max-height: 36px;
+      width: auto;
+    }
+
+    /* --- Navigation Bar (always white text) --- */
+    .site-nav {
+      background-color: var(--nav-bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      padding: 12px 14px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-links a[aria-current="page"] {
+      border-bottom-color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .nav-portal {
+      margin-left: auto;
+    }
+
+    .nav-links .btn-portal {
+      background-color: var(--teal-portal);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 4px;
+      border-bottom: none;
+      margin: 6px 0;
+    }
+
+    .nav-links .btn-portal:hover {
+      background-color: var(--teal-portal-hover);
+    }
+
+    /* --- Main Content --- */
+    .main-content {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+      flex: 1;
+    }
+
+    .section-block {
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 700;
+      color: var(--navy-dark);
+      border-bottom: 2px solid var(--navy-dark);
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+
+    .subsection-heading {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    /* --- Requirements Lists --- */
+    .req-list {
+      padding-left: 22px;
+      margin-bottom: 24px;
+      max-width: 72ch;
+    }
+
+    .req-list > li {
+      margin-bottom: 14px;
+    }
+
+    .req-list ul {
+      padding-left: 22px;
+      margin-top: 6px;
+    }
+
+    .req-list ul li {
+      margin-bottom: 4px;
+    }
+
+    .req-group-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* --- Reminder Callout Box --- */
+    .reminder-box {
+      background-color: var(--callout-bg);
+      border-left: 4px solid var(--marine-blue);
+      border-radius: 6px;
+      padding: 16px 20px;
+      color: #0F172A;
+      font-size: 15px;
+      line-height: 1.55;
+      max-width: 820px;
+    }
+
+    .reminder-box strong.label {
+      color: var(--navy-dark);
+    }
+
+    /* --- Vertical Stepper (Steps 1-8) --- */
+    .process-intro {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-main);
+      margin-bottom: 28px;
+    }
+
+    .stepper {
+      list-style: none;
+      max-width: 820px;
+    }
+
+    .step-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding-bottom: 28px;
+    }
+
+    .step-item:last-child {
+      padding-bottom: 0;
+    }
+
+    /* Vertical line connecting badges */
+    .step-item:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 32px;
+      bottom: 0;
+      width: 2px;
+      background-color: var(--border-light);
+    }
+
+    .step-number {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-color: var(--marine-blue);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-body {
+      padding-top: 2px;
+      max-width: 68ch;
+    }
+
+    .step-label {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 2px;
+    }
+
+    .step-body ul {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    .step-body ul li {
+      margin-bottom: 4px;
+    }
+
+    /* --- Primary CTA --- */
+    .cta-section {
+      border-top: 1px solid var(--navy-dark);
+      border-bottom: 1px solid var(--navy-dark);
+      padding: 36px 20px;
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .cta-section p {
+      font-size: 16px;
+      margin-bottom: 18px;
+      color: var(--text-main);
+    }
+
+    .btn-apply {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 32px;
+      background-color: var(--marine-blue);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 6px;
+    }
+
+    .btn-apply:hover,
+    .btn-apply:focus-visible {
+      background-color: var(--marine-blue-hover);
+    }
+
+    .cta-note {
+      display: block;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* --- Notion-Style Gallery Cards --- */
+    .gallery-heading {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 16px;
+    }
+
+    .notion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .notion-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface);
+      border: 2px solid var(--border-subtle);
+      border-radius: 8px;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: 0 1px 2px rgba(10, 54, 104, 0.05);
+      transform: translateY(0);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 220ms ease;
+    }
+
+    .notion-card:hover,
+    .notion-card:focus-visible {
+      z-index: 2;
+      border-color: var(--marine-blue);
+      transform: translateY(-6px);
+      box-shadow: 0 14px 24px -8px rgba(10, 54, 104, 0.2),
+                  0 4px 8px -2px rgba(10, 54, 104, 0.1);
+    }
+
+    .notion-card:active {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px -4px rgba(10, 54, 104, 0.16);
+    }
+
+    .notion-card-cover {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: #FFFFFF;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .notion-card-cover img {
+      width: 100%;
+      height: 100%;
+      /* Tip: change 'cover' to 'contain' if any screenshot text looks cropped */
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .notion-card-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .notion-card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .notion-card-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--marine-blue);
+    }
+
+    .notion-card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .notion-card-arrow {
+      margin-left: auto;
+      font-size: 14px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms ease;
+    }
+
+    .notion-card:hover .notion-card-arrow,
+    .notion-card:focus-visible .notion-card-arrow {
+      color: var(--marine-blue);
+      transform: translate(2px, -2px);
+    }
+
+    .notion-card-sub {
+      font-size: 12.5px;
+      color: var(--navy-dark);
+      line-height: 1.4;
+      padding-left: 24px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .notion-card,
+      .notion-card-arrow {
+        transition: none;
+      }
+
+      .notion-card:hover,
+      .notion-card:focus-visible,
+      .notion-card:active,
+      .notion-card:hover .notion-card-arrow,
+      .notion-card:focus-visible .notion-card-arrow {
+        transform: none;
+      }
+    }
+
+    /* --- Facebook Follow Row --- */
+    .fb-follow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .fb-follow-row p {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      max-width: 48ch;
+      line-height: 1.45;
+    }
+
+    .fb-follow-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-dark-hover);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .fb-follow-link .fb-link-text {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .fb-follow-link:hover .fb-link-text,
+    .fb-follow-link:focus-visible .fb-link-text {
+      color: var(--navy-dark-hover);
+    }
+
+    .fb-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* --- TEMPORARY FOOTER --- */
+    .site-footer {
+      background-color: var(--navy-dark);
+      color: #E2EEFA;
+      padding: 20px 24px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* --- Mobile & Tablet Breakpoints --- */
+    @media (max-width: 900px) {
+      .nav-toggle {
+        display: inline-block;
+      }
+
+      .nav-inner {
+        flex-wrap: wrap;
+        padding: 8px 16px;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 0 12px;
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 10px 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .nav-links a[aria-current="page"] {
+        border-bottom-color: #FFFFFF;
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .nav-portal {
+        margin-left: 0;
+        margin-top: 8px;
+      }
+
+      .nav-links .btn-portal {
+        display: block;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 740px) {
+      .notion-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .fb-follow-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 16px;
+        gap: 12px;
+      }
+
+      .college-seal {
+        width: 72px;
+        height: 72px;
+      }
+
+      .agency-seal-item {
+        height: 38px;
+        padding: 4px 8px;
+        font-size: 10px;
+      }
+
+      .main-content {
+        padding: 32px 16px 48px;
+      }
+
+      .btn-apply {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- TEMPORARY HEADER -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="college-seal">ZSCMST<br>Seal</div>
+
+        <div class="brand-text">
+          <h1>Zamboanga State College of Marine Sciences and Technology</h1>
+          <p class="brand-tagline">Center of Excellence in Fisheries</p>
+
+          <div class="agency-seals" aria-label="Government and accreditation seals">
+            <div class="agency-seal-item">Transparency<br>Seal</div>
+            <div class="agency-seal-item">Freedom of<br>Information</div>
+            <div class="agency-seal-item">Citizen's<br>Charter</div>
+            <div class="agency-seal-item">WURI</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NAVIGATION -->
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-inner">
+          <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav">
+            Menu
+          </button>
+
+          <ul class="nav-links" id="mainNav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="admission.html" aria-current="page">Admission</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="careers.html">Career Opportunities</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="procurement.html">Procurement</a></li>
+            <li><a href="linkages.html">Linkages</a></li>
+            <li class="nav-portal">
+              <a href="#REPLACE-WITH-STUDENT-PORTAL-URL" class="btn-portal">Student Portal</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- SECTION 1: REQUIREMENTS -->
+      <section class="section-block" aria-labelledby="requirements-heading">
+        <h2 class="section-title" id="requirements-heading">Admission Requirements</h2>
+
+        <h3 class="subsection-heading">Documents to be submitted:</h3>
+
+        <ul class="req-list">
+          <li>
+            <span class="req-group-title">General requirements:</span>
+            <ul>
+              <li>Accomplished and Printed <strong>Online Application Form</strong> for College</li>
+              <li>
+                Two (2) pieces of <strong>recent 2&times;2 ID Pictures</strong>
+                <ul>
+                  <li>The photo must have a white background</li>
+                  <li>Applicants' Name Tag (Surname, First Name, Middle Initial)</li>
+                </ul>
+              </li>
+              <li>Photocopy of <strong>NSO/PSA Birth Certificate</strong></li>
+            </ul>
+          </li>
+
+          <li>
+            <span class="req-group-title">Additional requirements:</span>
+            <ul>
+              <li>
+                For Senior High School Graduates:
+                <ul>
+                  <li>Photocopy of <strong>Grade 12 Report Card</strong></li>
+                </ul>
+              </li>
+              <li>
+                For Transferees:
+                <ul>
+                  <li>Photocopy of <strong>Transcript of Records (TOR)</strong></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <aside class="reminder-box" role="note">
+          <strong class="label">REMINDER:</strong>
+          Please bring <strong>original documents</strong> for verification. All submitted documents in
+          compliance with the College Admission Test (CAT) requirements shall become property of
+          <strong>ZSCMST</strong> and are not to be returned to the applicant.
+        </aside>
+      </section>
+
+      <!-- SECTION 2: ADMISSION PROCESS (VERTICAL STEPPER) -->
+      <section class="section-block" aria-labelledby="process-heading">
+        <h2 class="section-title" id="process-heading">Admission Process</h2>
+        <p class="process-intro">The following steps apply to both freshmen applicants and transferees:</p>
+
+        <ol class="stepper">
+          <li class="step-item">
+            <div class="step-number" aria-hidden="true">1</div>
+            <div class="step-body">
+              <span class="step-label">Step 1</span>
+              Applicants must apply online for the <strong>College Admission Test (CAT)</strong>.
+              To apply online, click the Apply button below.
+            </div>
+          </li>
+
+          <li class="step-item">
+            <div class="step-number" aria-hidden="true">2</div>
+            <div class="step-body">
+              <span class="step-label">Step 2</span>
+              Applicants must report to the <strong>Testing, Admission and Scholarship Center (TASC)</strong>
+              to submit the accomplished downloaded application form with complete admission requirements:
+              <ul>
+                <li>Senior High School Card (or Transcript of Records for Transferees)</li>
+                <li>Residency Verification Form (From Accounting Office)</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="step-item">
+            <div class="step-number" aria-hidden="true">3</div>
+            <div class="step-body">
+              <span class="step-label">Step 3</span>
+              Pay the 250 pesos admission fee and secure the examination schedule and permit from the
+              <strong>College Admission Office</strong>.
+            </div>
+          </li>
+
+          <li class="step-item">
+            <div class="step-number" aria-hidden="true">4</div>
+            <div class="step-body">
+              <span class="step-label">Step 4</span>
+              Applicants must take the CAT based on the given schedule of examination.
+            </div>
+          </li>
+
+          <li class="step-item">
+            <div class="step-number" aria-hidden="true">5</div>
+            <div class="step-body">
+              <span class="step-label">Step 5</span>
+              Secure the <strong>Notice of Admission</strong> based on the schedule given by the
+              College Admission Office.
+            </div>
+          </li>
+
+          <li class="step-item">
+            <div class="step-number" aria-hidden="true">6</div>
+            <div class="step-body">
+              <span class="step-label">Step 6</span>
+              Qualified applicants will be tagged to the academic program of their choice based on
+              the academic grade required by the college or center.
+            </div>
+          </li>
+
+          <li class="step-item">
+            <div class="step-number" aria-hidden="true">7</div>
+            <div class="step-body">
+              <span class="step-label">Step 7</span>
+              Issuance of <strong>College Admission Notice</strong> and password for online enrollment.
+            </div>
+          </li>
+
+          <li class="step-item">
+            <div class="step-number" aria-hidden="true">8</div>
+            <div class="step-body">
+              <span class="step-label">Step 8</span>
+              Proceed with online enrollment for the academic program of your choice.
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- SECTION 3: APPLY CTA -->
+      <section class="cta-section" aria-label="Apply for admission">
+        <p>Ready to become a part of <strong>ZSCMST</strong>? <strong>Apply now</strong> by clicking the button below!</p>
+        <!-- Official ZSCMST Online Admission Portal -->
+        <a href="https://admission.zsmis.ph/" class="btn-apply" target="_blank" rel="noopener noreferrer">
+          Apply for College Admission Test
+        </a>
+        <span class="cta-note"><Redirects to the ZSCMST online application portal</span>
+      </section>
+
+      <!-- SECTION 4: NOTION-STYLE ADMISSION ADVISORY CARDS -->
+      <section aria-labelledby="advisories-heading">
+        <h3 class="gallery-heading" id="advisories-heading">Admission Updates &amp; Guides</h3>
+
+        <div class="notion-grid">
+          <!-- Card 1: College Application -->
+          <a href="https://www.facebook.com/share/p/1Cpkn5xLRn/" class="notion-card" target="_blank" rel="noopener noreferrer">
+            <div class="notion-card-cover">
+              <img src="admission/zscmst_admission(1).jpg" alt="ZSCMST Online admission process">
+            </div>
+            <div class="notion-card-body">
+              <div class="notion-card-title-row">
+                <svg class="notion-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="8" y1="13" x2="16" y2="13"/>
+                  <line x1="8" y1="17" x2="14" y2="17"/>
+                </svg>
+                <span class="notion-card-title">College Application</span>
+                <span class="notion-card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <span class="notion-card-sub">Step-by-step online application guide</span>
+            </div>
+          </a>
+
+          <!-- Card 2: Test Dates -->
+          <a href="https://www.facebook.com/share/p/18zWJ6waF4/" class="notion-card" target="_blank" rel="noopener noreferrer">
+            <div class="notion-card-cover">
+              <img src="admission/test_sched(1).jpg" alt="ZSCMST CAT Test Dates post preview">
+            </div>
+            <div class="notion-card-body">
+              <div class="notion-card-title-row">
+                <svg class="notion-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span class="notion-card-title">Test Dates</span>
+                <span class="notion-card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <span class="notion-card-sub">Latest CAT schedules and batch updates</span>
+            </div>
+          </a>
+
+          <!-- Card 3: Medical Requirements -->
+          <a href="https://www.facebook.com/share/p/1ExfBgnPGD/" class="notion-card" target="_blank" rel="noopener noreferrer">
+            <div class="notion-card-cover">
+              <img src="admission/medical_requirements(1).jpg" alt="ZSCMST Medical Requirements post preview">
+            </div>
+            <div class="notion-card-body">
+              <div class="notion-card-title-row">
+                <svg class="notion-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <line x1="12" y1="8" x2="12" y2="16"/>
+                  <line x1="8" y1="12" x2="16" y2="12"/>
+                </svg>
+                <span class="notion-card-title">Medical Requirements</span>
+                <span class="notion-card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <span class="notion-card-sub">Required clearances for incoming qualifiers</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Official Facebook page follow link -->
+        <div class="fb-follow-row">
+          <p>For more information, follow the ZSCMST Admission Office and stay tuned for updates!</p>
+          <a
+            href="https://www.facebook.com/zscmst.admissionoffice"
+            class="fb-follow-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="fb-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12.073" r="11" fill="#FFFFFF"/>
+              <path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            <span class="fb-link-text">ZSCMST Admission Office &#8599;</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- TEMPORARY FOOTER -->
+    <footer class="site-footer">
+      &copy; 2026 Zamboanga State College of Marine Sciences and Technology
+    </footer>
+
+  </div>
+
+  <!-- Minimal vanilla JS for mobile navigation drawer -->
+  <script>
+    const navToggle = document.getElementById("navToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.textContent = isOpen ? "Close" : "Menu";
+    });
+  </script>
+</body>
+</html>
