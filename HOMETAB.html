@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZSCMST | Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1d2d62;--blue:#325daf;--sky:#ebf5ff;--white:#fff;--ink:#17213f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;color:var(--ink);line-height:1.6}
+h1,h2,h3,.stat b{font-family:"Source Serif 4",Georgia,serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.wrap{max-width:1050px;margin:auto;padding:0 20px}
+header{background:var(--navy);color:var(--white)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:8px;padding-bottom:8px;font-size:.8rem}
+.top div{display:flex;flex-wrap:wrap;gap:16px}
+.brand{display:flex;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px}
+.brand img{width:80px;height:80px}
+.brand h1{font-size:clamp(1.1rem,2.6vw,1.6rem)}
+nav{border-top:1px solid #ffffff33}
+nav .wrap{display:flex;overflow-x:auto}
+nav a{padding:12px 17px;white-space:nowrap;font-size:.9rem}
+nav a[aria-current]{background:var(--blue);font-weight:600}
+.hero{position:relative;height:460px;background:var(--blue);color:var(--white);overflow:hidden}
+.slide{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 70px;background:linear-gradient(#10204a55,#10204a99),var(--img) center/cover,var(--blue);opacity:0;visibility:hidden;transition:.5s}
+.slide.on{opacity:1;visibility:visible}
+.slide h2{font-size:clamp(2.2rem,8vw,5.5rem)}
+.arrow{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border:0;border-radius:50%;background:var(--navy);color:var(--white);font-size:1.4rem;cursor:pointer}
+.prev{left:16px}.next{right:16px}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:18px}
+.tabs button{padding:8px 22px;border:1px solid var(--blue);border-radius:30px;background:var(--white);color:var(--blue);font:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);color:var(--white)}
+section{padding:56px 0}
+h2{font-size:2.1rem;color:var(--navy);margin-bottom:20px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;background:var(--sky)}
+.alt{background:var(--sky)}
+.center{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.stat{background:var(--blue);color:var(--white);border-radius:16px;padding:20px}
+.stat b{display:block;font-size:2.4rem}
+.box{border:3px solid var(--navy);padding:24px}
+.box h3{margin-bottom:12px}
+.values{background:var(--sky);border-color:var(--blue);list-style-position:inside}
+.values ul{list-style:none;font-weight:600;line-height:2.2}
+.message{max-width:720px}
+footer{background:var(--navy);color:var(--white);padding:40px 0;font-size:.9rem}
+footer a{display:block}
+@media(max-width:700px){.about{grid-template-columns:1fr}.hero{height:340px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide{transition:none}}
+.brand{flex-direction:column;text-align:center;gap:6px}
+.brand h1{font-size:2.4rem;letter-spacing:.08em}
+nav .wrap a{flex:1 0 auto;text-align:center;border-right:1px solid #ffffff44}
+.hero{max-width:1050px;margin:20px auto 0;border-radius:18px}
+.more{display:inline-block;margin-top:16px;padding:8px 22px;border-radius:30px;background:var(--blue);color:#fff}
+.tile{min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff;background:linear-gradient(#1d2d6233,#1d2d62dd),var(--img) center/cover,var(--blue)}
+.tile b{font:700 2.6rem "Source Serif 4",Georgia,serif}
+.motto{border:2px solid var(--navy);border-radius:24px;padding-top:28px;padding-bottom:28px}
+@media(max-width:1090px){.hero,.motto{margin-left:12px;margin-right:12px}}
+.topbar{background:var(--blue);border-bottom:4px solid #f2b705}
+.message p+p{margin-top:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar"><div class="wrap top">
+    <a href="#contact">Contact us</a>
+    <div><a href="#">Transparency Seal</a><a href="#">Freedom of Information</a><a href="#">Citizen’s Charter</a><a href="#">WURI</a></div>
+  </div></div>
+  <div class="wrap brand">
+    <img src="logo.png" alt="ZSCMST seal">
+    <div><h1>ZSCMST</h1><p>Zamboanga State College of Marine Sciences and Technology</p><p>Center of Excellence in Fisheries</p></div>
+  </div>
+  <nav aria-label="Main"><div class="wrap">
+    <a href="#" aria-current="page">Home</a><a href="#">History</a><a href="#">Admissions</a><a href="#">Academics</a><a href="#">Career Opportunities</a><a href="#">Research</a><a href="#">Procurement</a><a href="#">Linkages</a>
+  </div></nav>
+</header>
+
+<main>
+  <div class="hero" aria-roledescription="carousel">
+    <div class="slide on" style="--img:url(campus.jpg)"><h2>Welcome to<br>ZSCMST</h2></div>
+    <div class="slide" style="--img:url(alumni.jpg)"><h2>Alumni</h2><p>Add an alumni story here</p></div>
+    <div class="slide" style="--img:url(awards.jpg)"><h2>Achievements</h2><p>Add a University award or milestone here</p></div>
+    <div class="slide" style="--img:url(jobs.jpg)"><h2>Job opportunities</h2><p>Add current openings here</p></div>
+    <button class="arrow prev" aria-label="Previous slide">‹</button>
+    <button class="arrow next" aria-label="Next slide">›</button>
+  </div>
+  <div class="tabs">
+    <button aria-pressed="true">Latest news</button><button aria-pressed="false">Alumni</button><button aria-pressed="false">Achievements</button><button aria-pressed="false">Job opportunities</button>
+  </div>
+
+  <section><div class="wrap about">
+    <div><h2>About</h2><p>Add the introduction from the ZSCMST Facebook page here.</p><a class="more" href="#">Read more</a></div>
+    <img src="ship.jpg" alt="The ZSCMST ship-shaped building">
+  </div></section>
+
+  <section class="alt center"><div class="wrap">
+    <h2>#WeAreZSCMST</h2>
+    <div class="grid">
+      <p class="tile" style="--img:url(students.jpg)"><b data-n="8831">8,831</b>Enrolled students</p>
+      <p class="tile" style="--img:url(programs.jpg)"><b data-n="19">19</b>Accredited programs</p>
+      <p class="tile" style="--img:url(passers.jpg)"><b data-n="89">89</b>March 2026 LET passers</p>
+    </div>
+  </div></section>
+
+  <section class="center"><div class="wrap motto">
+    <h2>“Add school motto here”</h2>
+    <div class="grid">
+      <div class="box"><h3>Mission</h3><p>To produce globally competitive professionals in fisheries, marine sciences, maritime education, and other disciplines imbued with knowledge, skills, attitude, and values as future leaders that will foster the blue economy, and dedicated to community development and nation building through transformative education, research, and innovation.</p></div>
+      <div class="box"><h3>Vision</h3><p>The nation’s leading institution in marine sciences and technology, fostering innovation and shaping future leaders in ASEAN and beyond.</p></div>
+      <div class="box values"><h3>Core Values</h3><ul><li>Integrity</li><li>Equity</li><li>Zeal</li><li>Excellence</li><li>Resilience</li></ul></div>
+    </div>
+  </div></section>
+
+  <section class="alt"><div class="wrap message">
+    <h2>Message from the President</h2>
+    <p>Warm greetings and welcome to the Zamboanga State College of Marine Sciences and Technology (ZSCMST)!</p>
+    <p>Since opening its doors in 1956, ZSCMST has remained committed to providing quality education and producing competent graduates who contribute to the development of the fisheries, maritime, marine sciences, education, hospitality, tourism, and public service. What began as a fisheries school has grown into a respected state college recognized for its academic and service excellence.</p>
+    <p>Throughout the years, the College has continuously expanded its academic programs, strengthened its research and extension initiatives, and established partnerships that respond to the changing needs of society. Today, ZSCMST is recognized as a Center of Excellence in Fisheries and continues to uphold high standards in higher education.</p>
+    <p>As you explore our website, I invite you to learn more about our academic programs, research initiatives, student services, and the many opportunities that await you at ZSCMST. Whether you are a prospective student, a parent, an alumnus, a partner institution, or a visitor, we are pleased to welcome you to our growing academic community.</p>
+    <p>Together, let us continue building a future anchored on excellence, innovation, and service.</p>
+    <p>Once again, welcome to ZSCMST!</p>
+  </div></section>
+
+  <section><div class="wrap message">
+    <h2>Quality Policy Statement</h2>
+    <p>The Zamboanga State College of Marine Sciences and Technology (ZSCMST) is committed to excellence in tertiary and graduate education by aligning its programs and services with its mandate and strategic direction. We set and pursue measurable quality objectives, comply with applicable statutory and regulatory requirements, and continually improve our Quality Management System to ensure relevance, effectiveness, and global competitiveness.</p>
+  </div></section>
+</main>
+
+<footer id="contact"><div class="wrap grid">
+  <div><img src="logo.png" alt="" width="48" height="48"><h3>ZSCMST</h3><p>© 2026. All rights reserved.</p></div>
+  <div><h3>Contact us</h3><p>Add phone and email</p></div>
+  <div><h3>Get in touch</h3><p>Add the campus address</p></div>
+  <div><h3>Learn more</h3><a href="#">Our services</a></div>
+</div></footer>
+
+<script>
+const slides=document.querySelectorAll('.slide'),tabs=document.querySelectorAll('.tabs button'),hero=document.querySelector('.hero');
+let i=0,paused=false;
+function show(n){
+  i=(n+slides.length)%slides.length;
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  tabs.forEach((t,k)=>t.setAttribute('aria-pressed',k===i));
+}
+tabs.forEach((t,k)=>t.onclick=()=>show(k));
+document.querySelector('.prev').onclick=()=>show(i-1);
+document.querySelector('.next').onclick=()=>show(i+1);
+hero.onmouseenter=hero.onfocusin=()=>paused=true;
+hero.onmouseleave=hero.onfocusout=()=>paused=false;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still)setInterval(()=>{if(!paused)show(i+1)},5000);
+
+// count the statistics up when they scroll into view
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  io.unobserve(e.target);
+  const end=+e.target.dataset.n,t0=performance.now();
+  requestAnimationFrame(function step(t){
+    const p=Math.max(0,Math.min((t-t0)/1200,1));
+    e.target.textContent=Math.round(end*p).toLocaleString();
+    if(p<1)requestAnimationFrame(step);
+  });
+}));
+if(!still)document.querySelectorAll('[data-n]').forEach(b=>io.observe(b));
+</script>
+</body>
+</html>
