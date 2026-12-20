@@ -1,0 +1,716 @@
+<style>
+  .zscmst-proc-main,
+  .zscmst-proc-main *,
+  .zscmst-proc-modal-backdrop,
+  .zscmst-proc-modal-backdrop * {
+    box-sizing: border-box;
+  }
+
+  .zscmst-proc-main {
+    --proc-navy: #0f3b6e;
+    --proc-blue: #1d63b8;
+    --proc-blue-hover: #144d91;
+    --proc-green: #1f7a3e;
+    --proc-surface: #ffffff;
+    --proc-surface-alt: #f7f9fb;
+    --proc-bar-bg: #dcdcdc;
+    --proc-bar-hover: #d0d0d0;
+    --proc-border: #e3e7ec;
+    --proc-border-strong: #cbd3dd;
+    --proc-text: #1c2430;
+    --proc-muted: #556273;
+
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--proc-text);
+    background: var(--proc-surface);
+    line-height: 1.5;
+    width: 100%;
+    padding: 28px 20px 64px;
+  }
+
+  .zscmst-proc-container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .zscmst-proc-heading {
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--proc-border);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--proc-text);
+    letter-spacing: -0.01em;
+  }
+
+  .zscmst-proc-year-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .zscmst-proc-year-card {
+    border: 1px solid var(--proc-border);
+    background: var(--proc-surface);
+    padding: 12px;
+  }
+
+  .zscmst-proc-year-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--proc-bar-bg);
+    border: 0;
+    border-bottom: 2px solid #c4c4c4;
+    padding: 12px 18px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #3a3f47;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .zscmst-proc-year-trigger:hover {
+    background: var(--proc-bar-hover);
+  }
+
+  .zscmst-proc-year-trigger:focus-visible {
+    outline: 2px solid var(--proc-blue);
+    outline-offset: -2px;
+  }
+
+  .zscmst-proc-year-indicator {
+    font-size: 0.95rem;
+    color: #4f5762;
+    font-weight: 600;
+  }
+
+  .zscmst-proc-year-body {
+    display: none;
+    padding-top: 12px;
+  }
+
+  .zscmst-proc-year-card.is-open .zscmst-proc-year-body {
+    display: block;
+  }
+
+  .zscmst-proc-grid-wrap {
+    border: 1px solid var(--proc-border);
+    overflow-x: auto;
+  }
+
+  .zscmst-proc-grid {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    background: var(--proc-surface);
+  }
+
+  .zscmst-proc-grid th {
+    width: 50%;
+    padding: 13px 16px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--proc-text);
+    text-align: center;
+    background: var(--proc-surface);
+    border-bottom: 1px solid var(--proc-border);
+  }
+
+  .zscmst-proc-grid th + th,
+  .zscmst-proc-grid td + td {
+    border-left: 1px solid var(--proc-border);
+  }
+
+  .zscmst-proc-grid td {
+    padding: 12px 16px;
+    vertical-align: middle;
+  }
+
+  .zscmst-proc-cell-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .zscmst-proc-item-label {
+    font-size: 0.93rem;
+    color: var(--proc-text);
+  }
+
+  .zscmst-proc-btn-view {
+    flex-shrink: 0;
+    background: var(--proc-surface);
+    border-radius: 3px;
+    padding: 5px 14px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .zscmst-proc-btn-blue {
+    color: var(--proc-blue);
+    border: 1px solid var(--proc-blue);
+  }
+
+  .zscmst-proc-btn-blue:hover,
+  .zscmst-proc-btn-blue.is-active {
+    background: var(--proc-blue);
+    color: #ffffff;
+  }
+
+  .zscmst-proc-btn-green {
+    color: var(--proc-green);
+    border: 1px solid var(--proc-green);
+  }
+
+  .zscmst-proc-btn-green:hover,
+  .zscmst-proc-btn-green.is-active {
+    background: var(--proc-green);
+    color: #ffffff;
+  }
+
+  .zscmst-proc-panel {
+    margin-top: 22px;
+    border: 1px solid var(--proc-border-strong);
+    background: var(--proc-surface);
+  }
+
+  .zscmst-proc-panel[hidden] {
+    display: none;
+  }
+
+  .zscmst-proc-panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 18px;
+    background: var(--proc-surface-alt);
+    border-bottom: 1px solid var(--proc-border);
+  }
+
+  .zscmst-proc-panel-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--proc-navy);
+  }
+
+  .zscmst-proc-btn-close {
+    background: var(--proc-surface);
+    color: var(--proc-text);
+    border: 1px solid var(--proc-border-strong);
+    border-radius: 3px;
+    padding: 5px 12px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  .zscmst-proc-btn-close:hover {
+    background: #eef2f6;
+  }
+
+  .zscmst-pdf-embed-wrap {
+    background: #525659;
+    padding: 12px;
+  }
+
+  .zscmst-pdf-embed {
+    display: block;
+    width: 100%;
+    height: 720px;
+    border: 0;
+    background: #525659;
+  }
+
+  .zscmst-noa-table-wrap {
+    overflow-x: auto;
+  }
+
+  .zscmst-noa-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  .zscmst-noa-table th {
+    background: #f1f4f8;
+    color: var(--proc-text);
+    font-weight: 600;
+    text-align: left;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--proc-border-strong);
+  }
+
+  .zscmst-noa-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--proc-border);
+    vertical-align: middle;
+  }
+
+  .zscmst-noa-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .zscmst-noa-ref {
+    font-family: Consolas, "Courier New", monospace;
+    font-weight: 600;
+    color: var(--proc-navy);
+    white-space: nowrap;
+  }
+
+  .zscmst-noa-pdf-link {
+    display: inline-block;
+    color: var(--proc-blue);
+    font-weight: 600;
+    text-decoration: underline;
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .zscmst-noa-pdf-link:hover {
+    color: var(--proc-blue-hover);
+  }
+
+  .zscmst-empty-state {
+    padding: 24px 18px;
+    font-size: 0.92rem;
+    color: var(--proc-muted);
+    text-align: center;
+  }
+
+  .zscmst-proc-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  .zscmst-proc-modal-backdrop.is-open {
+    display: flex;
+  }
+
+  .zscmst-proc-modal {
+    width: 100%;
+    max-width: 900px;
+    height: 88vh;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+  }
+
+  .zscmst-proc-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: #323639;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .zscmst-proc-modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .zscmst-proc-modal-open {
+    color: #ffffff;
+    font-size: 0.82rem;
+    text-decoration: underline;
+  }
+
+  .zscmst-proc-modal-close {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 2px;
+    padding: 3px 10px;
+    cursor: pointer;
+    font-size: 0.84rem;
+  }
+
+  .zscmst-proc-modal-body {
+    flex: 1;
+    background: #525659;
+    padding: 0;
+  }
+
+  .zscmst-modal-pdf-embed {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (max-width: 640px) {
+    .zscmst-proc-main {
+      padding: 20px 12px 48px;
+    }
+
+    .zscmst-pdf-embed {
+      height: 520px;
+    }
+
+    .zscmst-proc-modal {
+      height: 92vh;
+    }
+  }
+</style>
+
+<main id="procurement-body" class="zscmst-proc-main" aria-label="Procurement Content">
+  <div class="zscmst-proc-container">
+    <h1 class="zscmst-proc-heading">Procurement</h1>
+
+    <div id="zscmstYearList" class="zscmst-proc-year-list"></div>
+
+    <section id="zscmstActivePanel" class="zscmst-proc-panel" aria-live="polite" hidden>
+      <div class="zscmst-proc-panel-header">
+        <h2 id="zscmstPanelTitle" class="zscmst-proc-panel-title"></h2>
+        <button type="button" id="zscmstClosePanelBtn" class="zscmst-proc-btn-close">Close</button>
+      </div>
+      <div id="zscmstPanelContent"></div>
+    </section>
+  </div>
+</main>
+
+<div id="zscmstPdfModal" class="zscmst-proc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="zscmstPdfModalTitle">
+  <div class="zscmst-proc-modal">
+    <div class="zscmst-proc-modal-head">
+      <span id="zscmstPdfModalTitle">Notice of Award — PDF Document</span>
+      <div class="zscmst-proc-modal-actions">
+        <a id="zscmstPdfModalExternal" class="zscmst-proc-modal-open" href="#" target="_blank" rel="noopener">Open in New Tab</a>
+        <button type="button" id="zscmstPdfModalClose" class="zscmst-proc-modal-close" aria-label="Close PDF viewer">Close</button>
+      </div>
+    </div>
+    <div id="zscmstPdfModalBody" class="zscmst-proc-modal-body"></div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const YEARS = [2026, 2025, 2024, 2023, 2022];
+
+    const INVITATION_TO_BID_PDF_BY_YEAR = {
+      2026: "",
+      2025: "",
+      2024: "",
+      2023: "",
+      2022: ""
+    };
+
+    const NOTICES_OF_AWARD_BY_YEAR = {
+      2026: [],
+      2025: [],
+      2024: [],
+      2023: [
+        {
+          refNo: "B-039-2023-NOA",
+          description: "Installation of Sliding Glass Partition for Dental Clinic",
+          pdfFile: "/ZSCMST-Redesigned/awards/B-039-2023-NOA.pdf"
+        },
+        {
+          refNo: "B-041-2023-AE-NOA",
+          description: "Commencement Exercises CS 2023 SUB-LOTS A AND E",
+          pdfFile: "/ZSCMST-Redesigned/awards/B-041-2023-AE-NOA.pdf"
+        },
+        {
+          refNo: "B-041-2023-BD-NOA",
+          description: "Commencement Exercises CS 2023 SUB-LOTS B AND D",
+          pdfFile: "/ZSCMST-Redesigned/awards/B-041-2023-BD-NOA.pdf"
+        },
+        {
+          refNo: "B-041-2023-CGI-NOA",
+          description: "Commencement Exercises CS 2023 SUB-LOTS C, G AND I",
+          pdfFile: "/ZSCMST-Redesigned/awards/B-041-2023-CGI-NOA.pdf"
+        },
+        {
+          refNo: "B-056-2023-NOA",
+          description: "Procurement of Binding Machine and Laminating Machine, 1 LOT",
+          pdfFile: "/ZSCMST-Redesigned/awards/B-056-2023-NOA.pdf"
+        },
+        {
+          refNo: "B-059-2023-NOA",
+          description: "Procurement of Office Supplies, Materials, Wireless Router and Accessories",
+          pdfFile: "/ZSCMST-Redesigned/awards/B-059-2023-NOA.pdf"
+        }
+      ],
+      2022: [
+        {
+          refNo: "B-052-2022-NOA",
+          description: "Procurement of Various Furniture and Fixture for Training and Extension Office",
+          pdfFile: "/ZSCMST-Redesigned/awards/B-052-2022-NOA.pdf"
+        }
+      ]
+    };
+
+    const yearListEl = document.getElementById("zscmstYearList");
+    const panelEl = document.getElementById("zscmstActivePanel");
+    const panelTitleEl = document.getElementById("zscmstPanelTitle");
+    const panelContentEl = document.getElementById("zscmstPanelContent");
+    const closePanelBtn = document.getElementById("zscmstClosePanelBtn");
+
+    const modalEl = document.getElementById("zscmstPdfModal");
+    const modalTitleEl = document.getElementById("zscmstPdfModalTitle");
+    const modalExternalEl = document.getElementById("zscmstPdfModalExternal");
+    const modalBodyEl = document.getElementById("zscmstPdfModalBody");
+    const modalCloseBtn = document.getElementById("zscmstPdfModalClose");
+
+    let activeSelection = null;
+    let emptyPdfBlobUrl = null;
+
+    function getEmptyPdfUrl() {
+      if (emptyPdfBlobUrl) return emptyPdfBlobUrl;
+
+      const pdfBytes = [
+        "%PDF-1.4\n",
+        "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n",
+        "2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n",
+        "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] >> endobj\n",
+        "xref\n0 4\n0000000000 65535 f \n0000000009 0000 n \n0000000058 0000 n \n0000000115 0000 n \n",
+        "trailer << /Size 4 /Root 1 0 R >>\nstartxref\n182\n%%EOF"
+      ].join("");
+
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      emptyPdfBlobUrl = URL.createObjectURL(blob);
+      return emptyPdfBlobUrl;
+    }
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderYearAccordions() {
+      yearListEl.innerHTML = YEARS.map((year, index) => {
+        const isOpen = index === 0;
+        return `
+          <div class="zscmst-proc-year-card ${isOpen ? "is-open" : ""}" data-year="${year}">
+            <button
+              type="button"
+              class="zscmst-proc-year-trigger"
+              aria-expanded="${isOpen}"
+              aria-controls="zscmst-year-body-${year}"
+            >
+              <span>${year}</span>
+              <span class="zscmst-proc-year-indicator">${isOpen ? "−" : "+"}</span>
+            </button>
+            <div id="zscmst-year-body-${year}" class="zscmst-proc-year-body">
+              <div class="zscmst-proc-grid-wrap">
+                <table class="zscmst-proc-grid">
+                  <thead>
+                    <tr>
+                      <th>Bid Opportunities</th>
+                      <th>Awarded Contracts</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <div class="zscmst-proc-cell-inner">
+                          <span class="zscmst-proc-item-label">Invitation to Bid</span>
+                          <button
+                            type="button"
+                            class="zscmst-proc-btn-view zscmst-proc-btn-blue"
+                            data-action="open-doc"
+                            data-year="${year}"
+                            data-type="ib"
+                          >View</button>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="zscmst-proc-cell-inner">
+                          <span class="zscmst-proc-item-label">Notice of Awards</span>
+                          <button
+                            type="button"
+                            class="zscmst-proc-btn-view zscmst-proc-btn-green"
+                            data-action="open-doc"
+                            data-year="${year}"
+                            data-type="noa"
+                          >View</button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function syncActiveButtonStates() {
+      document.querySelectorAll(".zscmst-proc-btn-view").forEach((btn) => {
+        const isMatch =
+          activeSelection &&
+          Number(btn.dataset.year) === activeSelection.year &&
+          btn.dataset.type === activeSelection.type;
+        btn.classList.toggle("is-active", Boolean(isMatch));
+      });
+    }
+
+    function renderEmbeddedInvitationPdf(year) {
+      const configuredUrl = INVITATION_TO_BID_PDF_BY_YEAR[year];
+      const pdfSrc = configuredUrl && configuredUrl.trim() ? configuredUrl.trim() : getEmptyPdfUrl();
+
+      panelTitleEl.textContent = `${year} — Invitation to Bid (Embedded PDF)`;
+      panelContentEl.innerHTML = `
+        <div class="zscmst-pdf-embed-wrap">
+          <embed
+            class="zscmst-pdf-embed"
+            src="${escapeHtml(pdfSrc)}"
+            type="application/pdf"
+            title="Invitation to Bid ${year} PDF"
+          />
+        </div>
+      `;
+    }
+
+    function renderNoticeOfAwardsTable(year) {
+      const rows = NOTICES_OF_AWARD_BY_YEAR[year] || [];
+      panelTitleEl.textContent = `${year} — Notice of Awards`;
+
+      if (!rows.length) {
+        panelContentEl.innerHTML = `<div class="zscmst-empty-state">No Notice of Awards uploaded for ${year} yet.</div>`;
+        return;
+      }
+
+      panelContentEl.innerHTML = `
+        <div class="zscmst-noa-table-wrap">
+          <table class="zscmst-noa-table">
+            <thead>
+              <tr>
+                <th>Reference Number</th>
+                <th>Description</th>
+                <th>Document</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows
+                .map(
+                  (r, idx) => `
+                <tr>
+                  <td class="zscmst-noa-ref">${escapeHtml(r.refNo)}</td>
+                  <td>${escapeHtml(r.description)}</td>
+                  <td>
+                    <button type="button" class="zscmst-noa-pdf-link" data-noa-index="${idx}">
+                      ${escapeHtml(r.refNo)}.pdf
+                    </button>
+                  </td>
+                </tr>
+              `
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      panelContentEl.querySelectorAll("[data-noa-index]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = rows[Number(btn.dataset.noaIndex)];
+          if (item) openNoaPdfModal(item);
+        });
+      });
+    }
+
+    function openNoaPdfModal(item) {
+      const safePdfUrl = encodeURI(item.pdfFile);
+      modalTitleEl.textContent = `${item.refNo}.pdf`;
+      modalExternalEl.href = safePdfUrl;
+      modalBodyEl.innerHTML = `
+        <embed
+          class="zscmst-modal-pdf-embed"
+          src="${escapeHtml(safePdfUrl)}"
+          type="application/pdf"
+          title="${escapeHtml(item.refNo)} PDF"
+        />
+      `;
+      modalEl.classList.add("is-open");
+    }
+
+    function closeNoaPdfModal() {
+      modalEl.classList.remove("is-open");
+      modalBodyEl.innerHTML = "";
+    }
+
+    function openSelection(year, type) {
+      activeSelection = { year, type };
+      syncActiveButtonStates();
+      panelEl.hidden = false;
+
+      if (type === "ib") {
+        renderEmbeddedInvitationPdf(year);
+      } else {
+        renderNoticeOfAwardsTable(year);
+      }
+
+      panelEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closeSelection() {
+      activeSelection = null;
+      syncActiveButtonStates();
+      panelEl.hidden = true;
+      panelContentEl.innerHTML = "";
+    }
+
+    yearListEl.addEventListener("click", (event) => {
+      const trigger = event.target.closest(".zscmst-proc-year-trigger");
+      if (trigger) {
+        const card = trigger.closest(".zscmst-proc-year-card");
+        const willOpen = !card.classList.contains("is-open");
+        card.classList.toggle("is-open", willOpen);
+        trigger.setAttribute("aria-expanded", String(willOpen));
+        const indicator = trigger.querySelector(".zscmst-proc-year-indicator");
+        if (indicator) indicator.textContent = willOpen ? "−" : "+";
+        return;
+      }
+
+      const viewBtn = event.target.closest('[data-action="open-doc"]');
+      if (viewBtn) {
+        openSelection(Number(viewBtn.dataset.year), viewBtn.dataset.type);
+      }
+    });
+
+    closePanelBtn.addEventListener("click", closeSelection);
+    modalCloseBtn.addEventListener("click", closeNoaPdfModal);
+
+    modalEl.addEventListener("click", (event) => {
+      if (event.target === modalEl) {
+        closeNoaPdfModal();
+      }
+    });
+
+    renderYearAccordions();
+  })();
+</script>
