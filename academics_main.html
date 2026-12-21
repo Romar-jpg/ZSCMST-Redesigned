@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academics | ZSCMST</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- Color Palette & Basic Variables (matches admission.html) --- */
+    :root {
+      --navy-dark: #0A3668;
+      --marine-blue: #0B4F8A;
+      --marine-blue-hover: #083D6B;
+      --poster-blue: #0C3D86;
+      --nav-bg: #1262A8;
+      --teal-portal: #0E8A78;
+      --teal-portal-hover: #0B7062;
+      --callout-bg: #DCEAFE;
+      --page-bg: #EDF9FF;
+      --surface: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border-light: #CBD5E1;
+      --border-subtle: #E2E8F0;
+      --max-width: 1080px;
+    }
+
+    /* --- Reset --- */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-main);
+      background-color: var(--page-bg);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--marine-blue);
+    }
+
+    .page-wrapper {
+      background-color: var(--surface);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* --- TEMPORARY HEADER (matches admission.html) --- */
+    .site-header {
+      background-color: var(--marine-blue);
+      /* TODO: Optional — replace gradient with your wave header image */
+      background-image: linear-gradient(135deg, #0A3E73 0%, #156DB8 100%);
+      color: #FFFFFF;
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px 24px 16px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .college-seal {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-dark);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .college-seal img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      color: #FFFFFF;
+      text-transform: uppercase;
+    }
+
+    .brand-tagline {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(14px, 1.5vw, 17px);
+      color: #E2EEFA;
+      margin-top: 2px;
+      margin-bottom: 12px;
+    }
+
+    .agency-seals {
+      display: flex;
+      flex-wrap: wrap;
+      background-color: #FFFFFF;
+      border-radius: 2px;
+      width: fit-content;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .agency-seal-item {
+      height: 44px;
+      padding: 4px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border-subtle);
+      color: var(--navy-dark);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .agency-seal-item:last-child {
+      border-right: none;
+    }
+
+    .agency-seal-item img {
+      max-height: 36px;
+      width: auto;
+    }
+
+    /* --- Navigation Bar (desktop hover shortcut + trap-free mobile link) --- */
+    .site-nav {
+      background-color: var(--nav-bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .nav-links > li {
+      position: relative;
+    }
+
+    .nav-links > li > a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 14px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+    }
+
+    .nav-links > li > a:hover,
+    .nav-links > li > a:focus-visible {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-links > li > a[aria-current="page"] {
+      border-bottom-color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .nav-caret {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .nav-dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 240px;
+      list-style: none;
+      background-color: var(--surface);
+      border: 1px solid var(--border-light);
+      border-top: 2px solid var(--navy-dark);
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 12px 24px -8px rgba(10, 54, 104, 0.2);
+      padding: 6px 0;
+      z-index: 20;
+    }
+
+    @media (min-width: 901px) {
+      .has-dropdown:hover > .nav-dropdown,
+      .has-dropdown:focus-within > .nav-dropdown {
+        display: block;
+      }
+    }
+
+    .nav-dropdown a {
+      display: block;
+      padding: 9px 16px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-dropdown a:hover,
+    .nav-dropdown a:focus-visible {
+      background-color: var(--callout-bg);
+      color: var(--navy-dark);
+    }
+
+    .nav-portal {
+      margin-left: auto;
+    }
+
+    .nav-links > li > a.btn-portal {
+      background-color: var(--teal-portal);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 4px;
+      border-bottom: none;
+      margin: 6px 0;
+    }
+
+    .nav-links > li > a.btn-portal:hover {
+      background-color: var(--teal-portal-hover);
+    }
+
+    /* --- Main Content --- */
+    .main-content {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+      flex: 1;
+    }
+
+    .breadcrumb {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .breadcrumb a {
+      color: var(--marine-blue);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .page-title {
+      font-size: clamp(28px, 3.2vw, 36px);
+      font-weight: 700;
+      color: var(--navy-dark);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .page-intro {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 68ch;
+    }
+
+    /* --- 3 Horizontal Hub Tabs --- */
+    .hub-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hub-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 50px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      background-color: var(--surface);
+      border: 1.5px solid var(--border-light);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .hub-tab svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .hub-tab:hover,
+    .hub-tab:focus-visible {
+      border-color: var(--marine-blue);
+      background-color: #F4F9FF;
+    }
+
+    .hub-tab[aria-selected="true"] {
+      background-color: var(--navy-dark);
+      border-color: var(--navy-dark);
+      color: #FFFFFF;
+    }
+
+    .panel-header {
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--navy-dark);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .panel-header h3 {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .panel-count {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* --- TAB 1: Symmetrical 3x2 Notion-Style Cards (drawer lift hover) --- */
+    .notion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .notion-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: 0 1px 2px rgba(10, 54, 104, 0.05);
+      transform: translateY(0);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 220ms ease;
+    }
+
+    .notion-card:hover,
+    .notion-card:focus-visible {
+      z-index: 2;
+      border-color: var(--marine-blue);
+      transform: translateY(-6px);
+      box-shadow: 0 14px 24px -8px rgba(10, 54, 104, 0.2),
+                  0 4px 8px -2px rgba(10, 54, 104, 0.1);
+    }
+
+    .notion-card:active {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px -4px rgba(10, 54, 104, 0.16);
+    }
+
+    .notion-card-cover {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: #EEF4FA;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .notion-card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .cover-placeholder {
+      width: 100%;
+      height: 100%;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      color: var(--marine-blue);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .cover-placeholder svg {
+      width: 28px;
+      height: 28px;
+      opacity: 0.75;
+    }
+
+    .notion-card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .notion-card-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .notion-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .notion-card-meta {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--marine-blue);
+    }
+
+    .notion-card-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+
+    .notion-card-cta {
+      margin-top: auto;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .notion-card:hover .notion-card-cta,
+    .notion-card:focus-visible .notion-card-cta {
+      color: var(--marine-blue);
+    }
+
+    /* --- TAB 2: 5-Page Academic Calendar Viewer --- */
+    .calendar-box {
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--marine-blue);
+      border-radius: 6px;
+      background-color: var(--surface);
+      padding: 18px 20px 20px;
+    }
+
+    .calendar-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+    }
+
+    .calendar-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cal-tab {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      background-color: var(--surface);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .cal-tab:hover,
+    .cal-tab:focus-visible {
+      border-color: var(--marine-blue);
+      color: var(--navy-dark);
+    }
+
+    .cal-tab.is-active {
+      background-color: var(--marine-blue);
+      border-color: var(--marine-blue);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .cal-full-link {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--marine-blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    .calendar-stage {
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 16px;
+    }
+
+    .calendar-stage img {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 4px;
+    }
+
+    .calendar-pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .cal-nav-btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      background-color: var(--surface);
+      color: var(--marine-blue);
+      cursor: pointer;
+    }
+
+    .cal-nav-btn:hover:not(:disabled),
+    .cal-nav-btn:focus-visible:not(:disabled) {
+      border-color: var(--marine-blue);
+      background-color: #F4F9FF;
+    }
+
+    .cal-nav-btn:disabled {
+      color: var(--text-muted);
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .cal-counter {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* --- TAB 3: HTML/CSS Recreation of the Official "Programs Offered" Poster --- */
+    .programs-poster {
+      max-width: 740px;
+      margin: 0 auto;
+      background-color: var(--poster-blue);
+      color: #FFFFFF;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--navy-dark);
+    }
+
+    .poster-banner {
+      position: relative;
+      height: 160px;
+      background-image: linear-gradient(135deg, #072B61 0%, #1559B3 100%);
+      border-bottom: 3px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .poster-banner-hint {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .poster-seal-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: -54px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .poster-seal {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 4px solid #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-dark);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px;
+      box-shadow: 0 6px 16px rgba(7, 43, 97, 0.35);
+    }
+
+    .poster-seal img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .poster-body {
+      padding: 18px 40px 44px;
+    }
+
+    .poster-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .poster-heading h4 {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .poster-heading p {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #E2EEFA;
+    }
+
+    .poster-group {
+      margin-bottom: 24px;
+    }
+
+    .poster-group:last-child {
+      margin-bottom: 0;
+    }
+
+    /* White rounded pill header matching the live ZSCMST poster */
+    .poster-pill {
+      display: inline-block;
+      background-color: #FFFFFF;
+      color: var(--poster-blue);
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      padding: 7px 20px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .poster-list {
+      list-style: none;
+      padding-left: 16px;
+    }
+
+    .poster-list li {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #F8FAFC;
+      padding: 3px 0;
+    }
+
+    .poster-list li + li {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .poster-footnote {
+      max-width: 740px;
+      margin: 16px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .poster-footnote a {
+      font-weight: 700;
+      color: var(--marine-blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* --- Motion Preference Safeguard --- */
+    @media (prefers-reduced-motion: reduce) {
+      .notion-card,
+      .hub-tab {
+        transition: none;
+      }
+
+      .notion-card:hover,
+      .notion-card:focus-visible,
+      .notion-card:active {
+        transform: none;
+      }
+    }
+
+    /* --- TEMPORARY FOOTER (matches admission.html) --- */
+    .site-footer {
+      background-color: var(--navy-dark);
+      color: #E2EEFA;
+      padding: 20px 24px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* --- Mobile & Tablet Breakpoints --- */
+    @media (max-width: 900px) {
+      .nav-toggle {
+        display: inline-block;
+      }
+
+      .nav-inner {
+        flex-wrap: wrap;
+        padding: 8px 16px;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 0 12px;
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-links > li > a {
+        display: block;
+        padding: 10px 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      /* Hide caret on mobile so Academics is clearly a direct link (fixes drawer trap) */
+      .nav-caret {
+        display: none;
+      }
+
+      .nav-links > li > a[aria-current="page"] {
+        border-bottom-color: #FFFFFF;
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .nav-portal {
+        margin-left: 0;
+        margin-top: 8px;
+      }
+
+      .nav-links > li > a.btn-portal {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .notion-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 16px;
+        gap: 12px;
+      }
+
+      .college-seal {
+        width: 72px;
+        height: 72px;
+      }
+
+      .agency-seal-item {
+        height: 38px;
+        padding: 4px 8px;
+        font-size: 10px;
+      }
+
+      .main-content {
+        padding: 28px 16px 48px;
+      }
+
+      .hub-tabs {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .hub-tab {
+        justify-content: flex-start;
+        padding: 12px 16px;
+      }
+
+      .poster-banner {
+        height: 120px;
+      }
+
+      .poster-seal-wrap {
+        margin-top: -42px;
+      }
+
+      .poster-seal {
+        width: 84px;
+        height: 84px;
+      }
+
+      .poster-body {
+        padding: 14px 20px 30px;
+      }
+
+      .poster-list {
+        padding-left: 10px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .notion-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .calendar-box {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- TEMPORARY HEADER -->
+    <header class="site-header">
+      <div class="header-inner">
+        <!-- TODO: Replace placeholder div with <img src="assets/zscmst-seal.png" alt="ZSCMST Seal"> -->
+        <div class="college-seal">ZSCMST<br>Seal</div>
+
+        <div class="brand-text">
+          <h1>Zamboanga State College of Marine Sciences and Technology</h1>
+          <p class="brand-tagline">Center of Excellence in Fisheries</p>
+
+          <div class="agency-seals" aria-label="Government and accreditation seals">
+            <div class="agency-seal-item">Transparency<br>Seal</div>
+            <div class="agency-seal-item">Freedom of<br>Information</div>
+            <div class="agency-seal-item">Citizen's<br>Charter</div>
+            <div class="agency-seal-item">WURI</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NAVIGATION -->
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-inner">
+          <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav">
+            Menu
+          </button>
+
+          <ul class="nav-links" id="mainNav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="admission.html">Admission</a></li>
+            <li class="has-dropdown">
+              <!-- Direct link on mobile (no drawer trap); hover shortcuts on desktop -->
+              <a href="academics.html" aria-current="page">
+                Academics
+                <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </a>
+              <ul class="nav-dropdown" aria-label="Academics quick links">
+                <li><a href="#colleges" data-open-tab="tab-colleges">Colleges &amp; Schools (6)</a></li>
+                <li><a href="#calendar" data-open-tab="tab-calendar">Academic Calendar</a></li>
+                <li><a href="#programs" data-open-tab="tab-programs">All Programs at a Glance</a></li>
+              </ul>
+            </li>
+            <li><a href="careers.html">Career Opportunities</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="procurement.html">Procurement</a></li>
+            <li><a href="linkages.html">Linkages</a></li>
+            <li class="nav-portal">
+              <!-- TODO: Replace with official Student Portal URL -->
+              <a href="#REPLACE-WITH-STUDENT-PORTAL-URL" class="btn-portal">Student Portal</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="academics-hub">
+      <p class="breadcrumb"><a href="index.html">Home</a> / Academics</p>
+      <h2 class="page-title">Academics</h2>
+      <p class="page-intro">
+        Choose a section below to browse ZSCMST's colleges, check the academic calendar, or view all degree programs at a glance.
+      </p>
+
+      <!-- 3 HORIZONTAL TABS -->
+      <div class="hub-tabs" role="tablist" aria-label="Academics sections">
+        <button type="button" class="hub-tab" id="tab-colleges" role="tab" aria-selected="true" aria-controls="panel-colleges" data-hash="#colleges">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          <span>Colleges &amp; Schools (6)</span>
+        </button>
+
+        <button type="button" class="hub-tab" id="tab-calendar" role="tab" aria-selected="false" aria-controls="panel-calendar" data-hash="#calendar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span>Academic Calendar (5 Pages)</span>
+        </button>
+
+        <button type="button" class="hub-tab" id="tab-programs" role="tab" aria-selected="false" aria-controls="panel-programs" data-hash="#programs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"/>
+            <line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/>
+            <circle cx="4" cy="6" r="1" fill="currentColor"/>
+            <circle cx="4" cy="12" r="1" fill="currentColor"/>
+            <circle cx="4" cy="18" r="1" fill="currentColor"/>
+          </svg>
+          <span>All Programs at a Glance</span>
+        </button>
+      </div>
+
+      <!-- TAB PANEL 1: COLLEGES & SCHOOLS (Symmetrical 3x2 Notion Cards) -->
+      <section id="panel-colleges" role="tabpanel" aria-labelledby="tab-colleges">
+        <div class="panel-header">
+          <h3>Colleges &amp; Academic Units</h3>
+          <span class="panel-count">6 Academic Units</span>
+        </div>
+
+        <div class="notion-grid">
+          <!-- Card 1: CME -->
+          <a href="https://cme.zscmst.edu.ph/" class="notion-card" target="_blank" rel="noopener noreferrer">
+            <div class="notion-card-cover">
+              <!-- TODO: Replace with <img src="academics/cme.jpg" alt="College of Maritime Education"> -->
+              <div class="cover-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                <span>Insert CME photo</span>
+              </div>
+            </div>
+            <div class="notion-card-body">
+              <div class="notion-card-title-row">
+                <span class="notion-card-title">College of Maritime Education</span>
+              </div>
+              <span class="notion-card-meta">3 Undergraduate Programs</span>
+              <span class="notion-card-sub">Marine Transportation, Marine Engineering, Marine Electronics</span>
+              <span class="notion-card-cta">View College &#8599;</span>
+            </div>
+          </a>
+
+          <!-- Card 2: CFAS -->
+          <!-- TODO: Update href to CFAS page (e.g., cfas.html) -->
+          <a href="#REPLACE-WITH-CFAS-URL" class="notion-card">
+            <div class="notion-card-cover">
+              <!-- TODO: Replace with <img src="academics/cfas.jpg" alt="College of Fisheries and Allied Sciences"> -->
+              <div class="cover-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                <span>Insert CFAS photo</span>
+              </div>
+            </div>
+            <div class="notion-card-body">
+              <div class="notion-card-title-row">
+                <span class="notion-card-title">College of Fisheries and Allied Sciences</span>
+              </div>
+              <span class="notion-card-meta">7 Undergraduate Programs</span>
+              <span class="notion-card-sub">Fisheries, Aquaculture, Food Tech, Marine Biology, Env. Science</span>
+              <span class="notion-card-cta">View College &rarr;</span>
+            </div>
+          </a>
+
+          <!-- Card 3: CTE -->
+          <!-- TODO: Update href to CTE page -->
+          <a href="#REPLACE-WITH-CTE-URL" class="notion-card">
+            <div class="notion-card-cover">
+              <!-- TODO: Replace with <img src="academics/cte.jpg" alt="College of Teacher Education"> -->
+              <div class="cover-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                <span>Insert CTE photo</span>
+              </div>
+            </div>
+            <div class="notion-card-body">
+              <div class="notion-card-title-row">
+                <span class="notion-card-title">College of Teacher Education</span>
+              </div>
+              <span class="notion-card-meta">7 Undergraduate Majors</span>
+              <span class="notion-card-sub">BSEd (Sciences, English, Filipino, Math) and BTLEd majors</span>
+              <span class="notion-card-cta">View College &rarr;</span>
+            </div>
+          </a>
+
+          <!-- Card 4: CLA -->
+          <!-- TODO: Update href to CLA page -->
+          <a href="#REPLACE-WITH-CLA-URL" class="notion-card">
+            <div class="notion-card-cover">
+              <!-- TODO: Replace with <img src="academics/cla.jpg" alt="College of Liberal Arts"> -->
+              <div class="cover-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                <span>Insert CLA photo</span>
+              </div>
+            </div>
+            <div class="notion-card-body">
+              <div class="notion-card-title-row">
+                <span class="notion-card-title">College of Liberal Arts</span>
+              </div>
+              <span class="notion-card-meta">2 Undergraduate Programs</span>
+              <span class="notion-card-sub">English Language Studies, Batsilyer ng Sining sa Filipino</span>
+              <span class="notion-card-cta">View College &rarr;</span>
+            </div>
+          </a>
+
+          <!-- Card 5: CBM -->
+          <!-- TODO: Update href to CBM page -->
+          <a href="#REPLACE-WITH-CBM-URL" class="notion-card">
+            <div class="notion-card-cover">
+              <!-- TODO: Replace with <img src="academics/cbm.jpg" alt="College of Business and Management"> -->
+              <div class="cover-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                <span>Insert CBM photo</span>
+              </div>
+            </div>
+            <div class="notion-card-body">
+              <div class="notion-card-title-row">
+                <span class="notion-card-title">College of Business and Management</span>
+              </div>
+              <span class="notion-card-meta">2 Undergraduate Programs</span>
+              <span class="notion-card-sub">Hospitality Management, Tourism Management</span>
+              <span class="notion-card-cta">View College &rarr;</span>
+            </div>
+          </a>
+
+          <!-- Card 6: Graduate School -->
+          <!-- TODO: Update href to Graduate School page -->
+          <a href="#REPLACE-WITH-GRAD-SCHOOL-URL" class="notion-card">
+            <div class="notion-card-cover">
+              <!-- TODO: Replace with <img src="academics/graduate-school.jpg" alt="Graduate School"> -->
+              <div class="cover-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                <span>Insert Graduate School photo</span>
+              </div>
+            </div>
+            <div class="notion-card-body">
+              <div class="notion-card-title-row">
+                <span class="notion-card-title">Graduate School</span>
+              </div>
+              <span class="notion-card-meta">10 Postgraduate Programs</span>
+              <span class="notion-card-sub">MS Fisheries, Marine Biodiversity, Maritime Mgmt, Education, MPM</span>
+              <span class="notion-card-cta">View Programs &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- TAB PANEL 2: ACADEMIC CALENDAR (5 Pages) -->
+      <section id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
+        <div class="panel-header">
+          <h3>Academic Calendar</h3>
+          <span class="panel-count">5 Pages</span>
+        </div>
+
+        <div class="calendar-box">
+          <div class="calendar-toolbar">
+            <div class="calendar-tabs" role="tablist" aria-label="Academic calendar pages">
+              <!-- TODO: Point data-src values to your 5 saved calendar images -->
+              <button type="button" class="cal-tab is-active" role="tab" aria-selected="true"
+                      data-src="academics/calendar/page-1.jpg"
+                      data-alt="ZSCMST Academic Calendar - Page 1">Page 1</button>
+              <button type="button" class="cal-tab" role="tab" aria-selected="false"
+                      data-src="academics/calendar/page-2.jpg"
+                      data-alt="ZSCMST Academic Calendar - Page 2">Page 2</button>
+              <button type="button" class="cal-tab" role="tab" aria-selected="false"
+                      data-src="academics/calendar/page-3.jpg"
+                      data-alt="ZSCMST Academic Calendar - Page 3">Page 3</button>
+              <button type="button" class="cal-tab" role="tab" aria-selected="false"
+                      data-src="academics/calendar/page-4.jpg"
+                      data-alt="ZSCMST Academic Calendar - Page 4">Page 4</button>
+              <button type="button" class="cal-tab" role="tab" aria-selected="false"
+                      data-src="academics/calendar/page-5.jpg"
+                      data-alt="ZSCMST Academic Calendar - Page 5">Page 5</button>
+            </div>
+
+            <a id="calFullLink" href="academics/calendar/page-1.jpg" class="cal-full-link" target="_blank" rel="noopener noreferrer">
+              Open full size &#8599;
+            </a>
+          </div>
+
+          <div class="calendar-stage">
+            <img id="calPreviewImg" src="academics/calendar/page-1.jpg" alt="ZSCMST Academic Calendar - Page 1">
+          </div>
+
+          <div class="calendar-pager">
+            <button type="button" id="calPrev" class="cal-nav-btn" disabled>&larr; Previous</button>
+            <span id="calCounter" class="cal-counter">Page 1 of 5</span>
+            <button type="button" id="calNext" class="cal-nav-btn">Next &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB PANEL 3: ALL PROGRAMS AT A GLANCE (Official Poster Design in Crisp HTML/CSS) -->
+      <section id="panel-programs" role="tabpanel" aria-labelledby="tab-programs" hidden>
+        <div class="panel-header">
+          <h3>All Programs at a Glance</h3>
+          <span class="panel-count">31 Programs Across 6 Units</span>
+        </div>
+
+        <article class="programs-poster" aria-label="Programs Offered at ZSCMST">
+          <!-- Top banner (swap gradient with group photo using the TODO comment in CSS) -->
+          <div class="poster-banner">
+            <!-- TODO: Delete this span once you add your banner photo -->
+            <span class="poster-banner-hint">Optional: top campus / students banner photo</span>
+          </div>
+
+          <div class="poster-seal-wrap">
+            <!-- TODO: Replace placeholder div with <img src="assets/zscmst-seal.png" alt="ZSCMST Seal"> -->
+            <div class="poster-seal">ZSCMST<br>Seal</div>
+          </div>
+
+          <div class="poster-body">
+            <header class="poster-heading">
+              <h4>Programs Offered</h4>
+              <p>Make ZSCMST your choice for college!</p>
+            </header>
+
+            <div class="poster-group">
+              <h5 class="poster-pill">College of Maritime Education</h5>
+              <ul class="poster-list">
+                <li>Bachelor of Science in Marine Transportation</li>
+                <li>Bachelor of Science in Marine Engineering</li>
+                <li>Diploma in Marine Electronics and Communication Technology</li>
+              </ul>
+            </div>
+
+            <div class="poster-group">
+              <h5 class="poster-pill">College of Fisheries and Allied Sciences</h5>
+              <ul class="poster-list">
+                <li>Bachelor of Science in Fisheries</li>
+                <li>Bachelor of Science in Fisheries &ndash; Post-Harvest Technology (Ladderized)</li>
+                <li>Bachelor of Science in Aquaculture</li>
+                <li>Bachelor of Science in Food Technology</li>
+                <li>Bachelor of Science in Marine Biology</li>
+                <li>Bachelor of Science in Environmental Science</li>
+                <li>Bachelor of Science in Marine Fisheries Technology</li>
+              </ul>
+            </div>
+
+            <div class="poster-group">
+              <h5 class="poster-pill">College of Teacher Education</h5>
+              <ul class="poster-list">
+                <li>Bachelor of Secondary Education major in Sciences</li>
+                <li>Bachelor of Secondary Education major in English</li>
+                <li>Bachelor of Secondary Education major in Filipino</li>
+                <li>Bachelor of Secondary Education major in Mathematics</li>
+                <li>Bachelor in Technology Livelihood Education major in Home Economics</li>
+                <li>Bachelor in Technology Livelihood Education major in Agri-Fishery Arts</li>
+                <li>Bachelor in Technology Livelihood Education major in Information and Communication Technology</li>
+              </ul>
+            </div>
+
+            <div class="poster-group">
+              <h5 class="poster-pill">College of Liberal Arts</h5>
+              <ul class="poster-list">
+                <li>Bachelor of Arts in English Language Studies</li>
+                <li>Batsilyer ng Sining sa Filipino</li>
+              </ul>
+            </div>
+
+            <div class="poster-group">
+              <!-- Standardized from "College of Business Management" on the original poster -->
+              <h5 class="poster-pill">College of Business and Management</h5>
+              <ul class="poster-list">
+                <li>Bachelor of Science in Hospitality Management</li>
+                <li>Bachelor of Science in Tourism Management</li>
+              </ul>
+            </div>
+
+            <div class="poster-group">
+              <!-- Standardized from "Graduate Programs" on the original poster -->
+              <h5 class="poster-pill">Graduate School</h5>
+              <ul class="poster-list">
+                <!-- TODO: Double-check line 1 acronym (MFM AT vs MSF-AT) against high-res original poster -->
+                <li>Master of Science in Fisheries major in Aquaculture Technology</li>
+                <li>Master of Science in Fisheries major in Aquaculture (MSF-Aqua)</li>
+                <li>Master of Science in Marine Biodiversity (MSMB)</li>
+                <li>Master in Maritime Management (MMM)</li>
+                <li>Master of Arts in Teaching Marine Transportation (MATMT)</li>
+                <li>Master of Arts in Home Economics (MAHE)</li>
+                <li>Master of Arts in Teaching English for Specific Purposes (MATESP)</li>
+                <li>Master of Arts in Education major in Alternative Learning System (MAEd ALS)</li>
+                <li>Master of Arts in Education major in Filipino (MAEd FIL)</li>
+                <li>Master in Public Management (MPM)</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <div class="poster-footnote">
+          <span>Recreated as readable, searchable web text from the official Programs Offered poster.</span>
+          <!-- TODO: Optional — link directly to the original poster image file -->
+          <a href="#REPLACE-WITH-POSTER-FILE-URL" target="_blank" rel="noopener noreferrer">
+            View original poster image &#8599;
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- TEMPORARY FOOTER -->
+    <footer class="site-footer">
+      &copy; 2026 Zamboanga State College of Marine Sciences and Technology
+    </footer>
+
+  </div>
+
+  <script>
+    // Mobile navigation drawer
+    const navToggle = document.getElementById("navToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.textContent = isOpen ? "Close" : "Menu";
+    });
+
+    // 3 Horizontal Hub Tabs
+    const hubTabs = Array.from(document.querySelectorAll(".hub-tab"));
+
+    function activateTab(tabId, updateHash = true) {
+      const targetTab = document.getElementById(tabId);
+      if (!targetTab) return;
+
+      hubTabs.forEach((tab) => {
+        const isActive = tab === targetTab;
+        tab.setAttribute("aria-selected", String(isActive));
+        const panel = document.getElementById(tab.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !isActive;
+      });
+
+      if (updateHash && targetTab.dataset.hash) {
+        history.replaceState(null, "", targetTab.dataset.hash);
+      }
+    }
+
+    hubTabs.forEach((tab) => {
+      tab.addEventListener("click", () => activateTab(tab.id));
+    });
+
+    // Desktop navbar dropdown shortcuts switch tabs smoothly
+    document.querySelectorAll("[data-open-tab]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        activateTab(link.dataset.openTab);
+        document.getElementById("academics-hub").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    // Open matching tab when loaded with #colleges, #calendar, or #programs
+    function syncTabFromHash() {
+      const map = {
+        "#colleges": "tab-colleges",
+        "#calendar": "tab-calendar",
+        "#programs": "tab-programs"
+      };
+      if (map[window.location.hash]) {
+        activateTab(map[window.location.hash], false);
+      }
+    }
+    syncTabFromHash();
+    window.addEventListener("hashchange", syncTabFromHash);
+
+    // 5-Page Academic Calendar Switcher
+    const calTabs = Array.from(document.querySelectorAll(".cal-tab"));
+    const calImg = document.getElementById("calPreviewImg");
+    const calFullLink = document.getElementById("calFullLink");
+    const calPrev = document.getElementById("calPrev");
+    const calNext = document.getElementById("calNext");
+    const calCounter = document.getElementById("calCounter");
+
+    let currentCalIndex = 0;
+
+    function showCalPage(index) {
+      currentCalIndex = index;
+      const activeTab = calTabs[index];
+
+      calTabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.classList.toggle("is-active", selected);
+        tab.setAttribute("aria-selected", String(selected));
+      });
+
+      calImg.src = activeTab.dataset.src;
+      calImg.alt = activeTab.dataset.alt;
+      calFullLink.href = activeTab.dataset.src;
+      calCounter.textContent = `Page ${index + 1} of ${calTabs.length}`;
+      calPrev.disabled = index === 0;
+      calNext.disabled = index === calTabs.length - 1;
+    }
+
+    calTabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => showCalPage(i));
+    });
+
+    calPrev.addEventListener("click", () => {
+      if (currentCalIndex > 0) showCalPage(currentCalIndex - 1);
+    });
+
+    calNext.addEventListener("click", () => {
+      if (currentCalIndex < calTabs.length - 1) showCalPage(currentCalIndex + 1);
+    });
+  </script>
+</body>
+</html>
