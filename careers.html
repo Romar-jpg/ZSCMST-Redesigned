@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth scroll-pt-[100px]">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Opportunities | Zamboanga State College of Marine Sciences and Technology</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Fonts matched to HOMETAB.html and index.html -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+            academic: ['Merriweather', 'Georgia', 'serif'],
+          },
+          colors: {
+            marine: {
+              950: '#001B3A',
+              900: '#002B5B',
+              800: '#00509D',
+              700: '#006494',
+              600: '#0096C7',
+              500: '#0096C7',
+              100: '#E0F4FC',
+              50: '#F0F9FF',
+            },
+            gold: {
+              500: '#F4B400',
+              600: '#D99B00',
+              100: '#FEF6D8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <!-- Header -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 bg-marine-900 text-white border-b-4 border-gold-500 shadow-lg">
+    <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex items-center justify-between h-24 gap-6">
+        <a href="HOMETAB.html" class="flex items-center gap-3.5 group shrink-0">
+          <img
+            src="https://zscmst.edu.ph/wp-content/uploads/2026/01/logo-1.png"
+            alt="ZSCMST Official Seal"
+            class="w-14 h-14 sm:w-16 sm:h-16 object-contain shrink-0"
+          />
+          <div>
+            <h1 class="font-academic font-bold text-white text-sm sm:text-base leading-tight group-hover:text-gold-500 transition-colors max-w-[270px] sm:max-w-[320px]">
+              Zamboanga State College of Marine Sciences and Technology
+            </h1>
+            <p class="text-[11px] uppercase tracking-widest text-marine-100 mt-0.5">
+              Center of Excellence for Fisheries
+            </p>
+          </div>
+        </a>
+
+        <nav class="hidden xl:flex items-center justify-end flex-1 gap-1.5 2xl:gap-3" aria-label="Main University Navigation">
+          <a href="HOMETAB.html" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            Home
+          </a>
+          <a href="history.html" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            History
+          </a>
+          <a href="admission.html" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            Admission
+          </a>
+          <a href="https://zscmst.edu.ph/" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            Academics
+          </a>
+          <a href="#top" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-marine-800 border-b-2 border-gold-500">
+            Career Opportunities
+          </a>
+          <a href="index.html" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            Research
+          </a>
+          <a href="https://zscmst.edu.ph/" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            Procurement
+          </a>
+        </nav>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="xl:hidden p-2.5 border border-white/25 text-white hover:bg-marine-800 shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden xl:hidden bg-marine-950 border-t border-white/15 px-4 py-4 space-y-1">
+      <a href="HOMETAB.html" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">Home</a>
+      <a href="history.html" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">History</a>
+      <a href="admission.html" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">Admission</a>
+      <a href="https://zscmst.edu.ph/" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">Academics</a>
+      <a href="#top" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-gold-500 bg-marine-900">Career Opportunities</a>
+      <a href="index.html" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">Research</a>
+      <a href="https://zscmst.edu.ph/" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">Procurement</a>
+    </div>
+  </header>
+
+  <main id="top" class="pt-[100px]">
+
+    <!-- Page Hero -->
+    <section class="relative bg-gradient-to-br from-marine-950 via-marine-900 to-marine-800 text-white overflow-hidden">
+      <!-- Remove this img tag if you prefer a plain navy gradient background -->
+      <img
+        src="assets/career-hero-bg.png"
+        alt=""
+        onerror="this.style.display='none'"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-20 z-0 pointer-events-none"
+      />
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 lg:pt-12 lg:pb-24">
+        <nav aria-label="Breadcrumb" class="text-[11px] font-bold uppercase tracking-widest mb-3">
+          <a href="HOMETAB.html" class="text-slate-300 hover:text-white transition-colors">Home</a>
+          <span class="mx-2 text-slate-400">/</span>
+          <span class="text-gold-500">Career Opportunities</span>
+        </nav>
+
+        <h2 class="font-academic font-black text-3xl sm:text-4xl lg:text-[2.75rem] leading-tight text-white">
+          Career Opportunities
+        </h2>
+        <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl mt-3">
+          ZSCMST invites qualified and competent applicants to apply for the vacant positions below. Deadline for submission: <strong class="text-gold-500">December 20, 2026</strong>.
+        </p>
+
+        <!-- Summary Pills (matched to official flyers) -->
+        <div class="flex flex-wrap items-center gap-2.5 mt-6">
+          <span class="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-white">
+            26 Total Vacant Slots
+          </span>
+          <span class="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-white">
+            22 Instructor I Slots (15 Programs)
+          </span>
+          <span class="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-white">
+            4 Non-Teaching Plantilla Roles
+          </span>
+          <span class="px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/50 text-xs font-semibold text-gold-500">
+            Deadline: Dec 20, 2026
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overlapping Search & Dropdown Bar -->
+    <section class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10">
+      <div class="bg-white border border-slate-200 rounded-xl shadow-md p-3.5 sm:p-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-6">
+            <label for="searchInput" class="sr-only">Search job title, office, or keyword</label>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search job title, office, or keyword (e.g., Fisheries, Clerk)..."
+              class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-lg bg-white placeholder:text-slate-400 focus:border-marine-800 focus:ring-2 focus:ring-marine-100 focus:outline-none transition-colors"
+            />
+          </div>
+          <div class="md:col-span-3">
+            <label for="categorySelect" class="sr-only">Filter by category</label>
+            <select
+              id="categorySelect"
+              class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white text-slate-700 focus:border-marine-800 focus:ring-2 focus:ring-marine-100 focus:outline-none transition-colors"
+            >
+              <option value="all">Category: All</option>
+              <option value="faculty">Category: Faculty</option>
+              <option value="non-teaching">Category: Non-Teaching</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <label for="sgSelect" class="sr-only">Filter by salary grade</label>
+            <select
+              id="sgSelect"
+              class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white text-slate-700 focus:border-marine-800 focus:ring-2 focus:ring-marine-100 focus:outline-none transition-colors"
+            >
+              <option value="all">Salary Grade: All</option>
+              <option value="SG 12">Salary Grade: SG 12</option>
+              <option value="SG 11">Salary Grade: SG 11</option>
+              <option value="SG 6">Salary Grade: SG 6</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vacancies Tabs, Cards & Sticky How to Apply Box -->
+    <section id="vacancies" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-12 lg:pb-14">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter job postings">
+          <button type="button" data-filter="all" onclick="setCategory('all')" class="filter-tab px-4 py-2 rounded-full text-xs font-bold bg-marine-900 text-white border border-marine-900 transition-colors">
+            All Listings (19)
+          </button>
+          <button type="button" data-filter="faculty" onclick="setCategory('faculty')" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition-colors">
+            Faculty / Instructor I (15)
+          </button>
+          <button type="button" data-filter="non-teaching" onclick="setCategory('non-teaching')" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition-colors">
+            Non-Teaching (4)
+          </button>
+          <button
+            id="clearSearchBtn"
+            type="button"
+            onclick="clearFilters()"
+            class="hidden px-3 py-2 text-xs font-bold text-marine-800 hover:text-gold-600 underline underline-offset-2 transition-colors"
+          >
+            Reset
+          </button>
+        </div>
+        <p id="resultsCount" class="text-xs font-medium text-slate-500">
+          Showing 19 listings
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Column: Job Cards Grid -->
+        <div class="lg:col-span-8">
+          <div id="jobGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Populated by script -->
+          </div>
+
+          <div id="emptyState" class="hidden bg-white border border-slate-300 rounded-lg p-10 text-center shadow-sm">
+            <p class="font-academic font-bold text-lg text-marine-900">No matching positions found</p>
+            <p class="text-sm text-slate-600 mt-1.5">Try a different keyword, category, or salary grade.</p>
+            <button type="button" onclick="clearFilters()" class="mt-4 px-5 py-2.5 rounded-lg bg-marine-900 hover:bg-marine-800 text-white text-xs font-bold uppercase tracking-wider transition-colors">
+              Show All 19 Listings
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Sticky How to Apply Box -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-[120px] bg-marine-900 text-white border border-marine-950 border-t-4 border-t-gold-500 rounded-lg p-6 sm:p-7 shadow-lg">
+          <span class="block text-[10px] font-bold uppercase tracking-widest text-gold-500">Application Guide</span>
+          <h3 class="font-academic font-bold text-xl sm:text-2xl text-white mt-1 mb-5">
+            How to Apply
+          </h3>
+
+          <ol class="space-y-3">
+            <li class="bg-marine-950/60 border border-white/15 rounded-md p-3.5 flex gap-3.5">
+              <span class="font-academic font-bold text-base text-gold-500 shrink-0 leading-tight">01</span>
+              <div>
+                <p class="text-sm font-bold text-white">Prepare the Requirements</p>
+                <p class="text-xs text-marine-100/85 leading-relaxed mt-1">
+                  Check the <a href="#requirements" class="text-gold-500 underline underline-offset-2 hover:text-white">List of Requirements</a> below for your category (Non-Teaching or Faculty).
+                </p>
+              </div>
+            </li>
+            <li class="bg-marine-950/60 border border-white/15 rounded-md p-3.5 flex gap-3.5">
+              <span class="font-academic font-bold text-base text-gold-500 shrink-0 leading-tight">02</span>
+              <div>
+                <p class="text-sm font-bold text-white">Submit via Google Form</p>
+                <p class="text-xs text-marine-100/85 leading-relaxed mt-1">
+                  Click <strong>Apply</strong> directly on your chosen position card (or inside <strong>View Details</strong>). Online registration is required for all applicants.
+                </p>
+              </div>
+            </li>
+            <li class="bg-marine-950/60 border border-white/15 rounded-md p-3.5 flex gap-3.5">
+              <span class="font-academic font-bold text-base text-gold-500 shrink-0 leading-tight">03</span>
+              <div>
+                <p class="text-sm font-bold text-white">Application Letter Addressed To</p>
+                <p class="text-xs text-marine-100/85 leading-relaxed mt-1">
+                  <strong class="text-white">ROY L. VALESCO, Ph.D.</strong><br />
+                  College President<br />
+                  ZSCMST G/F Admin Bldg., Fort Pilar, Zamboanga City
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="mt-5 bg-white/10 border border-white/20 rounded-md p-4 text-xs text-marine-100/90 space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-gold-500">Deadline &amp; Notes</p>
+            <p><strong class="text-white">Deadline:</strong> December 20, 2026</p>
+            <p><strong class="text-white">Non-Teaching:</strong> Walk-in submissions are accepted, but online registration is mandatory. Incomplete applications/attachments will not be considered.</p>
+            <p><strong class="text-white">Faculty:</strong> Only applications submitted through the Google Form will be processed. Applicants will be notified only through their active email address.</p>
+            <p class="pt-1 border-t border-white/15">Website: <a href="https://zscmst.edu.ph/" target="_blank" rel="noopener noreferrer" class="text-white underline underline-offset-2 hover:text-gold-500">www.zscmst.edu.ph</a></p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- List of Requirements (verbatim from the two official flyers & FB post) -->
+    <section id="requirements" class="bg-white border-t border-slate-200 py-12 lg:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="border-b-2 border-slate-200 pb-3 mb-7">
+          <h2 class="font-academic font-bold text-2xl sm:text-3xl text-marine-900 mt-0.5">
+            List of Requirements
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <!-- Non-Teaching Requirements -->
+          <div class="bg-slate-50 border border-slate-300 border-t-4 border-t-gold-500 rounded-lg p-6 shadow-sm">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold-100 text-marine-950 border border-gold-500/30 text-[10px] font-bold uppercase tracking-wider mb-3">
+              Non-Teaching Plantilla (4 Roles)
+            </span>
+            <h3 class="font-academic font-bold text-lg text-marine-900 mb-4">
+              Required Documents
+            </h3>
+            <ul class="space-y-2.5 text-sm text-slate-700 list-disc list-inside leading-relaxed">
+              <li><strong>PDS with signature and photo</strong> (Original, CSC Form No. 212 Revised 2026)</li>
+              <li><strong>Work Experience Sheet</strong> (If has prior experience, Original)</li>
+              <li><strong>Transcript of Records (TOR)</strong> (Photocopy, Authenticated)</li>
+              <li><strong>IPCR/PEF</strong> (For government employees)</li>
+              <li><strong>Certificate of Training or Seminar attended</strong> (Photocopy, Certified True Copy)</li>
+              <li><strong>Diploma</strong> (Photocopy, Authenticated)</li>
+              <li><strong>Eligibility When Required</strong> (Photocopy, Authenticated)</li>
+            </ul>
+            <p class="mt-5 pt-4 border-t border-slate-200 text-xs font-semibold text-marine-900 leading-relaxed">
+              Note: Incomplete applications/attachments will not be considered.
+            </p>
+          </div>
+
+          <!-- Faculty Requirements -->
+          <div class="bg-slate-50 border border-slate-300 border-t-4 border-t-marine-900 rounded-lg p-6 shadow-sm">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-marine-50 text-marine-800 border border-marine-100 text-[10px] font-bold uppercase tracking-wider mb-3">
+              Faculty / Instructor I (SG 12 &middot; 22 Vacant)
+            </span>
+            <h3 class="font-academic font-bold text-lg text-marine-900 mb-4">
+              Qualifications &amp; Required Documents
+            </h3>
+            <div class="mb-5 pb-4 border-b border-slate-200">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Qualifications</p>
+              <ul class="space-y-1.5 text-sm text-slate-700 list-disc list-inside leading-relaxed">
+                <li><strong>Education:</strong> Master’s Degree in the field of specialization or its allied/related fields</li>
+                <li><strong>Experience:</strong> None required</li>
+                <li><strong>Training:</strong> None required</li>
+                <li><strong>Eligibility:</strong> None required; RA 1080 (For courses requiring BAR or BOARD Eligibility)</li>
+              </ul>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">List of Requirements</p>
+              <ul class="space-y-2.5 text-sm text-slate-700 list-disc list-inside leading-relaxed">
+                <li>Personal Data Sheet with signature and photo (Original, CSC Form No. 212 Revised 2026)</li>
+                <li>Photocopy of Transcript of Records (TOR) and Diploma for: Bachelor’s Degree, Master’s Degree, Doctorate (if applicable)</li>
+                <li>Photocopy of Certificate of Training/Seminars and Experience (if applicable)</li>
+                <li>Photocopy of Individual Performance Evaluation Rating (IPER) (if applicable)</li>
+              </ul>
+            </div>
+            <p class="mt-5 pt-4 border-t border-slate-200 text-xs font-semibold text-marine-900 leading-relaxed">
+              Only applications submitted through the Google Form will be processed. Applicants will be notified only through their active email address.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Job Details Modal -->
+  <div id="jobModal" class="hidden fixed inset-0 z-[60] bg-marine-950/85 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="max-w-2xl w-full bg-white border border-slate-300 border-t-4 border-t-gold-500 rounded-lg shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="bg-marine-900 text-white px-6 py-5 flex items-start justify-between gap-4 shrink-0">
+        <div>
+          <p id="modalCategory" class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-500"></p>
+          <h3 id="modalTitle" class="font-academic font-bold text-xl sm:text-2xl text-white mt-1 leading-snug"></h3>
+          <p id="modalSubtitle" class="text-xs text-marine-100 mt-1"></p>
+        </div>
+        <button type="button" onclick="closeJobModal()" aria-label="Close details" class="text-slate-300 hover:text-gold-500 text-2xl leading-none px-1 shrink-0">
+          &times;
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5">
+        <dl id="modalMeta" class="grid grid-cols-2 gap-3 text-sm"></dl>
+
+        <div class="bg-white border border-slate-200 rounded-md p-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-marine-900 mb-2">Qualifications &amp; Notes</h4>
+          <p id="modalQualifications" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-md p-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-marine-900 mb-2">List of Requirements</h4>
+          <ul id="modalRequirements" class="text-xs sm:text-sm text-slate-700 space-y-1 list-disc list-inside leading-relaxed"></ul>
+        </div>
+
+        <p id="modalSubmissionNote" class="text-xs text-slate-600 leading-relaxed"></p>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <button type="button" onclick="closeJobModal()" class="px-5 py-2.5 rounded-md border border-slate-300 bg-white hover:bg-slate-100 text-marine-900 text-xs font-bold uppercase tracking-wider transition-colors">
+          Close
+        </button>
+        <a id="modalApplyLink" href="#" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 rounded-md bg-gold-500 hover:bg-gold-600 text-marine-950 text-xs font-bold uppercase tracking-wider shadow-sm transition-colors">
+          Apply &nearr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer (matched to HOMETAB.html and index.html) -->
+  <footer class="bg-marine-950 text-slate-300 border-t-4 border-gold-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h4 class="font-academic font-bold text-white text-base">
+            Zamboanga State College of Marine Sciences and Technology
+          </h4>
+          <p class="text-xs text-gold-500 uppercase tracking-wider mt-1">
+            Office of the Vice President for Research, Innovation and Extension
+          </p>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+            Fort Pilar, Zamboanga City, Philippines 7000
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gold-500 mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://zscmst.edu.ph/" class="hover:text-white transition-colors">ZSCMST Main Home</a></li>
+            <li><a href="index.html#mission-vision" class="hover:text-white transition-colors">RIE Mission &amp; Vision</a></li>
+            <li><a href="index.html#offices-section" class="hover:text-white transition-colors">RIE Offices &amp; Centers</a></li>
+            <li><a href="index.html#funded-research-ledger" class="hover:text-white transition-colors">Research Projects</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gold-500 mb-3">Official Portals</h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="https://research.zscmst.edu.ph/currents/index.php/currents/index" target="_blank" rel="noopener noreferrer" class="hover:text-white">
+                Currents Research Journal &nearr;
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/ZSCMSTPICO" target="_blank" rel="noopener noreferrer" class="hover:text-white">
+                ZSCMST PICO Facebook Page &nearr;
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/10 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p>&copy; 2026 Zamboanga State College of Marine Sciences and Technology. All Rights Reserved.</p>
+        <p>Transparency Seal &bull; Freedom of Information</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileMenuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    function closeMobileMenu() {
+      mobileMenu.classList.add("hidden");
+    }
+
+    // Official links & verbatim requirements from the ZSCMST flyers and Facebook posts
+    const FACULTY_FORM = "https://forms.gle/woLYdqAzpmSuou926";
+    const NON_TEACHING_FORM = "https://forms.gle/6z2xfEDgH9b86onW6";
+
+    const FACULTY_REQUIREMENTS = [
+      "Personal Data Sheet with signature and photo (Original, CSC Form No. 212 Revised 2026)",
+      "Photocopy of Transcript of Records (TOR) and Diploma for Bachelor's Degree, Master's Degree, and Doctorate (if applicable)",
+      "Photocopy of Certificate of Training/Seminars and Experience (if applicable)",
+      "Photocopy of Individual Performance Evaluation Rating (IPER) (if applicable)"
+    ];
+
+    const NON_TEACHING_REQUIREMENTS = [
+      "PDS with signature and photo (Original, CSC Form No. 212 Revised 2026; FB caption cites CS Form No. 212, Revised 2025 with digital/electronic signature and passport-sized or unfiltered digital photo)",
+      "Work Experience Sheet (If has prior experience, Original)",
+      "Transcript of Records (TOR) (Photocopy, Authenticated)",
+      "IPCR/PEF (For government employees)",
+      "Certificate of Training or Seminar attended (Photocopy, Certified True Copy)",
+      "Diploma (Photocopy, Authenticated)",
+      "Eligibility When Required (Photocopy, Authenticated)"
+    ];
+
+    const facultyPrograms = [
+      { name: "Fisheries" },
+      { name: "Marine Biology" },
+      { name: "Aquaculture" },
+      { name: "Marine Fisheries Technology" },
+      { name: "Sciences (Chemistry and Physics)", note: "Listed as \"Science\" on the flyer and \"Sciences (Chemistry and Physics)\" in the Dec 10 Facebook post." },
+      { name: "Social Studies" },
+      { name: "Home Economics" },
+      { name: "English" },
+      { name: "Tourism Management" },
+      { name: "Hospitality Management" },
+      { name: "Information Technology", note: "Listed on the 22 Vacant Instructor I flyer graphic (not included in the Dec 10 Facebook caption text)." },
+      { name: "Marine Transportation" },
+      { name: "Marine Engineering" },
+      { name: "Marine Electronics and Communication Technology" },
+      { name: "Teacher Education Specialized in Special Needs Education" }
+    ];
+
+    const jobs = [
+      ...facultyPrograms.map((prog, idx) => ({
+        id: "fac-" + (idx + 1),
+        category: "faculty",
+        categoryLabel: "Faculty",
+        title: "Instructor I",
+        subtitle: prog.name,
+        assignment: "Academic Program",
+        salaryGrade: "SG 12",
+        itemNo: null,
+        deadline: "Dec 20, 2026",
+        qualifications: "Master's Degree in the field of specialization or its allied/related fields. Experience: None required. Training: None required. Eligibility: None required; RA 1080 (For courses requiring BAR or BOARD Eligibility)." + (prog.note ? " Note: " + prog.note : ""),
+        requirements: FACULTY_REQUIREMENTS,
+        submissionNote: "Application letter addressed to Roy L. Valesco, Ph.D., College President, ZSCMST G/F Admin Bldg., Fort Pilar, Zamboanga City. Only applications submitted through the Google Form will be processed. Applicants will be notified only through their active email address.",
+        formUrl: FACULTY_FORM
+      })),
+      {
+        id: "nt-1",
+        category: "non-teaching",
+        categoryLabel: "Non-Teaching",
+        title: "Administrative Officer II",
+        subtitle: "Budget Office",
+        assignment: "Budget Office",
+        salaryGrade: "SG 11",
+        itemNo: "ZSCMSTB-ADOF2-3-2013",
+        deadline: "Dec 20, 2026",
+        qualifications: "Specific education, experience, training, and eligibility standards are not printed on the main flyer graphic. Refer to the \"Vacancy Details\" QR code on the official ZSCMST flyer.",
+        requirements: NON_TEACHING_REQUIREMENTS,
+        submissionNote: "Application letter addressed to Roy L. Valesco, Ph.D., College President, ZSCMST G/F Admin Bldg., Fort Pilar, Zamboanga City. Walk-in submissions are accepted, but online registration is mandatory for all applicants. Incomplete applications/attachments will not be considered.",
+        formUrl: NON_TEACHING_FORM
+      },
+      {
+        id: "nt-2",
+        category: "non-teaching",
+        categoryLabel: "Non-Teaching",
+        title: "Internal Auditor I",
+        subtitle: "Internal Audit Office",
+        assignment: "Internal Audit Office",
+        salaryGrade: "SG 11",
+        itemNo: "ZSCMSTB-IAUD1-11-2022",
+        deadline: "Dec 20, 2026",
+        qualifications: "Specific education, experience, training, and eligibility standards are not printed on the main flyer graphic. Refer to the \"Vacancy Details\" QR code on the official ZSCMST flyer.",
+        requirements: NON_TEACHING_REQUIREMENTS,
+        submissionNote: "Application letter addressed to Roy L. Valesco, Ph.D., College President, ZSCMST G/F Admin Bldg., Fort Pilar, Zamboanga City. Walk-in submissions are accepted, but online registration is mandatory for all applicants. Incomplete applications/attachments will not be considered.",
+        formUrl: NON_TEACHING_FORM
+      },
+      {
+        id: "nt-3",
+        category: "non-teaching",
+        categoryLabel: "Non-Teaching",
+        title: "Administrative Aide VI (Clerk III)",
+        subtitle: "Internal Audit Office",
+        assignment: "Internal Audit Office",
+        salaryGrade: "SG 6",
+        itemNo: "ZSCMSTB-ADA6-46-2022",
+        deadline: "Dec 20, 2026",
+        qualifications: "Specific education, experience, training, and eligibility standards are not printed on the main flyer graphic. Refer to the \"Vacancy Details\" QR code on the official ZSCMST flyer.",
+        requirements: NON_TEACHING_REQUIREMENTS,
+        submissionNote: "Application letter addressed to Roy L. Valesco, Ph.D., College President, ZSCMST G/F Admin Bldg., Fort Pilar, Zamboanga City. Walk-in submissions are accepted, but online registration is mandatory for all applicants. Incomplete applications/attachments will not be considered.",
+        formUrl: NON_TEACHING_FORM
+      },
+      {
+        id: "nt-4",
+        category: "non-teaching",
+        categoryLabel: "Non-Teaching",
+        title: "Administrative Aide VI (Clerk III)",
+        subtitle: "College Project Management Office",
+        assignment: "College Project Management Office",
+        salaryGrade: "SG 6",
+        itemNo: "ZSCMSTB-ADA6-49-2022",
+        deadline: "Dec 20, 2026",
+        qualifications: "Specific education, experience, training, and eligibility standards are not printed on the main flyer graphic. Refer to the \"Vacancy Details\" QR code on the official ZSCMST flyer.",
+        requirements: NON_TEACHING_REQUIREMENTS,
+        submissionNote: "Application letter addressed to Roy L. Valesco, Ph.D., College President, ZSCMST G/F Admin Bldg., Fort Pilar, Zamboanga City. Walk-in submissions are accepted, but online registration is mandatory for all applicants. Incomplete applications/attachments will not be considered.",
+        formUrl: NON_TEACHING_FORM
+      }
+    ];
+
+    let activeCategory = "all";
+    let activeSG = "all";
+    const searchInput = document.getElementById("searchInput");
+    const categorySelect = document.getElementById("categorySelect");
+    const sgSelect = document.getElementById("sgSelect");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const jobGrid = document.getElementById("jobGrid");
+    const emptyState = document.getElementById("emptyState");
+    const resultsCount = document.getElementById("resultsCount");
+
+    function renderJobs() {
+      const query = searchInput.value.trim().toLowerCase();
+      const hasFilters = query !== "" || activeCategory !== "all" || activeSG !== "all";
+      clearSearchBtn.classList.toggle("hidden", !hasFilters);
+
+      const filtered = jobs.filter(job => {
+        const matchesCat = activeCategory === "all" || job.category === activeCategory;
+        const matchesSG = activeSG === "all" || job.salaryGrade === activeSG;
+        const haystack = (job.title + " " + job.subtitle + " " + (job.itemNo || "") + " " + job.assignment + " " + job.salaryGrade + " " + job.categoryLabel).toLowerCase();
+        return matchesCat && matchesSG && haystack.includes(query);
+      });
+
+      resultsCount.textContent = "Showing " + filtered.length + (filtered.length === 1 ? " listing" : " listings");
+      jobGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      filtered.forEach(job => {
+        const isFaculty = job.category === "faculty";
+        const card = document.createElement("article");
+        card.className = "bg-white border border-slate-300 border-t-4 " + (isFaculty ? "border-t-marine-900" : "border-t-gold-500") + " rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between";
+
+        const body = document.createElement("div");
+        body.className = "p-5";
+
+        const topRow = document.createElement("div");
+        topRow.className = "flex items-center justify-between gap-2 mb-3";
+
+        const badge = document.createElement("span");
+        badge.className = isFaculty
+          ? "px-2.5 py-0.5 rounded-full bg-marine-50 text-marine-800 border border-marine-100 text-[10px] font-bold uppercase tracking-wider"
+          : "px-2.5 py-0.5 rounded-full bg-gold-100 text-marine-950 border border-gold-500/30 text-[10px] font-bold uppercase tracking-wider";
+        badge.textContent = job.categoryLabel;
+
+        const sg = document.createElement("span");
+        sg.className = "px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-bold uppercase tracking-wider";
+        sg.textContent = job.salaryGrade;
+
+        topRow.appendChild(badge);
+        topRow.appendChild(sg);
+
+        const titleEl = document.createElement("h3");
+        titleEl.className = "font-academic font-bold text-base text-marine-900 leading-snug";
+        titleEl.textContent = isFaculty ? job.title + " — " + job.subtitle : job.title;
+
+        const metaFields = isFaculty
+          ? [
+              ["Education", "Master's Degree"],
+              ["Experience", "None required"],
+              ["Eligibility", "None req. / RA 1080"],
+              ["Deadline", job.deadline]
+            ]
+          : [
+              ["Item Number", job.itemNo],
+              ["Assignment", job.assignment],
+              ["Salary Grade", job.salaryGrade],
+              ["Deadline", job.deadline]
+            ];
+
+        const metaBox = document.createElement("dl");
+        metaBox.className = "mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2.5 text-xs";
+
+        metaFields.forEach(([label, val]) => {
+          const item = document.createElement("div");
+          const dt = document.createElement("dt");
+          dt.className = "text-[10px] font-bold uppercase tracking-wider text-slate-400";
+          dt.textContent = label;
+          const dd = document.createElement("dd");
+          dd.className = "text-slate-700 font-medium mt-0.5 truncate";
+          dd.title = val;
+          dd.textContent = val;
+          item.appendChild(dt);
+          item.appendChild(dd);
+          metaBox.appendChild(item);
+        });
+
+        body.appendChild(topRow);
+        body.appendChild(titleEl);
+        body.appendChild(metaBox);
+
+        const footer = document.createElement("div");
+        footer.className = "px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2";
+
+        const detailsBtn = document.createElement("button");
+        detailsBtn.type = "button";
+        detailsBtn.className = "px-3.5 py-2 rounded-md bg-white hover:bg-marine-900 hover:text-white border border-marine-900 text-marine-900 text-[11px] font-bold uppercase tracking-wider transition-colors";
+        detailsBtn.textContent = "View Details";
+        detailsBtn.addEventListener("click", () => openJobModal(job));
+
+        const applyLink = document.createElement("a");
+        applyLink.href = job.formUrl;
+        applyLink.target = "_blank";
+        applyLink.rel = "noopener noreferrer";
+        applyLink.setAttribute("aria-label", "Apply for " + (isFaculty ? job.title + " - " + job.subtitle : job.title) + " via " + job.categoryLabel + " Google Form");
+        applyLink.className = "px-3.5 py-2 rounded-md bg-gold-500 hover:bg-gold-600 text-marine-950 text-[11px] font-bold uppercase tracking-wider transition-colors";
+        applyLink.textContent = isFaculty ? "Apply (Faculty) ↗" : "Apply (Non-Teaching) ↗";
+
+        footer.appendChild(detailsBtn);
+        footer.appendChild(applyLink);
+
+        card.appendChild(body);
+        card.appendChild(footer);
+        jobGrid.appendChild(card);
+      });
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      categorySelect.value = cat;
+      document.querySelectorAll(".filter-tab").forEach(tab => {
+        const active = tab.dataset.filter === cat;
+        tab.className = active
+          ? "filter-tab px-4 py-2 rounded-full text-xs font-bold bg-marine-900 text-white border border-marine-900 transition-colors"
+          : "filter-tab px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition-colors";
+      });
+      renderJobs();
+    }
+
+    function clearFilters() {
+      searchInput.value = "";
+      activeSG = "all";
+      sgSelect.value = "all";
+      setCategory("all");
+    }
+
+    searchInput.addEventListener("input", renderJobs);
+    categorySelect.addEventListener("change", (e) => setCategory(e.target.value));
+    sgSelect.addEventListener("change", (e) => {
+      activeSG = e.target.value;
+      renderJobs();
+    });
+
+    // Job Details Modal
+    const jobModal = document.getElementById("jobModal");
+    let modalOpen = false;
+
+    function openJobModal(job) {
+      const isFaculty = job.category === "faculty";
+      document.getElementById("modalCategory").textContent = job.categoryLabel + " Vacancy";
+      document.getElementById("modalTitle").textContent = isFaculty ? job.title + " — " + job.subtitle : job.title;
+      document.getElementById("modalSubtitle").textContent = isFaculty ? "22 Vacant Instructor I Slots (across 15 programs)" : "Place of Assignment: " + job.assignment;
+      document.getElementById("modalQualifications").textContent = job.qualifications;
+      document.getElementById("modalSubmissionNote").textContent = job.submissionNote;
+
+      const reqList = document.getElementById("modalRequirements");
+      reqList.innerHTML = "";
+      job.requirements.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        reqList.appendChild(li);
+      });
+
+      const applyBtn = document.getElementById("modalApplyLink");
+      applyBtn.href = job.formUrl;
+      applyBtn.textContent = isFaculty ? "Apply via Faculty Form ↗" : "Apply via Non-Teaching Form ↗";
+
+      const meta = document.getElementById("modalMeta");
+      meta.innerHTML = "";
+      const metaEntries = isFaculty
+        ? [
+            ["Salary Grade", job.salaryGrade],
+            ["Program", job.subtitle],
+            ["Experience / Training", "None required"],
+            ["Deadline", job.deadline]
+          ]
+        : [
+            ["Salary Grade", job.salaryGrade],
+            ["Plantilla Item Number", job.itemNo],
+            ["Place of Assignment", job.assignment],
+            ["Deadline", job.deadline]
+          ];
+
+      metaEntries.forEach(([label, value]) => {
+        const box = document.createElement("div");
+        box.className = "bg-slate-50 border border-slate-200 rounded-md p-3";
+        const dt = document.createElement("dt");
+        dt.className = "text-[10px] font-bold uppercase tracking-wider text-slate-500";
+        dt.textContent = label;
+        const dd = document.createElement("dd");
+        dd.className = "font-semibold text-marine-900 mt-0.5 break-words";
+        dd.textContent = value;
+        box.appendChild(dt);
+        box.appendChild(dd);
+        meta.appendChild(box);
+      });
+
+      jobModal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      modalOpen = true;
+    }
+
+    function closeJobModal() {
+      jobModal.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+      modalOpen = false;
+    }
+
+    jobModal.addEventListener("click", (e) => {
+      if (e.target === jobModal) closeJobModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalOpen) closeJobModal();
+    });
+
+    // Initial render
+    renderJobs();
+  </script>
+</body>
+</html>
