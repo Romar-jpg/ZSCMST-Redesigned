@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Showcase | ZSCMST</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- Color Palette & Variables (Aligned with Figma Main Palette) --- */
+    :root {
+      /* Verify exact dark navy / royal blue hex codes from your Figma swatches */
+      --navy-dark: #002B5B;         /* Deep Marine Navy */
+      --marine-blue: #00509D;       /* Royal Ocean Blue */
+      --marine-blue-hover: #003E7A;
+      --nav-bg: #00509D;
+      --aqua-teal: #0096C7;         /* Accents & active highlights */
+      --academic-gold: #F4B400;     /* Subtle institutional divider accent */
+      --teal-portal: #0E8A78;
+      --teal-portal-hover: #0B7062;
+      --page-bg: #F8FAFC;           /* Crisp Off-White */
+      --stage-bg: #EEF2F6;
+      --surface: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border-light: #CBD5E1;
+      --border-subtle: #E2E8F0;
+      --max-width: 1080px;
+    }
+
+    /* --- Reset --- */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "DM Sans", -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-main);
+      background-color: var(--page-bg);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--marine-blue);
+    }
+
+    .page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--page-bg);
+    }
+
+    /* --- Temporary Header (Matches academics_main.html) --- */
+    .site-header {
+      background-color: var(--marine-blue);
+      background-image: linear-gradient(135deg, var(--navy-dark) 0%, var(--marine-blue) 100%);
+      color: #FFFFFF;
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px 24px 16px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .college-seal {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .college-seal img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .brand-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      color: #FFFFFF;
+      text-transform: uppercase;
+    }
+
+    .brand-tagline {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(14px, 1.5vw, 17px);
+      color: #E2EEFA;
+      margin-top: 2px;
+      margin-bottom: 12px;
+    }
+
+    .agency-seals {
+      display: flex;
+      flex-wrap: wrap;
+      background-color: #FFFFFF;
+      border-radius: 2px;
+      width: fit-content;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .agency-seal-item {
+      height: 44px;
+      padding: 4px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border-subtle);
+      color: var(--navy-dark);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .agency-seal-item:last-child {
+      border-right: none;
+    }
+
+    /* --- Navigation Bar --- */
+    .site-nav {
+      background-color: var(--nav-bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .nav-links > li > a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 14px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+    }
+
+    .nav-links > li > a:hover,
+    .nav-links > li > a:focus-visible {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-links > li > a[aria-current="page"] {
+      border-bottom-color: var(--academic-gold);
+      font-weight: 700;
+    }
+
+    .nav-portal {
+      margin-left: auto;
+    }
+
+    .nav-links > li > a.btn-portal {
+      background-color: var(--teal-portal);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 4px;
+      border-bottom: none;
+      margin: 6px 0;
+    }
+
+    .nav-links > li > a.btn-portal:hover {
+      background-color: var(--teal-portal-hover);
+    }
+
+    /* --- Main Content --- */
+    .main-content {
+      max-width: var(--max-width);
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      flex: 1;
+    }
+
+    /* --- Top Breadcrumb & College Switcher --- */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-bottom: 20px;
+    }
+
+    .unit-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--navy-dark);
+    }
+
+    .unit-switcher label {
+      font-weight: 500;
+    }
+
+    .unit-switcher select {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      background-color: var(--surface);
+      border: 1.5px solid var(--border-light);
+      border-radius: 6px;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    .unit-switcher select:hover,
+    .unit-switcher select:focus-visible {
+      border-color: var(--marine-blue);
+      outline: none;
+    }
+
+    /* --- College Header Card --- */
+    .college-hero {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--marine-blue);
+      border-radius: 10px;
+      padding: 22px 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 18px -12px rgba(0, 43, 91, 0.16);
+    }
+
+    .hero-seal {
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-color: var(--surface);
+      border: 2px solid var(--border-subtle);
+      padding: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-seal img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .hero-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-code {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--marine-blue);
+      border-bottom: 2px solid var(--academic-gold);
+      padding-bottom: 2px;
+      margin-bottom: 6px;
+    }
+
+    .hero-body h2 {
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 700;
+      color: var(--navy-dark);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .hero-meta {
+      font-size: 14px;
+      color: var(--navy-dark);
+    }
+
+    .hero-action {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--marine-blue);
+      background-color: var(--marine-blue);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transform: translateY(0);
+      transition: background-color 160ms ease, color 160ms ease,
+                  transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .hero-action:hover,
+    .hero-action:focus-visible {
+      background-color: var(--navy-dark);
+      border-color: var(--navy-dark);
+      color: #FFFFFF;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 14px rgba(0, 43, 91, 0.24);
+    }
+
+    /* --- Upgraded Poster Slideshow Card --- */
+    .viewer-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 26px -14px rgba(0, 43, 91, 0.2);
+    }
+
+    .viewer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--surface);
+    }
+
+    .slide-heading {
+      min-width: 0;
+    }
+
+    .slide-heading strong {
+      display: block;
+      font-size: 15.5px;
+      color: var(--navy-dark);
+      line-height: 1.3;
+    }
+
+    .slide-heading span {
+      display: block;
+      font-size: 13px;
+      color: var(--navy-dark);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      background-color: var(--surface);
+      color: var(--navy-dark);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .tool-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .tool-btn:hover,
+    .tool-btn:focus-visible {
+      border-color: var(--marine-blue);
+      background-color: #F0F6FC;
+    }
+
+    /* Neutral stage accommodates both portrait (CTE) & landscape (CBM) posters cleanly */
+    .viewer-stage {
+      position: relative;
+      background-color: var(--stage-bg);
+      padding: 24px;
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage-img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 12px 30px -10px rgba(0, 43, 91, 0.25);
+      cursor: zoom-in;
+      background-color: var(--surface);
+    }
+
+    .stage-fallback {
+      width: 100%;
+      max-width: 560px;
+      padding: 44px 28px;
+      border-radius: 8px;
+      border: 2px dashed var(--border-light);
+      background-color: var(--surface);
+      text-align: center;
+      color: var(--navy-dark);
+    }
+
+    .stage-fallback strong {
+      display: block;
+      font-size: 16px;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+    }
+
+    .stage-fallback code {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background-color: #EEF2F6;
+      color: var(--marine-blue);
+      font-size: 13px;
+    }
+
+    /* Controls below stage (never covering poster text/faces) */
+    .viewer-controls {
+      padding: 16px 20px 20px;
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--surface);
+    }
+
+    .viewer-pager {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #prevBtn {
+      grid-column: 1;
+      justify-self: start;
+    }
+
+    .slide-counter {
+      grid-column: 2;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      text-align: center;
+    }
+
+    #nextBtn {
+      grid-column: 3;
+      justify-self: end;
+    }
+
+    .pager-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 6px;
+      border: 1px solid var(--navy-dark);
+      background-color: var(--navy-dark);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .pager-btn:hover:not(:disabled),
+    .pager-btn:focus-visible:not(:disabled) {
+      background-color: var(--marine-blue);
+      border-color: var(--marine-blue);
+    }
+
+    .pager-btn:disabled {
+      background-color: #E2E8F0;
+      border-color: #CBD5E1;
+      color: #64748B;
+      cursor: not-allowed;
+    }
+
+    /* Clickable Thumbnail Strip */
+    .thumb-strip {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .thumb-btn {
+      position: relative;
+      flex: 0 0 88px;
+      height: 68px;
+      padding: 0;
+      border-radius: 6px;
+      border: 2px solid var(--border-light);
+      background-color: var(--stage-bg);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+
+    .thumb-btn:hover,
+    .thumb-btn:focus-visible {
+      border-color: var(--aqua-teal);
+      transform: translateY(-2px);
+    }
+
+    .thumb-btn[aria-current="true"] {
+      border-color: var(--marine-blue);
+      box-shadow: 0 0 0 2px rgba(0, 150, 199, 0.35);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .thumb-badge {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background-color: rgba(0, 43, 91, 0.85);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 20px;
+      text-align: center;
+    }
+
+    .controls-hint {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--navy-dark);
+      text-align: center;
+    }
+
+    /* --- Searchable Programs Summary Card --- */
+    .programs-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 24px 26px;
+    }
+
+    .programs-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--navy-dark);
+    }
+
+    .programs-header h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .programs-header span {
+      font-size: 13px;
+      color: var(--navy-dark);
+      font-weight: 500;
+    }
+
+    .programs-list {
+      list-style: disc;
+      padding-left: 20px;
+      columns: 2;
+      column-gap: 36px;
+    }
+
+    .programs-list li {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      break-inside: avoid;
+    }
+
+    /* --- Full-Size Zoom Lightbox --- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background-color: rgba(0, 20, 44, 0.92);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 20px;
+    }
+
+    .lightbox[hidden] {
+      display: none;
+    }
+
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .lb-meta {
+      min-width: 0;
+    }
+
+    .lb-meta strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .lb-meta span {
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+
+    .lb-close {
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #FFFFFF;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lb-close:hover,
+    .lb-close:focus-visible {
+      background-color: #FFFFFF;
+      color: var(--navy-dark);
+    }
+
+    .lb-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      border-radius: 4px;
+      background-color: #FFFFFF;
+    }
+
+    .lb-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .lb-nav {
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #FFFFFF;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lb-nav:hover:not(:disabled),
+    .lb-nav:focus-visible:not(:disabled) {
+      background-color: #FFFFFF;
+      color: var(--navy-dark);
+    }
+
+    .lb-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* --- Reduced Motion --- */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-action,
+      .tool-btn,
+      .pager-btn,
+      .thumb-btn {
+        transition: none;
+      }
+    }
+
+    /* --- Temporary Footer --- */
+    .site-footer {
+      background-color: var(--navy-dark);
+      color: #E2EEFA;
+      padding: 20px 24px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* --- Breakpoints --- */
+    @media (max-width: 900px) {
+      .nav-toggle {
+        display: inline-block;
+      }
+
+      .nav-inner {
+        flex-wrap: wrap;
+        padding: 8px 16px;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 0 12px;
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-links > li > a {
+        display: block;
+        padding: 10px 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .nav-links > li > a[aria-current="page"] {
+        border-bottom-color: var(--academic-gold);
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .nav-portal {
+        margin-left: 0;
+        margin-top: 8px;
+      }
+
+      .nav-links > li > a.btn-portal {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .college-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 20px;
+      }
+
+      .hero-seal {
+        width: 68px;
+        height: 68px;
+      }
+
+      .viewer-stage {
+        padding: 14px;
+        min-height: 280px;
+      }
+
+      .programs-list {
+        columns: 1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 16px;
+        gap: 12px;
+      }
+
+      .college-seal {
+        width: 72px;
+        height: 72px;
+      }
+
+      .agency-seal-item {
+        height: 38px;
+        padding: 4px 8px;
+        font-size: 10px;
+      }
+
+      .main-content {
+        padding: 20px 16px 48px;
+      }
+
+      .pager-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .thumb-btn {
+        flex-basis: 74px;
+        height: 58px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- TEMPORARY HEADER -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="college-seal">
+          <img src="assets/zscmst_logo.jpg" alt="ZSCMST Seal">
+        </div>
+
+        <div class="brand-text">
+          <h1>Zamboanga State College of Marine Sciences and Technology</h1>
+          <p class="brand-tagline">Center of Excellence in Fisheries</p>
+
+          <div class="agency-seals" aria-label="Government and accreditation seals">
+            <div class="agency-seal-item">Transparency<br>Seal</div>
+            <div class="agency-seal-item">Freedom of<br>Information</div>
+            <div class="agency-seal-item">Citizen's<br>Charter</div>
+            <div class="agency-seal-item">WURI</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-inner">
+          <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav">
+            Menu
+          </button>
+
+          <ul class="nav-links" id="mainNav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="admission.html">Admission</a></li>
+            <li><a href="academics_main.html" aria-current="page">Academics</a></li>
+            <li><a href="careers.html">Career Opportunities</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="procurement.html">Procurement</a></li>
+            <li><a href="linkages.html">Linkages</a></li>
+            <li class="nav-portal">
+              <!-- TODO: Replace with official Student Portal URL -->
+              <a href="#REPLACE-WITH-STUDENT-PORTAL-URL" class="btn-portal">Student Portal</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <div class="top-bar">
+        <div class="unit-switcher">
+          <label for="collegeSwitch">Switch College: </label>
+          <select id="collegeSwitch" aria-label="Switch college or academic unit">
+            <option value="cfas">CFAS</option>
+            <option value="cte">CTE</option>
+            <option value="cla">CLA</option>
+            <option value="cbm">CBM</option>
+            <option value="gs">Graduate School</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- College Identity Header -->
+      <header class="college-hero">
+        <div class="hero-seal">
+          <img id="collegeLogo" src="assets/zscmst_logo.jpg" alt="">
+        </div>
+        <div class="hero-body">
+          <span class="hero-code" id="collegeCode">UNIT</span>
+          <h2 id="collegeTitle">College Name</h2>
+          <p class="hero-meta" id="collegeMeta"></p>
+        </div>
+        <a id="officialPageLink" class="hero-action" href="#" target="_blank" rel="noopener noreferrer" hidden>
+          Official page &#8599;
+        </a>
+      </header>
+
+      <!-- Upgraded Poster Slideshow Viewer -->
+      <section class="viewer-card" aria-label="College poster slideshow">
+        <div class="viewer-toolbar">
+          <div class="slide-heading">
+            <strong id="slideTitle">Poster</strong>
+            <span id="slideCaption"></span>
+          </div>
+
+          <div class="toolbar-actions">
+            <button type="button" class="tool-btn" id="zoomBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>Full size</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="viewer-stage" id="viewerStage">
+          <img id="stageImg" class="stage-img" src="" alt="" hidden>
+          <div id="stageFallback" class="stage-fallback" hidden>
+            <strong>Poster image not found yet</strong>
+            <span>Save your flyer image at the path below (or update the <code>COLLEGES</code> list in this file):</span>
+            <br>
+            <code id="stageFallbackPath"></code>
+          </div>
+        </div>
+
+        <div class="viewer-controls">
+          <div class="viewer-pager">
+            <button type="button" id="prevBtn" class="pager-btn"> Previous</button>
+            <span id="slideCounter" class="slide-counter">1 / 1</span>
+            <button type="button" id="nextBtn" class="pager-btn">Next </button>
+          </div>
+
+          <div id="thumbStrip" class="thumb-strip" role="group" aria-label="Jump to poster"></div>
+          <p class="controls-hint">Tip: Click the poster to zoom full screen, or use the Left/Right arrow keys.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- TEMPORARY FOOTER -->
+    <footer class="site-footer">
+      &copy; 2026 Zamboanga State College of Marine Sciences and Technology
+    </footer>
+  </div>
+
+  <!-- Full-Size Zoom Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-size poster viewer" hidden>
+    <div class="lb-top">
+      <div class="lb-meta">
+        <strong id="lbTitle">Poster</strong>
+        <span id="lbCounter">1 / 1</span>
+      </div>
+      <button type="button" class="lb-close" id="lbClose">Close &times;</button>
+    </div>
+    <div class="lb-stage">
+      <img id="lbImg" src="" alt="">
+    </div>
+    <div class="lb-bottom">
+      <button type="button" class="lb-nav" id="lbPrev">&larr; Previous</button>
+      <button type="button" class="lb-nav" id="lbNext">Next &rarr;</button>
+    </div>
+  </div>
+
+  <script>
+    const COLLEGES = {
+      cfas: {
+        code: "CFAS",
+        name: "College of Fisheries and Allied Sciences",
+        logo: "assets/ZSCMST_CFAS.jpg",
+        liveUrl: "https://www.facebook.com/profile.php?id=100076001590981",
+        slides: [
+          { src: "assets/CFAS/prog_aquaculture.jpg", title: "Bachelor of Science in Aquaculture", caption: "College of Fisheries and Allied Sciences" },
+          { src: "assets/CFAS/prog_envscience.jpg", title: "Bachelor of Science in Environmental Science", caption: "College of Fisheries and Allied Sciences" },
+          { src: "assets/CFAS/prog_fisheries.jpg", title: "Bachelor of Science in Fisheries", caption: "College of Fisheries and Allied Sciences" },
+          { src: "assets/CFAS/prog_foodtech.jpg", title: "Bachelor of Science in Food Technology", caption: "College of Fisheries and Allied Sciences" },
+          { src: "assets/CFAS/prog_ladderized.jpg", title: "Bachelor of Science in Fisheries (Post-Harvest Technology) - Ladderized", caption: "College of Fisheries and Allied Sciences"},
+          { src: "assets/CFAS/prog_marinebio.jpg", title: "Bachelor of Science in Marine Biology", caption: "College of Fisheries and Allied Sciences" },
+          { src: "assets/CFAS/prog-marinefishtech.jpg", title: "Bachelor of Science in Marine Fisheries Technology", caption: "College of Fisheries and Allied Sciences" }
+        ],
+        programs: [
+          "Bachelor of Science in Fisheries",
+          "Bachelor of Science in Fisheries – Post-Harvest Technology (Ladderized)",
+          "Bachelor of Science in Aquaculture",
+          "Bachelor of Science in Food Technology",
+          "Bachelor of Science in Marine Biology",
+          "Bachelor of Science in Environmental Science",
+          "Bachelor of Science in Marine Fisheries Technology"
+        ]
+      },
+      cte: {
+        code: "CTE",
+        name: "College of Teacher Education",
+        logo: "assets/ZSCMST_CTE.jpg",
+        liveUrl: "https://www.facebook.com/ZSCMSTPICO",
+        slides: [
+          { src: "assets/CTE/BSED_ENGLISH.png", title: "Bachelor of Secondary Education Major in English (BSED-ENGLISH)", caption: "College of Teacher Education" },
+          { src: "assets/CTE/BSED_SCIENCES.png", title: "Bachelor of Secondary Education Major in Sciences (BSED-SCIENCES)", caption: "College of Teacher Education" },
+          { src: "assets/CTE/BTLED_AFA.png", title: "Bachelor of Technology and Livelihood Education Major in Agri-Fishery Arts (BTLED-AFA)", caption: "College of Teacher Education" },
+          { src: "assets/CTE/BTLED_HOME ECONOMICS.png", title: "Bachelor of Technology and Livelihood Education Major in Home Economics (BTLED-HOME ECONOMICS)", caption: "College of Teacher Education" },
+          { src: "assets/CTE/BTLED_ICT.png", title: "Bachelor of Technology and Livelihood Education Major in Information and Communication Technology (BTLED-ICT)", caption: "College of Teacher Education" }
+        ],
+        programs: [
+          "Bachelor of Secondary Education major in Sciences",
+          "Bachelor of Secondary Education major in English",
+          "Bachelor of Secondary Education major in Filipino",
+          "Bachelor of Secondary Education major in Mathematics",
+          "Bachelor in Technology Livelihood Education major in Home Economics",
+          "Bachelor in Technology Livelihood Education major in Agri-Fishery Arts",
+          "Bachelor in Technology Livelihood Education major in Information and Communication Technology"
+        ]
+      },
+      cla: {
+        code: "CLA",
+        name: "College of Liberal Arts",
+        logo: "assets/ZSCMST_CLA.jpg",
+        liveUrl: "https://www.facebook.com/zscmstCLA",
+        slides: [
+          { src: "assets/CLA/prog_ENGLISH.png", title: "Bachelor of Arts in English Language Studies (BAELS)", caption: "College of Liberal Arts" },
+          { src: "assets/CLA/prog_FILIPINO.png", title: "Batsilyer ng Sining sa Filipino (BSF)", caption: "College of Liberal Arts" }
+        ],
+        programs: [
+          "Bachelor of Arts in English Language Studies",
+          "Batsilyer ng Sining sa Filipino"
+        ]
+      },
+      cbm: {
+        code: "CBM",
+        name: "College of Business and Management",
+        logo: "assets/ZSCMST_CBM.jpg",
+        liveUrl: "https://www.facebook.com/profile.php?id=100084553986666",
+        slides: [
+          { src: "assets/CBM/prog_HM.jpg", title: "Bachelor of Science in Hospitality Management (BSHM)", caption: "College of Business and Management" },
+          { src: "assets/CBM/prog_TM.jpg", title: "Bachelor of Science in Tourism Management (BSTM)", caption: "College of Business and Management" }
+        ],
+        programs: [
+          "Bachelor of Science in Hospitality Management",
+          "Bachelor of Science in Tourism Management"
+        ]
+      },
+      gs: {
+        code: "Graduate School",
+        name: "Graduate School",
+        logo: "assets/ZSCMST_Grad.jpg",
+        liveUrl: "https://www.facebook.com/profile.php?id=61579718091443",
+        slides: [
+          { src: "assets/masters/MAEDALS.jpg", title: "Master of Arts in Education Major in Alternative Learning System (MAED ALS)", caption: "Graduate School" },
+          { src: "assets/masters/MAEDFIL.jpg", title: "Master of Arts in Education Major in Filipino (MAED FIL)", caption: "Graduate School" },
+          { src: "assets/masters/MAHE.jpg", title: "Master of Arts in Home Economics (MAHE)", caption: "Graduate School" },
+          { src: "assets/masters/MATESP.jpg", title: "Master of Arts in Teaching English for Specific Purposes (MATESP)", caption: "Graduate School" },
+          { src: "assets/masters/MFMAT.jpg", title: "Master in Fisheries Management Major in Aquaculture Technology (MFM AT)", caption: "Graduate School" },
+          { src: "assets/masters/MMM.jpg", title: "Master in Maritime Management (MMM)", caption: "Graduate School" },
+          { src: "assets/masters/MPM.jpg", title: "Master in Public Management (MPM)", caption: "Graduate School" },
+          { src: "assets/masters/MSFAQUA.jpg", title: "Master of Science in Fisheries Major in Aquaculture (MSF AQUA)", caption: "Graduate School" },
+          { src: "assets/masters/MSMB.jpg", title: "Master of Science in Marine Biodiversity (MSMB)", caption: "Graduate School" },
+          { src: "assets/masters/MSMT.jpg", title: "Master of Science in Marine Transportation (MSMT)", caption: "Graduate School" }
+        ],
+        programs: [
+          "Master of Science in Fisheries major in Aquaculture Technology",
+          "Master of Science in Fisheries major in Aquaculture (MSF-Aqua)",
+          "Master of Science in Marine Biodiversity (MSMB)",
+          "Master in Maritime Management (MMM)",
+          "Master of Arts in Teaching Marine Transportation (MATMT)",
+          "Master of Arts in Home Economics (MAHE)",
+          "Master of Arts in Teaching English for Specific Purposes (MATESP)",
+          "Master of Arts in Education major in Alternative Learning System (MAEd ALS)",
+          "Master of Arts in Education major in Filipino (MAEd FIL)",
+          "Master in Public Management (MPM)"
+        ]
+      }
+    };
+
+    // Mobile navigation drawer
+    const navToggle = document.getElementById("navToggle");
+    const mainNav = document.getElementById("mainNav");
+    navToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.textContent = isOpen ? "Close" : "Menu";
+    });
+
+    // DOM refs
+    const collegeSwitch = document.getElementById("collegeSwitch");
+    const collegeLogo = document.getElementById("collegeLogo");
+    const collegeCode = document.getElementById("collegeCode");
+    const collegeTitle = document.getElementById("collegeTitle");
+    const collegeMeta = document.getElementById("collegeMeta");
+    const officialPageLink = document.getElementById("officialPageLink");
+
+    const slideTitle = document.getElementById("slideTitle");
+    const slideCaption = document.getElementById("slideCaption");
+    const zoomBtn = document.getElementById("zoomBtn");
+    const viewerStage = document.getElementById("viewerStage");
+    const stageImg = document.getElementById("stageImg");
+    const stageFallback = document.getElementById("stageFallback");
+    const stageFallbackPath = document.getElementById("stageFallbackPath");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const slideCounter = document.getElementById("slideCounter");
+    const thumbStrip = document.getElementById("thumbStrip");
+    const lightbox = document.getElementById("lightbox");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbCounter = document.getElementById("lbCounter");
+    const lbImg = document.getElementById("lbImg");
+    const lbClose = document.getElementById("lbClose");
+    const lbPrev = document.getElementById("lbPrev");
+    const lbNext = document.getElementById("lbNext");
+
+    let activeKey = "cte";
+    let currentIndex = 0;
+    let lastFocused = null;
+    let imageAvailable = false;
+
+    function getInitialUnitKey() {
+      const param = new URLSearchParams(window.location.search).get("unit");
+      const key = (param || "").toLowerCase();
+      return Object.prototype.hasOwnProperty.call(COLLEGES, key) ? key : "cte";
+    }
+
+    function renderThumbs(slides) {
+      thumbStrip.textContent = "";
+      slides.forEach((slide, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "thumb-btn";
+        btn.setAttribute("aria-label", `Show slide ${idx + 1}: ${slide.title}`);
+
+        const img = document.createElement("img");
+        img.alt = "";
+        img.onerror = () => {
+          img.remove();
+          const num = document.createElement("span");
+          num.className = "thumb-num";
+          num.textContent = String(idx + 1).padStart(2, "0");
+          btn.appendChild(num);
+        };
+        img.src = slide.src;
+        btn.appendChild(img);
+
+        const badge = document.createElement("span");
+        badge.className = "thumb-badge";
+        badge.setAttribute("aria-hidden", "true");
+        badge.textContent = String(idx + 1);
+        btn.appendChild(badge);
+
+        btn.addEventListener("click", () => showSlide(idx));
+        thumbStrip.appendChild(btn);
+      });
+    }
+
+    function showSlide(index) {
+      const unit = COLLEGES[activeKey];
+      const total = unit.slides.length;
+      if (!total) return;
+
+      currentIndex = Math.max(0, Math.min(index, total - 1));
+      const slide = unit.slides[currentIndex];
+      const counterText = `${currentIndex + 1} / ${total}`;
+
+      slideTitle.textContent = slide.title || `Poster ${currentIndex + 1}`;
+      slideCaption.textContent = slide.caption || "";
+      slideCounter.textContent = counterText;
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === total - 1;
+      lbPrev.disabled = prevBtn.disabled;
+      lbNext.disabled = nextBtn.disabled;
+
+      // Update main stage image with safe fallback
+      imageAvailable = false;
+      zoomBtn.disabled = true;
+      stageImg.hidden = true;
+      stageFallback.hidden = true;
+      stageFallbackPath.textContent = slide.src;
+
+      stageImg.onload = () => {
+        imageAvailable = true;
+        zoomBtn.disabled = false;
+        stageImg.hidden = false;
+        stageFallback.hidden = true;
+      };
+      stageImg.onerror = () => {
+        imageAvailable = false;
+        zoomBtn.disabled = true;
+        stageImg.hidden = true;
+        stageFallback.hidden = false;
+        if (!lightbox.hidden) closeLightbox();
+      };
+      stageImg.alt = `${unit.name} — ${slide.title}`;
+      stageImg.src = slide.src;
+
+      // Sync lightbox if open
+      lbTitle.textContent = `${unit.name} — ${slide.title}`;
+      lbCounter.textContent = counterText;
+      lbImg.alt = stageImg.alt;
+      lbImg.src = slide.src;
+
+      // Highlight active thumbnail
+      Array.from(thumbStrip.children).forEach((btn, idx) => {
+        btn.setAttribute("aria-current", String(idx === currentIndex));
+      });
+    }
+
+    function loadUnit(key, updateUrl = true) {
+      activeKey = Object.prototype.hasOwnProperty.call(COLLEGES, key) ? key : "cte";
+      const unit = COLLEGES[activeKey];
+
+      document.title = `${unit.name} | ZSCMST`;
+      collegeSwitch.value = activeKey;
+
+      collegeLogo.src = unit.logo;
+      collegeLogo.alt = `${unit.name} logo`;
+      collegeCode.textContent = unit.code;
+      collegeTitle.textContent = unit.name;
+
+      if (unit.liveUrl) {
+        officialPageLink.href = unit.liveUrl;
+        officialPageLink.hidden = false;
+      } else {
+        officialPageLink.hidden = true;
+      }
+
+      renderThumbs(unit.slides);
+      showSlide(0);
+
+      if (updateUrl) {
+        try {
+          history.replaceState(null, "", `?unit=${activeKey}`);
+        } catch {
+          // Ignore on strict file:// origins
+        }
+      }
+    }
+
+    function openLightbox() {
+      if (!imageAvailable) return;
+      lastFocused = document.activeElement;
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+      lbClose.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      document.body.style.overflow = "";
+      if (lastFocused && typeof lastFocused.focus === "function") {
+        lastFocused.focus();
+      }
+    }
+
+    // Events
+    collegeSwitch.addEventListener("change", () => loadUnit(collegeSwitch.value));
+    prevBtn.addEventListener("click", () => showSlide(currentIndex - 1));
+    nextBtn.addEventListener("click", () => showSlide(currentIndex + 1));
+    lbPrev.addEventListener("click", () => showSlide(currentIndex - 1));
+    lbNext.addEventListener("click", () => showSlide(currentIndex + 1));
+
+    zoomBtn.addEventListener("click", openLightbox);
+    stageImg.addEventListener("click", openLightbox);
+    lbClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox || e.target.classList.contains("lb-stage")) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.matches("select, input, textarea")) return;
+      if (e.key === "ArrowLeft") showSlide(currentIndex - 1);
+      if (e.key === "ArrowRight") showSlide(currentIndex + 1);
+      if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
+    });
+
+    // Basic swipe support on phones
+    let touchStartX = 0;
+    viewerStage.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    viewerStage.addEventListener("touchend", (e) => {
+      const delta = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(delta) > 50) {
+        showSlide(delta < 0 ? currentIndex + 1 : currentIndex - 1);
+      }
+    }, { passive: true });
+
+    // Initialize from ?unit= param (defaults to CTE)
+    loadUnit(getInitialUnitKey(), false);
+  </script>
+</body>
+</html>

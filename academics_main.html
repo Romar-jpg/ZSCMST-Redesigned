@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academics | ZSCMST</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- Color Palette & Variables --- */
+    :root {
+  --navy-dark: #002B5B;         /* Deep Marine Navy */
+  --marine-blue: #00509D;       /* Royal Ocean Blue */
+  --marine-blue-hover: #003E7A;
+  --poster-blue: #00509D;       /* Top of poster gradient */
+  --poster-blue-deep: #002B5B;  /* Bottom of poster gradient */
+  --nav-bg: #00509D;
+  --aqua-teal: #0096C7;         /* Links, badges, borders */
+  --academic-gold: #F4B400;     /* Subtle seal/divider accent */
+  --teal-portal: #0E8A78;
+  --teal-portal-hover: #0B7062;
+  --page-bg: #F8FAFC;           /* Crisp Off-White */
+  --surface: #FFFFFF;
+  --text-main: #1E293B;
+  --text-muted: #475569;
+  --border-light: #CBD5E1;
+  --border-subtle: #E2E8F0;
+  --max-width: 1080px;
+    }
+
+    /* --- Reset --- */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "DM Sans", -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-main);
+      background-color: var(--page-bg);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--marine-blue);
+    }
+
+    .page-wrapper {
+      background-color: var(--surface);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* --- Temporary Header --- */
+    .site-header {
+      background-color: var(--marine-blue);
+      /* TODO: Optional — replace gradient with wave header image */
+      background-image: linear-gradient(135deg, #0A3E73 0%, #156DB8 100%);
+      color: #FFFFFF;
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px 24px 16px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .college-seal {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-dark);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .college-seal img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 50%;
+    }
+
+    .brand-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      color: #FFFFFF;
+      text-transform: uppercase;
+    }
+
+    .brand-tagline {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(14px, 1.5vw, 17px);
+      color: #E2EEFA;
+      margin-top: 2px;
+      margin-bottom: 12px;
+    }
+
+    .agency-seals {
+      display: flex;
+      flex-wrap: wrap;
+      background-color: #FFFFFF;
+      border-radius: 2px;
+      width: fit-content;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .agency-seal-item {
+      height: 44px;
+      padding: 4px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border-subtle);
+      color: var(--navy-dark);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .agency-seal-item:last-child {
+      border-right: none;
+    }
+
+    .agency-seal-item img {
+      max-height: 36px;
+      width: auto;
+    }
+
+    /* --- Navigation Bar --- */
+    .site-nav {
+      background-color: var(--nav-bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .nav-links > li > a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 14px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+    }
+
+    .nav-links > li > a:hover,
+    .nav-links > li > a:focus-visible {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-links > li > a[aria-current="page"] {
+      border-bottom-color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .nav-portal {
+      margin-left: auto;
+    }
+
+    .nav-links > li > a.btn-portal {
+      background-color: var(--teal-portal);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 4px;
+      border-bottom: none;
+      margin: 6px 0;
+    }
+
+    .nav-links > li > a.btn-portal:hover {
+      background-color: var(--teal-portal-hover);
+    }
+
+    /* --- Main Content (wider to let program lists spread cleanly) --- */
+    .main-content {
+      max-width: var(--max-width);
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+      flex: 1;
+    }
+
+    .page-title {
+      font-size: clamp(28px, 3.2vw, 36px);
+      font-weight: 700;
+      color: var(--navy-dark);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    /* --- 2 Horizontal Hub Tabs --- */
+    .hub-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hub-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 50px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      background-color: var(--surface);
+      border: 1.5px solid var(--border-light);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .hub-tab svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .hub-tab:hover,
+    .hub-tab:focus-visible {
+      border-color: var(--marine-blue);
+      background-color: #F4F9FF;
+    }
+
+    .hub-tab[aria-selected="true"] {
+      background-color: var(--navy-dark);
+      border-color: var(--navy-dark);
+      color: #FFFFFF;
+    }
+
+    .panel-header {
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--navy-dark);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .panel-header h3 {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .calendar-panel-label {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.15;
+    }
+
+    .calendar-panel-label small {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--navy-dark);
+    }
+
+    /* --- TAB 1: Wide Non-Collapsible Poster Directory --- */
+    .programs-poster {
+      width: 100%;
+      background-color: var(--poster-blue);
+      background-image: linear-gradient(180deg, var(--poster-blue) 0%, var(--poster-blue-deep) 100%);
+      color: #FFFFFF;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--navy-dark);
+      box-shadow: 0 12px 28px -12px rgba(10, 54, 104, 0.28);
+    }
+
+    .poster-banner {
+      position: relative;
+      height: 190px;
+      background-image: linear-gradient(135deg, #072B61 0%, #1559B3 100%);
+      border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+    }
+
+    .poster-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 43, 97, 0.08), rgba(7, 43, 97, 0.72));
+      pointer-events: none;
+    }
+
+    .poster-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+
+    .poster-seal-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: -54px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .poster-seal {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 4px solid #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      box-shadow: 0 6px 16px rgba(7, 43, 97, 0.35);
+    }
+
+    .poster-seal img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 50%;
+    }
+
+    .poster-body {
+      padding: 18px 44px 44px;
+    }
+
+    .poster-heading {
+      text-align: center;
+      margin-bottom: 32px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .poster-heading h4 {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .poster-heading p {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 16.5px;
+      color: #E2EEFA;
+    }
+
+    /* Each college row: logo + link on left, title pill + programs on right */
+    .poster-unit {
+      display: grid;
+      grid-template-columns: 124px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      padding: 26px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.28);
+    }
+
+    .poster-unit:first-of-type {
+      padding-top: 8px;
+    }
+
+    .poster-unit:last-of-type {
+      border-bottom: none;
+      padding-bottom: 6px;
+    }
+
+    .poster-unit-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .poster-unit-seal {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      color: var(--poster-blue);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 12px rgba(7, 43, 97, 0.35);
+      user-select: none;
+    }
+
+    .poster-unit-seal img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 50%;
+    }
+
+    .poster-unit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid #FFFFFF;
+      background-color: #FFFFFF;
+      color: var(--poster-blue);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(7, 43, 97, 0.18);
+      transform: translateY(0);
+      transition: transform 180ms ease, box-shadow 180ms ease,
+                  background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .poster-unit-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .poster-unit-btn:hover,
+    .poster-unit-btn:focus-visible {
+      background-color: #F4F9FF;
+      color: var(--navy-dark);
+      border-color: #FFFFFF;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 14px rgba(7, 43, 97, 0.28);
+    }
+
+    .poster-unit-content {
+      min-width: 0;
+    }
+
+    .poster-unit-title {
+      display: inline-block;
+      background-color: #FFFFFF;
+      color: var(--poster-blue);
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      padding: 7px 22px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .poster-subhead {
+      font-size: 12px;
+      font-weight: 700;
+      color: #BFDBFE;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .poster-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 36px;
+    }
+
+    .poster-programs {
+      list-style: disc;
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    /* Distributes longer lists cleanly top-to-bottom across 2 columns */
+    .poster-programs--two-col {
+      columns: 2;
+      column-gap: 40px;
+    }
+
+    .poster-programs li {
+      font-size: 14.5px;
+      line-height: 1.48;
+      color: #F8FAFC;
+      margin-bottom: 6px;
+      break-inside: avoid;
+    }
+
+    .poster-programs li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* --- TAB 2: 5-Page Academic Calendar Viewer --- */
+    .calendar-box {
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--marine-blue);
+      border-radius: 6px;
+      background-color: var(--surface);
+      padding: 18px 20px 20px;
+    }
+
+    .calendar-stage img {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 4px;
+    }
+
+    .calendar-pager {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    #calPrev {
+      grid-column: 1;
+      justify-self: start;
+    }
+
+    #calNext {
+      grid-column: 3;
+      justify-self: end;
+    }
+
+    .cal-counter {
+      grid-column: 2;
+      text-align: center;
+      font-size: 14px;
+      color: var(--navy-dark);
+      font-weight: 500;
+    }
+
+    .cal-nav-btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--navy-dark);
+      background-color: var(--navy-dark);
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+
+    .cal-nav-btn:hover:not(:disabled),
+    .cal-nav-btn:focus-visible:not(:disabled) {
+      border-color: var(--marine-blue);
+      background-color: var(--marine-blue);
+    }
+
+    .cal-nav-btn:disabled {
+      color: var(--text-muted);
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* --- Motion Preference Safeguard --- */
+    @media (prefers-reduced-motion: reduce) {
+      .hub-tab,
+      .poster-unit-btn {
+        transition: none;
+      }
+    }
+
+    /* --- Temporary Footer --- */
+    .site-footer {
+      background-color: var(--navy-dark);
+      color: #E2EEFA;
+      padding: 20px 24px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* --- Mobile & Tablet Breakpoints --- */
+    @media (max-width: 900px) {
+      .nav-toggle {
+        display: inline-block;
+      }
+
+      .nav-inner {
+        flex-wrap: wrap;
+        padding: 8px 16px;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 0 12px;
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-links > li > a {
+        display: block;
+        padding: 10px 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .nav-links > li > a[aria-current="page"] {
+        border-bottom-color: #FFFFFF;
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .nav-portal {
+        margin-left: 0;
+        margin-top: 8px;
+      }
+
+      .nav-links > li > a.btn-portal {
+        text-align: center;
+      }
+
+      .poster-body {
+        padding: 18px 28px 36px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .poster-unit {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 22px 0;
+      }
+
+      .poster-unit-brand {
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .poster-unit-seal {
+        width: 58px;
+        height: 58px;
+        font-size: 15px;
+        flex-shrink: 0;
+      }
+
+      .poster-unit-btn {
+        width: auto;
+        padding: 7px 14px;
+      }
+
+      .poster-sub-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .poster-programs--two-col {
+        columns: 1;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 16px;
+        gap: 12px;
+      }
+
+      .college-seal {
+        width: 72px;
+        height: 72px;
+      }
+
+      .agency-seal-item {
+        height: 38px;
+        padding: 4px 8px;
+        font-size: 10px;
+      }
+
+      .main-content {
+        padding: 28px 16px 48px;
+      }
+
+      .hub-tabs {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .hub-tab {
+        justify-content: flex-start;
+        padding: 12px 16px;
+      }
+
+      .poster-banner {
+        height: 130px;
+      }
+
+      .poster-seal-wrap {
+        margin-top: -42px;
+      }
+
+      .poster-seal {
+        width: 84px;
+        height: 84px;
+      }
+
+      .poster-body {
+        padding: 14px 20px 28px;
+      }
+
+      .poster-unit-title {
+        font-size: 15px;
+        padding: 6px 16px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .calendar-box {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- TEMPORARY HEADER -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="college-seal">
+          <img src="assets/zscmst_logo.jpg" alt="ZSCMST Seal">
+        </div>
+
+        <div class="brand-text">
+          <h1>Zamboanga State College of Marine Sciences and Technology</h1>
+          <p class="brand-tagline">Center of Excellence in Fisheries</p>
+
+          <div class="agency-seals" aria-label="Government and accreditation seals">
+            <div class="agency-seal-item">Transparency<br>Seal</div>
+            <div class="agency-seal-item">Freedom of<br>Information</div>
+            <div class="agency-seal-item">Citizen's<br>Charter</div>
+            <div class="agency-seal-item">WURI</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NAVIGATION -->
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-inner">
+          <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav">
+            Menu
+          </button>
+
+          <ul class="nav-links" id="mainNav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="admission.html">Admission</a></li>
+            <li><a href="academics_main.html" aria-current="page">Academics</a></li>
+            <li><a href="careers.html">Career Opportunities</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="procurement.html">Procurement</a></li>
+            <li><a href="linkages.html">Linkages</a></li>
+            <li class="nav-portal">
+              <!-- TODO: Replace with official Student Portal URL -->
+              <a href="#REPLACE-WITH-STUDENT-PORTAL-URL" class="btn-portal">Student Portal</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="academics-hub">
+      <h2 class="page-title">Academics</h2>
+
+      <!-- 2 HORIZONTAL TABS -->
+      <div class="hub-tabs" role="tablist" aria-label="Academics sections">
+        <button type="button" class="hub-tab" id="tab-colleges" role="tab" aria-selected="true" aria-controls="panel-colleges" data-hash="#colleges">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          <span>Colleges &amp; Programs</span>
+        </button>
+
+        <button type="button" class="hub-tab" id="tab-calendar" role="tab" aria-selected="false" aria-controls="panel-calendar" data-hash="#calendar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span>Academic Calendar</span>
+        </button>
+      </div>
+
+      <!-- TAB PANEL 1: COLLEGES & PROGRAMS (Wide Non-Collapsible Poster) -->
+      <section id="panel-colleges" role="tabpanel" aria-labelledby="tab-colleges">
+        <div class="panel-header">
+          <h3>Colleges &amp; Academic Units</h3>
+        </div>
+
+        <article class="programs-poster" aria-label="Programs Offered at ZSCMST">
+          <div class="poster-banner">
+            <img src="assets/campus.jpg" alt="ZSCMST campus">
+          </div>
+
+          <div class="poster-seal-wrap">
+            <div class="poster-seal">
+              <img src="assets/zscmst_logo.jpg" alt="ZSCMST Seal">
+            </div>
+          </div>
+
+          <div class="poster-body">
+            <header class="poster-heading">
+              <h4>Programs Offered</h4>
+              <p>Make ZSCMST your choice for college!</p>
+            </header>
+
+            <!-- College of Maritime Education -->
+            <section class="poster-unit">
+              <div class="poster-unit-brand">
+                <div class="poster-unit-seal">
+                  <img src="assets/ZSCMST_CME.jpg" alt="College of Maritime Education Logo">
+                </div>
+                <a href="academics_standalone(p2).html" class="poster-unit-btn" target="_blank" rel="noopener noreferrer" aria-label="View College of Maritime Education page (opens in a new tab)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                  </svg>
+                  <span>View Page</span>
+                </a>
+              </div>
+              <div class="poster-unit-content">
+                <h5 class="poster-unit-title">College of Maritime Education</h5>
+                <p class="poster-subhead">Undergraduate &amp; Diploma Programs</p>
+                <ul class="poster-programs">
+                  <li>Bachelor of Science in Marine Transportation</li>
+                  <li>Bachelor of Science in Marine Engineering</li>
+                  <li>Diploma in Marine Electronics and Communication Technology</li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- College of Fisheries and Allied Sciences -->
+            <section class="poster-unit">
+              <div class="poster-unit-brand">
+                <div class="poster-unit-seal">
+                  <img src="assets/ZSCMST_CFAS.jpg" alt="College of Fisheries and Allied Sciences Logo">
+                </div>
+                <!-- TODO: Replace href with CFAS page URL -->
+                <a href="college_viewer.html?unit=cfas" class="poster-unit-btn" target="_blank" rel="noopener noreferrer" aria-label="View College of Fisheries and Allied Sciences page (opens in a new tab)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                  </svg>
+                  <span>View Page</span>
+                </a>
+              </div>
+              <div class="poster-unit-content">
+                <h5 class="poster-unit-title">College of Fisheries and Allied Sciences</h5>
+                <p class="poster-subhead">Undergraduate Programs</p>
+                <ul class="poster-programs poster-programs--two-col">
+                  <li>Bachelor of Science in Fisheries</li>
+                  <li>Bachelor of Science in Fisheries &ndash; Post-Harvest Technology (Ladderized)</li>
+                  <li>Bachelor of Science in Aquaculture</li>
+                  <li>Bachelor of Science in Food Technology</li>
+                  <li>Bachelor of Science in Marine Biology</li>
+                  <li>Bachelor of Science in Environmental Science</li>
+                  <li>Bachelor of Science in Marine Fisheries Technology</li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- College of Teacher Education -->
+            <section class="poster-unit">
+              <div class="poster-unit-brand">
+                <div class="poster-unit-seal">
+                  <img src="assets/ZSCMST_CTE.jpg" alt="College of Teacher Education Logo">
+                </div>
+                <!-- TODO: Replace href with CTE page URL -->
+                <a href="college_viewer.html?unit=cte" class="poster-unit-btn" target="_blank" rel="noopener noreferrer" aria-label="View College of Teacher Education page (opens in a new tab)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                  </svg>
+                  <span>View Page</span>
+                </a>
+              </div>
+              <div class="poster-unit-content">
+                <h5 class="poster-unit-title">College of Teacher Education</h5>
+                <div class="poster-sub-grid">
+                  <div>
+                    <p class="poster-subhead">BSEd Majors</p>
+                    <ul class="poster-programs">
+                      <li>Bachelor of Secondary Education major in Sciences</li>
+                      <li>Bachelor of Secondary Education major in English</li>
+                      <li>Bachelor of Secondary Education major in Filipino</li>
+                      <li>Bachelor of Secondary Education major in Mathematics</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="poster-subhead">BTLEd Majors</p>
+                    <ul class="poster-programs">
+                      <li>Bachelor in Technology Livelihood Education major in Home Economics</li>
+                      <li>Bachelor in Technology Livelihood Education major in Agri-Fishery Arts</li>
+                      <li>Bachelor in Technology Livelihood Education major in Information and Communication Technology</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- College of Liberal Arts -->
+            <section class="poster-unit">
+              <div class="poster-unit-brand">
+                <div class="poster-unit-seal">
+                  <img src="assets/ZSCMST_CLA.jpg" alt="College of Liberal Arts Logo">
+                </div>
+                <!-- TODO: Replace href with CLA page URL -->
+                <a href="college_viewer.html?unit=cla" class="poster-unit-btn" target="_blank" rel="noopener noreferrer" aria-label="View College of Liberal Arts page (opens in a new tab)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                  </svg>
+                  <span>View Page</span>
+                </a>
+              </div>
+              <div class="poster-unit-content">
+                <h5 class="poster-unit-title">College of Liberal Arts</h5>
+                <p class="poster-subhead">Undergraduate Programs</p>
+                <ul class="poster-programs">
+                  <li>Bachelor of Arts in English Language Studies</li>
+                  <li>Batsilyer ng Sining sa Filipino</li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- College of Business and Management -->
+            <section class="poster-unit">
+              <div class="poster-unit-brand">
+                <div class="poster-unit-seal">
+                  <img src="assets/ZSCMST_CBM.jpg" alt="College of Business and Management Logo">
+                </div>
+                <!-- TODO: Replace href with CBM page URL -->
+                <a href="college_viewer.html?unit=cbm" class="poster-unit-btn" target="_blank" rel="noopener noreferrer" aria-label="View College of Business and Management page (opens in a new tab)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                  </svg>
+                  <span>View Page</span>
+                </a>
+              </div>
+              <div class="poster-unit-content">
+                <h5 class="poster-unit-title">College of Business and Management</h5>
+                <p class="poster-subhead">Undergraduate Programs</p>
+                <ul class="poster-programs">
+                  <li>Bachelor of Science in Hospitality Management</li>
+                  <li>Bachelor of Science in Tourism Management</li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- Graduate School -->
+            <section class="poster-unit">
+              <div class="poster-unit-brand">
+                <div class="poster-unit-seal">
+                  <img src="assets/ZSCMST_Grad.jpg" alt="Graduate School Logo">
+                </div>
+                <!-- TODO: Replace href with Graduate School page URL -->
+                <a href="college_viewer.html?unit=gs" class="poster-unit-btn" target="_blank" rel="noopener noreferrer" aria-label="View Graduate School page (opens in a new tab)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                  </svg>
+                  <span>View Page</span>
+                </a>
+              </div>
+              <div class="poster-unit-content">
+                <h5 class="poster-unit-title">Graduate School</h5>
+                <p class="poster-subhead">Master's Programs</p>
+                <ul class="poster-programs poster-programs--two-col">
+                  <li>Master of Science in Fisheries major in Aquaculture Technology</li>
+                  <li>Master of Science in Fisheries major in Aquaculture (MSF-Aqua)</li>
+                  <li>Master of Science in Marine Biodiversity (MSMB)</li>
+                  <li>Master in Maritime Management (MMM)</li>
+                  <li>Master of Arts in Teaching Marine Transportation (MATMT)</li>
+                  <li>Master of Arts in Home Economics (MAHE)</li>
+                  <li>Master of Arts in Teaching English for Specific Purposes (MATESP)</li>
+                  <li>Master of Arts in Education major in Alternative Learning System (MAEd ALS)</li>
+                  <li>Master of Arts in Education major in Filipino (MAEd FIL)</li>
+                  <li>Master in Public Management (MPM)</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB PANEL 2: ACADEMIC CALENDAR (5 Pages) -->
+      <section id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
+        <div class="panel-header">
+          <h3 class="calendar-panel-label">
+            Academic Calendar
+            <small>2026-2027</small>
+          </h3>
+        </div>
+
+        <div class="calendar-box">
+          <div class="calendar-stage">
+            <img id="calPreviewImg" src="assets/calendar_front.jpg" alt="ZSCMST Academic Calendar 2026-2027 - Front">
+          </div>
+
+          <div class="calendar-pager">
+            <button type="button" id="calPrev" class="cal-nav-btn" disabled hidden>Previous</button>
+            <span id="calCounter" class="cal-counter">Page 1 of 5</span>
+            <button type="button" id="calNext" class="cal-nav-btn">Next</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- TEMPORARY FOOTER -->
+    <footer class="site-footer">
+      &copy; 2026 Zamboanga State College of Marine Sciences and Technology
+    </footer>
+
+  </div>
+
+  <script>
+    // Mobile navigation drawer
+    const navToggle = document.getElementById("navToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.textContent = isOpen ? "Close" : "Menu";
+    });
+
+    // Horizontal Hub Tabs
+    const hubTabs = Array.from(document.querySelectorAll(".hub-tab"));
+
+    function activateTab(tabId, updateHash = true) {
+      const targetTab = document.getElementById(tabId);
+      if (!targetTab) return;
+
+      hubTabs.forEach((tab) => {
+        const isActive = tab === targetTab;
+        tab.setAttribute("aria-selected", String(isActive));
+        const panel = document.getElementById(tab.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !isActive;
+      });
+
+      if (updateHash && targetTab.dataset.hash) {
+        history.replaceState(null, "", targetTab.dataset.hash);
+      }
+    }
+
+    hubTabs.forEach((tab) => {
+      tab.addEventListener("click", () => activateTab(tab.id));
+    });
+
+    // Open matching tab when loaded with #colleges, #programs, or #calendar
+    function syncTabFromHash() {
+      const map = {
+        "#colleges": "tab-colleges",
+        "#programs": "tab-colleges",
+        "#calendar": "tab-calendar"
+      };
+      if (map[window.location.hash]) {
+        activateTab(map[window.location.hash], false);
+      }
+    }
+    syncTabFromHash();
+    window.addEventListener("hashchange", syncTabFromHash);
+
+    // 5-Page Academic Calendar Switcher
+    const calImg = document.getElementById("calPreviewImg");
+    const calPrev = document.getElementById("calPrev");
+    const calNext = document.getElementById("calNext");
+    const calCounter = document.getElementById("calCounter");
+
+    const calPages = [
+      { src: "assets/calendar_front.jpg", alt: "ZSCMST Academic Calendar 2026-2027 - Front" },
+      { src: "assets/calendar_pg1.jpg", alt: "ZSCMST Academic Calendar 2026-2027 - Page 1" },
+      { src: "assets/Calendar_pg2.jpg", alt: "ZSCMST Academic Calendar 2026-2027 - Page 2" },
+      { src: "assets/calendar_pg3.jpg", alt: "ZSCMST Academic Calendar 2026-2027 - Page 3" },
+      { src: "assets/calendar_pg4jpg.jpg", alt: "ZSCMST Academic Calendar 2026-2027 - Page 4" }
+    ];
+
+    let currentCalIndex = 0;
+
+    function showCalPage(index) {
+      currentCalIndex = index;
+      const activePage = calPages[index];
+
+      calImg.src = activePage.src;
+      calImg.alt = activePage.alt;
+      calCounter.textContent = `Page ${index + 1} of ${calPages.length}`;
+      calPrev.hidden = index === 0;
+      calNext.hidden = index === calPages.length - 1;
+      calPrev.disabled = calPrev.hidden;
+      calNext.disabled = calNext.hidden;
+    }
+
+    calPrev.addEventListener("click", () => {
+      if (currentCalIndex > 0) showCalPage(currentCalIndex - 1);
+    });
+
+    calNext.addEventListener("click", () => {
+      if (currentCalIndex < calPages.length - 1) showCalPage(currentCalIndex + 1);
+    });
+  </script>
+</body>
+</html>
