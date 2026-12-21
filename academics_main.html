@@ -39,7 +39,7 @@
     }
 
     body {
-      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      font-family: "DM Sans", -apple-system, sans-serif;
       font-size: 16px;
       line-height: 1.6;
       color: var(--text-main);
@@ -646,10 +646,15 @@
       height: 160px;
       background-image: linear-gradient(135deg, #072B61 0%, #1559B3 100%);
       border-bottom: 3px solid rgba(255, 255, 255, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      overflow: hidden;
+    }
+
+    .poster-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      display: block;
     }
 
     .poster-banner-hint {
@@ -688,7 +693,9 @@
     .poster-seal img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 50%;
     }
 
     .poster-body {
@@ -716,7 +723,7 @@
     }
 
     .poster-group {
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
 
     .poster-group:last-child {
@@ -725,7 +732,9 @@
 
     /* White rounded pill header matching the live ZSCMST poster */
     .poster-pill {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       background-color: #FFFFFF;
       color: var(--poster-blue);
       font-size: 15.5px;
@@ -734,22 +743,42 @@
       padding: 7px 20px;
       border-radius: 999px;
       margin-bottom: 10px;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .poster-pill::-webkit-details-marker {
+      display: none;
+    }
+
+    .poster-pill h5 {
+      margin: 0;
+      font: inherit;
+    }
+
+    .poster-pill::after {
+      content: "+";
+      color: var(--poster-blue);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .poster-group details[open] .poster-pill::after {
+      content: "\2212";
     }
 
     .poster-list {
       list-style: none;
-      padding-left: 16px;
+      padding-left: 20px;
+      margin-top: -2px;
     }
 
     .poster-list li {
       font-size: 15px;
-      line-height: 1.5;
+      line-height: 1.28;
       color: #F8FAFC;
-      padding: 3px 0;
-    }
-
-    .poster-list li + li {
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 1px 0;
     }
 
     .poster-footnote {
@@ -947,20 +976,7 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="history.html">History</a></li>
             <li><a href="admission.html">Admission</a></li>
-            <li class="has-dropdown">
-              <!-- Direct link on mobile (no drawer trap); hover shortcuts on desktop -->
-              <a href="academics.html" aria-current="page">
-                Academics
-                <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="6 9 12 15 18 9"/>
-                </svg>
-              </a>
-              <ul class="nav-dropdown" aria-label="Academics quick links">
-                <li><a href="#colleges" data-open-tab="tab-colleges">Colleges &amp; Schools (6)</a></li>
-                <li><a href="#calendar" data-open-tab="tab-calendar">Academic Calendar</a></li>
-                <li><a href="#programs" data-open-tab="tab-programs">All Programs at a Glance</a></li>
-              </ul>
-            </li>
+             <li><a href="academics_main.html">Academics</a></li>
             <li><a href="careers.html">Career Opportunities</a></li>
             <li><a href="research.html">Research</a></li>
             <li><a href="procurement.html">Procurement</a></li>
@@ -976,11 +992,7 @@
 
     <!-- MAIN CONTENT -->
     <main class="main-content" id="academics-hub">
-      <p class="breadcrumb"><a href="index.html">Home</a> / Academics</p>
       <h2 class="page-title">Academics</h2>
-      <p class="page-intro">
-        Choose a section below to browse ZSCMST's colleges, check the academic calendar, or view all degree programs at a glance.
-      </p>
 
       <!-- 3 HORIZONTAL TABS -->
       <div class="hub-tabs" role="tablist" aria-label="Academics sections">
@@ -999,7 +1011,6 @@
             <line x1="8" y1="2" x2="8" y2="6"/>
             <line x1="3" y1="10" x2="21" y2="10"/>
           </svg>
-          <span>Academic Calendar (5 Pages)</span>
         </button>
 
         <button type="button" class="hub-tab" id="tab-programs" role="tab" aria-selected="false" aria-controls="panel-programs" data-hash="#programs">
@@ -1011,7 +1022,7 @@
             <circle cx="4" cy="12" r="1" fill="currentColor"/>
             <circle cx="4" cy="18" r="1" fill="currentColor"/>
           </svg>
-          <span>All Programs at a Glance</span>
+          <span>All Programs List</span>
         </button>
       </div>
 
@@ -1172,32 +1183,13 @@
       <section id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
         <div class="panel-header">
           <h3>Academic Calendar</h3>
-          <span class="panel-count">5 Pages</span>
         </div>
 
         <div class="calendar-box">
           <div class="calendar-toolbar">
             <div class="calendar-tabs" role="tablist" aria-label="Academic calendar pages">
-              <!-- TODO: Point data-src values to your 5 saved calendar images -->
-              <button type="button" class="cal-tab is-active" role="tab" aria-selected="true"
-                      data-src="academics/calendar/page-1.jpg"
-                      data-alt="ZSCMST Academic Calendar - Page 1">Page 1</button>
-              <button type="button" class="cal-tab" role="tab" aria-selected="false"
-                      data-src="academics/calendar/page-2.jpg"
-                      data-alt="ZSCMST Academic Calendar - Page 2">Page 2</button>
-              <button type="button" class="cal-tab" role="tab" aria-selected="false"
-                      data-src="academics/calendar/page-3.jpg"
-                      data-alt="ZSCMST Academic Calendar - Page 3">Page 3</button>
-              <button type="button" class="cal-tab" role="tab" aria-selected="false"
-                      data-src="academics/calendar/page-4.jpg"
-                      data-alt="ZSCMST Academic Calendar - Page 4">Page 4</button>
-              <button type="button" class="cal-tab" role="tab" aria-selected="false"
-                      data-src="academics/calendar/page-5.jpg"
-                      data-alt="ZSCMST Academic Calendar - Page 5">Page 5</button>
-            </div>
 
             <a id="calFullLink" href="academics/calendar/page-1.jpg" class="cal-full-link" target="_blank" rel="noopener noreferrer">
-              Open full size &#8599;
             </a>
           </div>
 
@@ -1216,20 +1208,19 @@
       <!-- TAB PANEL 3: ALL PROGRAMS AT A GLANCE (Official Poster Design in Crisp HTML/CSS) -->
       <section id="panel-programs" role="tabpanel" aria-labelledby="tab-programs" hidden>
         <div class="panel-header">
-          <h3>All Programs at a Glance</h3>
-          <span class="panel-count">31 Programs Across 6 Units</span>
+          <h3>All Programs List</h3>
         </div>
 
         <article class="programs-poster" aria-label="Programs Offered at ZSCMST">
           <!-- Top banner (swap gradient with group photo using the TODO comment in CSS) -->
           <div class="poster-banner">
-            <!-- TODO: Delete this span once you add your banner photo -->
-            <span class="poster-banner-hint">Optional: top campus / students banner photo</span>
+            <img src="assets/campus.jpg" alt="ZSCMST campus">
           </div>
 
           <div class="poster-seal-wrap">
-            <!-- TODO: Replace placeholder div with <img src="assets/zscmst-seal.png" alt="ZSCMST Seal"> -->
-            <div class="poster-seal">ZSCMST<br>Seal</div>
+            <div class="poster-seal">
+              <img src="assets/zscmst_logo.jpg" alt="ZSCMST Seal">
+            </div>
           </div>
 
           <div class="poster-body">
@@ -1239,73 +1230,82 @@
             </header>
 
             <div class="poster-group">
-              <h5 class="poster-pill">College of Maritime Education</h5>
-              <ul class="poster-list">
-                <li>Bachelor of Science in Marine Transportation</li>
-                <li>Bachelor of Science in Marine Engineering</li>
-                <li>Diploma in Marine Electronics and Communication Technology</li>
-              </ul>
+              <details>
+                <summary class="poster-pill"><h5>College of Maritime Education</h5></summary>
+                <ul class="poster-list">
+                  <li>Bachelor of Science in Marine Transportation</li>
+                  <li>Bachelor of Science in Marine Engineering</li>
+                  <li>Diploma in Marine Electronics and Communication Technology</li>
+                </ul>
+              </details>
             </div>
 
             <div class="poster-group">
-              <h5 class="poster-pill">College of Fisheries and Allied Sciences</h5>
-              <ul class="poster-list">
-                <li>Bachelor of Science in Fisheries</li>
-                <li>Bachelor of Science in Fisheries &ndash; Post-Harvest Technology (Ladderized)</li>
-                <li>Bachelor of Science in Aquaculture</li>
-                <li>Bachelor of Science in Food Technology</li>
-                <li>Bachelor of Science in Marine Biology</li>
-                <li>Bachelor of Science in Environmental Science</li>
-                <li>Bachelor of Science in Marine Fisheries Technology</li>
-              </ul>
+              <details>
+                <summary class="poster-pill"><h5>College of Fisheries and Allied Sciences</h5></summary>
+                <ul class="poster-list">
+                  <li>Bachelor of Science in Fisheries</li>
+                  <li>Bachelor of Science in Fisheries &ndash; Post-Harvest Technology (Ladderized)</li>
+                  <li>Bachelor of Science in Aquaculture</li>
+                  <li>Bachelor of Science in Food Technology</li>
+                  <li>Bachelor of Science in Marine Biology</li>
+                  <li>Bachelor of Science in Environmental Science</li>
+                  <li>Bachelor of Science in Marine Fisheries Technology</li>
+                </ul>
+              </details>
             </div>
 
             <div class="poster-group">
-              <h5 class="poster-pill">College of Teacher Education</h5>
-              <ul class="poster-list">
-                <li>Bachelor of Secondary Education major in Sciences</li>
-                <li>Bachelor of Secondary Education major in English</li>
-                <li>Bachelor of Secondary Education major in Filipino</li>
-                <li>Bachelor of Secondary Education major in Mathematics</li>
-                <li>Bachelor in Technology Livelihood Education major in Home Economics</li>
-                <li>Bachelor in Technology Livelihood Education major in Agri-Fishery Arts</li>
-                <li>Bachelor in Technology Livelihood Education major in Information and Communication Technology</li>
-              </ul>
+              <details>
+                <summary class="poster-pill"><h5>College of Teacher Education</h5></summary>
+                <ul class="poster-list">
+                  <li>Bachelor of Secondary Education major in Sciences</li>
+                  <li>Bachelor of Secondary Education major in English</li>
+                  <li>Bachelor of Secondary Education major in Filipino</li>
+                  <li>Bachelor of Secondary Education major in Mathematics</li>
+                  <li>Bachelor in Technology Livelihood Education major in Home Economics</li>
+                  <li>Bachelor in Technology Livelihood Education major in Agri-Fishery Arts</li>
+                  <li>Bachelor in Technology Livelihood Education major in Information and Communication Technology</li>
+                </ul>
+              </details>
             </div>
 
             <div class="poster-group">
-              <h5 class="poster-pill">College of Liberal Arts</h5>
-              <ul class="poster-list">
-                <li>Bachelor of Arts in English Language Studies</li>
-                <li>Batsilyer ng Sining sa Filipino</li>
-              </ul>
+              <details>
+                <summary class="poster-pill"><h5>College of Liberal Arts</h5></summary>
+                <ul class="poster-list">
+                  <li>Bachelor of Arts in English Language Studies</li>
+                  <li>Batsilyer ng Sining sa Filipino</li>
+                </ul>
+              </details>
             </div>
 
             <div class="poster-group">
-              <!-- Standardized from "College of Business Management" on the original poster -->
-              <h5 class="poster-pill">College of Business and Management</h5>
-              <ul class="poster-list">
-                <li>Bachelor of Science in Hospitality Management</li>
-                <li>Bachelor of Science in Tourism Management</li>
-              </ul>
+              <details>
+                <summary class="poster-pill"><h5>College of Business and Management</h5></summary>
+                <ul class="poster-list">
+                  <li>Bachelor of Science in Hospitality Management</li>
+                  <li>Bachelor of Science in Tourism Management</li>
+                </ul>
+              </details>
             </div>
 
             <div class="poster-group">
-              <!-- Standardized from "Graduate Programs" on the original poster -->
-              <h5 class="poster-pill">Graduate School</h5>
-              <ul class="poster-list">
-                <!-- TODO: Double-check line 1 acronym (MFM AT vs MSF-AT) against high-res original poster -->
-                <li>Master of Science in Fisheries major in Aquaculture Technology</li>
-                <li>Master of Science in Fisheries major in Aquaculture (MSF-Aqua)</li>
-                <li>Master of Science in Marine Biodiversity (MSMB)</li>
-                <li>Master in Maritime Management (MMM)</li>
-                <li>Master of Arts in Teaching Marine Transportation (MATMT)</li>
-                <li>Master of Arts in Home Economics (MAHE)</li>
-                <li>Master of Arts in Teaching English for Specific Purposes (MATESP)</li>
-                <li>Master of Arts in Education major in Alternative Learning System (MAEd ALS)</li>
-                <li>Master of Arts in Education major in Filipino (MAEd FIL)</li>
-                <li>Master in Public Management (MPM)</li>
-              </ul>
+              <details>
+                <summary class="poster-pill"><h5>Graduate School</h5></summary>
+                <ul class="poster-list">
+                  <li>Master of Science in Fisheries major in Aquaculture Technology</li>
+                  <li>Master of Science in Fisheries major in Aquaculture (MSF-Aqua)</li>
+                  <li>Master of Science in Marine Biodiversity (MSMB)</li>
+                  <li>Master in Maritime Management (MMM)</li>
+                  <li>Master of Arts in Teaching Marine Transportation (MATMT)</li>
+                  <li>Master of Arts in Home Economics (MAHE)</li>
+                  <li>Master of Arts in Teaching English for Specific Purposes (MATESP)</li>
+                  <li>Master of Arts in Education major in Alternative Learning System (MAEd ALS)</li>
+                  <li>Master of Arts in Education major in Filipino (MAEd FIL)</li>
+                  <li>Master in Public Management (MPM)</li>
+                </ul>
+              </details>
             </div>
           </div>
         </article>
