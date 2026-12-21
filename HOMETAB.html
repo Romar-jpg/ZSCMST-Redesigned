@@ -1,172 +1,859 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth scroll-pt-[100px]">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZSCMST | Home</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#1d2d62;--blue:#325daf;--sky:#ebf5ff;--white:#fff;--ink:#17213f}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,Arial,sans-serif;color:var(--ink);line-height:1.6}
-h1,h2,h3,.stat b{font-family:"Source Serif 4",Georgia,serif;line-height:1.2}
-a{color:inherit;text-decoration:none}
-a:hover{text-decoration:underline}
-:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
-.wrap{max-width:1050px;margin:auto;padding:0 20px}
-header{background:var(--navy);color:var(--white)}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:8px;padding-bottom:8px;font-size:.8rem}
-.top div{display:flex;flex-wrap:wrap;gap:16px}
-.brand{display:flex;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px}
-.brand img{width:80px;height:80px}
-.brand h1{font-size:clamp(1.1rem,2.6vw,1.6rem)}
-nav{border-top:1px solid #ffffff33}
-nav .wrap{display:flex;overflow-x:auto}
-nav a{padding:12px 17px;white-space:nowrap;font-size:.9rem}
-nav a[aria-current]{background:var(--blue);font-weight:600}
-.hero{position:relative;height:460px;background:var(--blue);color:var(--white);overflow:hidden}
-.slide{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 70px;background:linear-gradient(#10204a55,#10204a99),var(--img) center/cover,var(--blue);opacity:0;visibility:hidden;transition:.5s}
-.slide.on{opacity:1;visibility:visible}
-.slide h2{font-size:clamp(2.2rem,8vw,5.5rem)}
-.arrow{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border:0;border-radius:50%;background:var(--navy);color:var(--white);font-size:1.4rem;cursor:pointer}
-.prev{left:16px}.next{right:16px}
-.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:18px}
-.tabs button{padding:8px 22px;border:1px solid var(--blue);border-radius:30px;background:var(--white);color:var(--blue);font:inherit;cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--blue);color:var(--white)}
-section{padding:56px 0}
-h2{font-size:2.1rem;color:var(--navy);margin-bottom:20px}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.about img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;background:var(--sky)}
-.alt{background:var(--sky)}
-.center{text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
-.stat{background:var(--blue);color:var(--white);border-radius:16px;padding:20px}
-.stat b{display:block;font-size:2.4rem}
-.box{border:3px solid var(--navy);padding:24px}
-.box h3{margin-bottom:12px}
-.values{background:var(--sky);border-color:var(--blue);list-style-position:inside}
-.values ul{list-style:none;font-weight:600;line-height:2.2}
-.message{max-width:720px}
-footer{background:var(--navy);color:var(--white);padding:40px 0;font-size:.9rem}
-footer a{display:block}
-@media(max-width:700px){.about{grid-template-columns:1fr}.hero{height:340px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide{transition:none}}
-.brand{flex-direction:column;text-align:center;gap:6px}
-.brand h1{font-size:2.4rem;letter-spacing:.08em}
-nav .wrap a{flex:1 0 auto;text-align:center;border-right:1px solid #ffffff44}
-.hero{max-width:1050px;margin:20px auto 0;border-radius:18px}
-.more{display:inline-block;margin-top:16px;padding:8px 22px;border-radius:30px;background:var(--blue);color:#fff}
-.tile{min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff;background:linear-gradient(#1d2d6233,#1d2d62dd),var(--img) center/cover,var(--blue)}
-.tile b{font:700 2.6rem "Source Serif 4",Georgia,serif}
-.motto{border:2px solid var(--navy);border-radius:24px;padding-top:28px;padding-bottom:28px}
-@media(max-width:1090px){.hero,.motto{margin-left:12px;margin-right:12px}}
-.topbar{background:var(--blue);border-bottom:4px solid #f2b705}
-.message p+p{margin-top:14px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Zamboanga State College of Marine Sciences and Technology</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Fonts matched to index.html -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+            academic: ['Merriweather', 'Georgia', 'serif'],
+          },
+          colors: {
+            marine: {
+              950: '#001B3A',
+              900: '#002B5B',
+              800: '#00509D',
+              700: '#006494',
+              600: '#0096C7',
+              500: '#0096C7',
+              100: '#E0F4FC',
+              50: '#F0F9FF',
+            },
+            gold: {
+              500: '#F4B400',
+              600: '#D99B00',
+              100: '#FEF6D8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .slide-item {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .slide-item.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 5;
+    }
+  </style>
 </head>
-<body>
-<header>
-  <div class="topbar"><div class="wrap top">
-    <a href="#contact">Contact us</a>
-    <div><a href="#">Transparency Seal</a><a href="#">Freedom of Information</a><a href="#">Citizen’s Charter</a><a href="#">WURI</a></div>
-  </div></div>
-  <div class="wrap brand">
-    <img src="logo.png" alt="ZSCMST seal">
-    <div><h1>ZSCMST</h1><p>Zamboanga State College of Marine Sciences and Technology</p><p>Center of Excellence in Fisheries</p></div>
-  </div>
-  <nav aria-label="Main"><div class="wrap">
-    <a href="#" aria-current="page">Home</a><a href="#">History</a><a href="#">Admissions</a><a href="#">Academics</a><a href="#">Career Opportunities</a><a href="#">Research</a><a href="#">Procurement</a><a href="#">Linkages</a>
-  </div></nav>
-</header>
+<body class="bg-white text-slate-800 font-sans antialiased">
 
-<main>
-  <div class="hero" aria-roledescription="carousel">
-    <div class="slide on" style="--img:url(campus.jpg)"><h2>Welcome to<br>ZSCMST</h2></div>
-    <div class="slide" style="--img:url(alumni.jpg)"><h2>Alumni</h2><p>Add an alumni story here</p></div>
-    <div class="slide" style="--img:url(awards.jpg)"><h2>Achievements</h2><p>Add a University award or milestone here</p></div>
-    <div class="slide" style="--img:url(jobs.jpg)"><h2>Job opportunities</h2><p>Add current openings here</p></div>
-    <button class="arrow prev" aria-label="Previous slide">‹</button>
-    <button class="arrow next" aria-label="Next slide">›</button>
-  </div>
-  <div class="tabs">
-    <button aria-pressed="true">Latest news</button><button aria-pressed="false">Alumni</button><button aria-pressed="false">Achievements</button><button aria-pressed="false">Job opportunities</button>
-  </div>
+  <!-- Header -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 bg-marine-900 text-white border-b-4 border-gold-500 shadow-lg">
+    <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex items-center justify-between h-24 gap-6">
+        <a href="HOMETAB.html" class="flex items-center gap-3.5 group shrink-0">
+          <img
+            src="https://zscmst.edu.ph/wp-content/uploads/2026/01/logo-1.png"
+            alt="ZSCMST Official Seal"
+            class="w-14 h-14 sm:w-16 sm:h-16 object-contain shrink-0"
+          />
+          <div>
+            <h1 class="font-academic font-bold text-white text-sm sm:text-base leading-tight group-hover:text-gold-500 transition-colors max-w-[270px] sm:max-w-[320px]">
+              Zamboanga State College of Marine Sciences and Technology
+            </h1>
+            <p class="text-[11px] uppercase tracking-widest text-marine-100 mt-0.5">
+              Center of Excellence for Fisheries
+            </p>
+          </div>
+        </a>
 
-  <section><div class="wrap about">
-    <div><h2>About</h2><p>Add the introduction from the ZSCMST Facebook page here.</p><a class="more" href="#">Read more</a></div>
-    <img src="ship.jpg" alt="The ZSCMST ship-shaped building">
-  </div></section>
+        <nav class="hidden xl:flex items-center justify-end flex-1 gap-1.5 2xl:gap-3" aria-label="Main University Navigation">
+          <a href="#top" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-marine-800 border-b-2 border-gold-500">
+            Home
+          </a>
+          <a href="history.html" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            History
+          </a>
+          <a href="admission.html" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            Admission
+          </a>
+          <a href="https://zscmst.edu.ph/" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            Academics
+          </a>
+          <a href="careers.html" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            Career Opportunities
+          </a>
+          <a href="index.html" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            Research
+          </a>
+          <a href="https://zscmst.edu.ph/" class="whitespace-nowrap px-3.5 2xl:px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-marine-800/70 transition-colors">
+            Procurement
+          </a>
+        </nav>
 
-  <section class="alt center"><div class="wrap">
-    <h2>#WeAreZSCMST</h2>
-    <div class="grid">
-      <p class="tile" style="--img:url(students.jpg)"><b data-n="8831">8,831</b>Enrolled students</p>
-      <p class="tile" style="--img:url(programs.jpg)"><b data-n="19">19</b>Accredited programs</p>
-      <p class="tile" style="--img:url(passers.jpg)"><b data-n="89">89</b>March 2026 LET passers</p>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="xl:hidden p-2.5 border border-white/25 text-white hover:bg-marine-800 shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
-  </div></section>
 
-  <section class="center"><div class="wrap motto">
-    <h2>“Add school motto here”</h2>
-    <div class="grid">
-      <div class="box"><h3>Mission</h3><p>To produce globally competitive professionals in fisheries, marine sciences, maritime education, and other disciplines imbued with knowledge, skills, attitude, and values as future leaders that will foster the blue economy, and dedicated to community development and nation building through transformative education, research, and innovation.</p></div>
-      <div class="box"><h3>Vision</h3><p>The nation’s leading institution in marine sciences and technology, fostering innovation and shaping future leaders in ASEAN and beyond.</p></div>
-      <div class="box values"><h3>Core Values</h3><ul><li>Integrity</li><li>Equity</li><li>Zeal</li><li>Excellence</li><li>Resilience</li></ul></div>
+    <div id="mobile-menu" class="hidden xl:hidden bg-marine-950 border-t border-white/15 px-4 py-4 space-y-1">
+      <a href="#top" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-gold-500 bg-marine-900">Home</a>
+      <a href="history.html" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">History</a>
+      <a href="admission.html" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">Admission</a>
+      <a href="https://zscmst.edu.ph/" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">Academics</a>
+      <a href="careers.html" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">Career Opportunities</a>
+      <a href="index.html" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">Research</a>
+      <a href="https://zscmst.edu.ph/" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200 hover:bg-marine-900">Procurement</a>
     </div>
-  </div></section>
+  </header>
 
-  <section class="alt"><div class="wrap message">
-    <h2>Message from the President</h2>
-    <p>Warm greetings and welcome to the Zamboanga State College of Marine Sciences and Technology (ZSCMST)!</p>
-    <p>Since opening its doors in 1956, ZSCMST has remained committed to providing quality education and producing competent graduates who contribute to the development of the fisheries, maritime, marine sciences, education, hospitality, tourism, and public service. What began as a fisheries school has grown into a respected state college recognized for its academic and service excellence.</p>
-    <p>Throughout the years, the College has continuously expanded its academic programs, strengthened its research and extension initiatives, and established partnerships that respond to the changing needs of society. Today, ZSCMST is recognized as a Center of Excellence in Fisheries and continues to uphold high standards in higher education.</p>
-    <p>As you explore our website, I invite you to learn more about our academic programs, research initiatives, student services, and the many opportunities that await you at ZSCMST. Whether you are a prospective student, a parent, an alumnus, a partner institution, or a visitor, we are pleased to welcome you to our growing academic community.</p>
-    <p>Together, let us continue building a future anchored on excellence, innovation, and service.</p>
-    <p>Once again, welcome to ZSCMST!</p>
-  </div></section>
+  <main id="top" class="pt-[100px]">
 
-  <section><div class="wrap message">
-    <h2>Quality Policy Statement</h2>
-    <p>The Zamboanga State College of Marine Sciences and Technology (ZSCMST) is committed to excellence in tertiary and graduate education by aligning its programs and services with its mandate and strategic direction. We set and pursue measurable quality objectives, comply with applicable statutory and regulatory requirements, and continually improve our Quality Management System to ensure relevance, effectiveness, and global competitiveness.</p>
-  </div></section>
-</main>
+    <!-- Hero Carousel -->
+    <section id="heroCarousel" class="relative bg-marine-950 text-white overflow-hidden">
+      <div class="relative">
+        <div class="relative grid">
 
-<footer id="contact"><div class="wrap grid">
-  <div><img src="logo.png" alt="" width="48" height="48"><h3>ZSCMST</h3><p>© 2026. All rights reserved.</p></div>
-  <div><h3>Contact us</h3><p>Add phone and email</p></div>
-  <div><h3>Get in touch</h3><p>Add the campus address</p></div>
-  <div><h3>Learn more</h3><a href="#">Our services</a></div>
-</div></footer>
+          <!-- Slide 1: Welcome -->
+          <div class="slide-item active col-start-1 row-start-1 relative flex items-center min-h-[430px] lg:min-h-[475px] py-10">
+            <img
+              src="assets/campus.jpg"
+              alt="Aerial view of the ZSCMST campus"
+              onerror="this.style.display='none'"
+              class="absolute inset-0 w-full h-full object-cover object-[center_40%] z-0 pointer-events-none"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-marine-950/85 via-marine-900/40 to-marine-950/10 z-[1] pointer-events-none"></div>
+            <div class="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-16 lg:px-20">
+              <div class="max-w-xl space-y-4">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-500 border-l-2 border-gold-500 pl-3">
+                  Est. 1956 &middot; Zamboanga City
+                </p>
+                <h2 class="font-academic font-black text-3xl sm:text-4xl lg:text-5xl leading-tight text-white drop-shadow-md">
+                  Welcome to ZSCMST
+                </h2>
+                <p class="text-sm sm:text-base lg:text-lg text-slate-100 leading-relaxed drop-shadow">
+                  Advancing fisheries, marine sciences, maritime education, and public service in Zamboanga City and across the ASEAN region.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <a href="admission.html" class="px-6 py-3 bg-gold-500 hover:bg-gold-600 text-marine-950 font-bold text-xs uppercase tracking-wider shadow-md transition-colors">
+                    Apply for Admission
+                  </a>
+                  <a href="#about-section" class="px-6 py-3 bg-marine-950/60 hover:bg-marine-950/85 text-white border border-white/45 font-bold text-xs uppercase tracking-wider backdrop-blur-[2px] transition-colors">
+                    About the College
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
 
-<script>
-const slides=document.querySelectorAll('.slide'),tabs=document.querySelectorAll('.tabs button'),hero=document.querySelector('.hero');
-let i=0,paused=false;
-function show(n){
-  i=(n+slides.length)%slides.length;
-  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
-  tabs.forEach((t,k)=>t.setAttribute('aria-pressed',k===i));
-}
-tabs.forEach((t,k)=>t.onclick=()=>show(k));
-document.querySelector('.prev').onclick=()=>show(i-1);
-document.querySelector('.next').onclick=()=>show(i+1);
-hero.onmouseenter=hero.onfocusin=()=>paused=true;
-hero.onmouseleave=hero.onfocusout=()=>paused=false;
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!still)setInterval(()=>{if(!paused)show(i+1)},5000);
+          <!-- Slide 2: Alumni & Board Passers -->
+          <div class="slide-item col-start-1 row-start-1 relative flex items-center min-h-[430px] lg:min-h-[475px] py-10 bg-marine-950">
+            <img
+              src="assets/campus.jpg"
+              alt=""
+              onerror="this.style.display='none'"
+              class="absolute inset-0 w-full h-full object-cover object-[center_40%] opacity-20 z-0 pointer-events-none"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-marine-950/90 via-marine-950/65 to-marine-900/50 z-[1] pointer-events-none"></div>
+            <div class="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-16 lg:px-20">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-4">
+                  <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-500 border-l-2 border-gold-500 pl-3">
+                    Alumni &amp; Board Passers
+                  </p>
+                  <h2 class="font-academic font-black text-2xl sm:text-3xl lg:text-4xl leading-tight text-white">
+                    Oct. 2026 Fisheries Licensure Exam Passers
+                  </h2>
+                  <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                    Congratulations to our newly licensed Fisheries Professionals, led by <strong class="text-gold-500">Top 8 placer Aljaver A. Jammang</strong>, with 53 successful examinees featured across both posters.
+                  </p>
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    <button type="button" onclick="selectAlumniPoster(0)" data-poster-btn="0" class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-gold-500 text-marine-950 shadow-sm transition-colors">
+                      Poster 1
+                    </button>
+                    <button type="button" onclick="selectAlumniPoster(1)" data-poster-btn="1" class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-white/10 text-slate-200 hover:bg-white/20 border border-white/25 transition-colors">
+                      Poster 2
+                    </button>
+                  </div>
+                </div>
 
-// count the statistics up when they scroll into view
-const io=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;
-  io.unobserve(e.target);
-  const end=+e.target.dataset.n,t0=performance.now();
-  requestAnimationFrame(function step(t){
-    const p=Math.max(0,Math.min((t-t0)/1200,1));
-    e.target.textContent=Math.round(end*p).toLocaleString();
-    if(p<1)requestAnimationFrame(step);
-  });
-}));
-if(!still)document.querySelectorAll('[data-n]').forEach(b=>io.observe(b));
-</script>
+                <div class="lg:col-span-7">
+                  <button type="button" onclick="openCurrentAlumniLightbox()" class="group block w-full bg-marine-900 border-2 border-gold-500/80 shadow-2xl overflow-hidden text-left transition-transform duration-300 hover:scale-[1.01]">
+                    <div class="relative aspect-[16/9] w-full bg-marine-950">
+                      <img
+                        id="alumniPosterImg"
+                        src="assets/alumni-1.jpeg"
+                        alt="October 2026 Fisheries Professionals Licensure Examination successful examinees, Poster 1"
+                        onerror="this.style.display='none'"
+                        class="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div class="flex items-center justify-between px-4 py-2.5 bg-marine-950 border-t border-white/15 text-[11px] font-medium text-slate-200">
+                      <span id="alumniPosterLabel">Poster 1 of 2 &middot; Click to view full size</span>
+                      <span class="text-gold-500 group-hover:translate-x-0.5 transition-transform">Open &rarr;</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Achievements (NROTC) -->
+          <div class="slide-item col-start-1 row-start-1 relative flex items-center min-h-[430px] lg:min-h-[475px] py-10 bg-marine-950">
+            <img
+              src="assets/campus.jpg"
+              alt=""
+              onerror="this.style.display='none'"
+              class="absolute inset-0 w-full h-full object-cover object-[center_40%] opacity-20 z-0 pointer-events-none"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-marine-950/90 via-marine-950/65 to-marine-900/50 z-[1] pointer-events-none"></div>
+            <div class="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-16 lg:px-20">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-4">
+                  <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-500 border-l-2 border-gold-500 pl-3">
+                    Achievements &middot; Dec 10, 2026
+                  </p>
+                  <h2 class="font-academic font-black text-2xl sm:text-3xl lg:text-4xl leading-tight text-white">
+                    NROTC Unit of the Year: 627th NROTC Unit
+                  </h2>
+                  <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                    The 627th NROTC Unit of ZSCMST was recognized as the Naval Reserve Officer Training Corps Unit of the Year by the Philippine Navy Reserve Command at Sangley Point, Cavite City.
+                  </p>
+                  <div class="pt-1">
+                    <a href="https://www.facebook.com/share/p/1E6i1sBNZH/" target="_blank" rel="noopener noreferrer" class="inline-block px-6 py-3 bg-gold-500 hover:bg-gold-600 text-marine-950 font-bold text-xs uppercase tracking-wider shadow-md transition-colors">
+                      View Post on Facebook &nearr;
+                    </a>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                  <button type="button" onclick="openLightbox('assets/nrotc-award.jpeg', '627th NROTC Unit, ZSCMST: NROTC Unit of the Year (December 10, 2026)')" class="group block w-full max-w-lg mx-auto lg:ml-auto lg:mr-0 bg-marine-900 border-2 border-gold-500/80 shadow-2xl overflow-hidden text-left transition-transform duration-300 hover:scale-[1.01]">
+                    <div class="relative aspect-[4/3] w-full bg-marine-950">
+                      <img
+                        src="assets/nrotc-award.jpeg"
+                        alt="627th NROTC Unit ZSCMST adjudged NROTC Unit of the Year"
+                        onerror="this.style.display='none'"
+                        class="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div class="flex items-center justify-between px-4 py-2.5 bg-marine-950 border-t border-white/15 text-[11px] font-medium text-slate-200">
+                      <span>Plaque of Recognition &middot; Reserve Command, Philippine Navy</span>
+                      <span class="text-gold-500 group-hover:translate-x-0.5 transition-transform">Open &rarr;</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 4: Job Opportunities -->
+          <div class="slide-item col-start-1 row-start-1 relative flex items-center min-h-[430px] lg:min-h-[475px] py-10 bg-marine-950">
+            <img
+              src="assets/career-hero-bg.png"
+              alt=""
+              onerror="this.style.display='none'"
+              class="absolute inset-0 w-full h-full object-cover opacity-55 z-0 pointer-events-none"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-marine-950/90 via-marine-900/55 to-marine-950/25 z-[1] pointer-events-none"></div>
+            <div class="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-16 lg:px-20">
+              <div class="max-w-xl space-y-4">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-500 border-l-2 border-gold-500 pl-3">
+                  Career Opportunities
+                </p>
+                <h2 class="font-academic font-black text-3xl sm:text-4xl lg:text-5xl leading-tight text-white drop-shadow-md">
+                  Join Our Academic &amp; Admin Team
+                </h2>
+                <p class="text-sm sm:text-base lg:text-lg text-slate-100 leading-relaxed drop-shadow">
+                  Explore Faculty (Instructor I) and Non-Teaching plantilla vacancies at ZSCMST.
+                </p>
+                <div class="pt-2">
+                  <a href="careers.html" class="inline-block px-6 py-3 bg-gold-500 hover:bg-gold-600 text-marine-950 font-bold text-xs uppercase tracking-wider shadow-md transition-colors">
+                    View Career Opportunities &rarr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <button id="prevSlide" type="button" aria-label="Previous slide" class="hidden sm:flex absolute left-4 lg:left-5 top-1/2 -translate-y-1/2 w-10 h-10 bg-marine-950/70 hover:bg-gold-500 text-white hover:text-marine-950 border border-white/25 items-center justify-center text-2xl leading-none pb-0.5 shadow-md transition-colors z-20">
+          &lsaquo;
+        </button>
+        <button id="nextSlide" type="button" aria-label="Next slide" class="hidden sm:flex absolute right-4 lg:right-5 top-1/2 -translate-y-1/2 w-10 h-10 bg-marine-950/70 hover:bg-gold-500 text-white hover:text-marine-950 border border-white/25 items-center justify-center text-2xl leading-none pb-0.5 shadow-md transition-colors z-20">
+          &rsaquo;
+        </button>
+      </div>
+
+      <!-- Slide Tabs -->
+      <div class="relative z-10 bg-marine-950 border-t border-white/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap">
+          <button type="button" data-slide="0" class="hero-tab px-5 py-3.5 text-xs font-bold uppercase tracking-wider bg-marine-900/80 text-gold-500 border-b-2 border-gold-500 transition-colors">
+            Welcome
+          </button>
+          <button type="button" data-slide="1" class="hero-tab px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-slate-300 border-b-2 border-transparent hover:text-white hover:bg-white/5 transition-colors">
+            Alumni
+          </button>
+          <button type="button" data-slide="2" class="hero-tab px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-slate-300 border-b-2 border-transparent hover:text-white hover:bg-white/5 transition-colors">
+            Achievements
+          </button>
+          <button type="button" data-slide="3" class="hero-tab px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-slate-300 border-b-2 border-transparent hover:text-white hover:bg-white/5 transition-colors">
+            Job Opportunities
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Figures -->
+    <section class="relative z-10 bg-white border-b border-slate-200 shadow-[0_8px_24px_-12px_rgba(0,27,58,0.16)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+        <dl class="grid grid-cols-2 lg:grid-cols-4 gap-y-6 lg:gap-y-0 lg:divide-x divide-slate-200 text-center">
+          <div class="px-4">
+            <dd class="font-academic font-black text-3xl sm:text-4xl text-marine-900 leading-none">8,831</dd>
+            <span class="block w-8 h-0.5 bg-gold-500 mx-auto my-2.5"></span>
+            <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Enrolled Students</dt>
+          </div>
+          <div class="px-4">
+            <dd class="font-academic font-black text-3xl sm:text-4xl text-marine-900 leading-none">19</dd>
+            <span class="block w-8 h-0.5 bg-gold-500 mx-auto my-2.5"></span>
+            <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Accredited Programs</dt>
+          </div>
+          <div class="px-4">
+            <dd class="font-academic font-black text-3xl sm:text-4xl text-marine-900 leading-none">89</dd>
+            <span class="block w-8 h-0.5 bg-gold-500 mx-auto my-2.5"></span>
+            <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">March 2026 LET Passers</dt>
+          </div>
+          <div class="px-4">
+            <dd class="font-academic font-black text-3xl sm:text-4xl text-marine-900 leading-none">1956</dd>
+            <span class="block w-8 h-0.5 bg-gold-500 mx-auto my-2.5"></span>
+            <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Year Established</dt>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about-section" class="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-marine-600">
+            About the College
+          </p>
+          <h2 class="font-academic font-bold text-2xl sm:text-3xl lg:text-4xl text-marine-900 leading-tight">
+            #WeAreZSCMST
+          </h2>
+          <div class="w-12 h-1 bg-gold-500"></div>
+          <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed pt-1">
+            Located in the heart of Zamboanga City beside the historic Fort Pilar shrine, the Zamboanga State College of Marine Sciences and Technology (ZSCMST) has been serving students since 1956. As the sole institution in Western Mindanao offering marine studies and fisheries programs, the college also develops graduates across maritime education, teacher education, hospitality, tourism, and public service.
+          </p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 pt-1">
+            Fort Pilar, Zamboanga City &middot; Center of Excellence in Fisheries
+          </p>
+          <div class="pt-3 flex flex-wrap items-center gap-4">
+            <a href="history.html" class="px-6 py-3 bg-marine-900 hover:bg-marine-800 text-white text-xs font-bold uppercase tracking-wider shadow-sm hover:shadow-md transition-all">
+              Read Our History &rarr;
+            </a>
+            <a href="https://www.facebook.com/ZSCMSTPICO" target="_blank" rel="noopener noreferrer" class="text-xs font-bold uppercase tracking-wider text-marine-800 hover:text-marine-600 border-b-2 border-gold-500 pb-0.5 transition-colors">
+              Official Facebook Page &nearr;
+            </a>
+          </div>
+        </div>
+
+        <figure class="lg:col-span-6 group">
+          <div class="aspect-[16/10] bg-slate-200 border border-slate-200 border-b-4 border-b-gold-500 shadow-lg overflow-hidden">
+            <img
+              src="assets/ship.jpg"
+              alt="The ZSCMST ship-shaped building"
+              onerror="this.style.display='none'"
+              class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
+          <figcaption class="text-xs text-slate-500 mt-2.5 pl-3 border-l-2 border-slate-300">
+            The iconic ship-shaped building at ZSCMST, adjacent to Fort Pilar Shrine.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Latest News -->
+    <section id="news-section" class="bg-marine-50/70 border-y border-slate-200 py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-marine-600">Campus Highlights</p>
+            <h2 class="font-academic font-bold text-2xl sm:text-3xl text-marine-900 mt-1">
+              Latest News &amp; Updates
+            </h2>
+            <div class="w-12 h-1 bg-gold-500 mt-3"></div>
+          </div>
+          <a href="https://www.facebook.com/ZSCMSTPICO" target="_blank" rel="noopener noreferrer" class="self-start sm:self-auto px-4 py-2 bg-white border border-slate-300 hover:bg-marine-900 hover:text-white hover:border-marine-900 text-marine-900 text-xs font-bold uppercase tracking-wider shadow-sm transition-colors">
+            More on ZSCMST &nearr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- News 1 -->
+          <article class="group bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex flex-col">
+            <button type="button" onclick="openLightbox('assets/news-unirank.jpg', 'Zamboanga City Council Resolution No. 2363, s. 2026')" class="relative block w-full aspect-[4/3] bg-marine-950 border-b border-slate-200 overflow-hidden cursor-zoom-in">
+              <img
+                src="assets/news-unirank.jpg"
+                alt=""
+                aria-hidden="true"
+                onerror="this.style.display='none'"
+                class="absolute inset-0 w-full h-full object-cover scale-110 blur-lg brightness-90 pointer-events-none"
+              />
+              <img
+                src="assets/news-unirank.jpg"
+                alt="Zamboanga City Council Resolution No. 2363 commending ZSCMST for its inclusion in the 2026 uniRank Philippine University Rankings"
+                onerror="this.style.display='none'"
+                class="absolute inset-0 z-10 w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </button>
+            <div class="p-6 flex flex-col flex-1">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2 py-0.5 bg-marine-50 text-marine-800 border border-marine-100 text-[10px] font-bold uppercase tracking-wider">
+                  Recognition
+                </span>
+                <span class="text-[11px] font-medium text-slate-500">Dec 11, 2026</span>
+              </div>
+              <h3 class="font-academic font-bold text-base text-marine-900 leading-snug group-hover:text-marine-700 transition-colors">
+                Zamboanga City Commends ZSCMST for 2026 uniRank Inclusion
+              </h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Through Resolution No. 2363, s. 2026 (adopted Nov. 9, 2026), the City Council recognized ZSCMST for its inclusion in the 2026 uniRank Philippine University Rankings.
+              </p>
+              <a href="https://www.facebook.com/share/p/1V9eJsF2Sq/" target="_blank" rel="noopener noreferrer" class="mt-auto pt-5 text-xs font-bold uppercase tracking-wider text-marine-800 hover:text-gold-600 inline-flex items-center gap-1 transition-colors">
+                Read on Facebook &nearr;
+              </a>
+            </div>
+          </article>
+
+          <!-- News 2 -->
+          <article class="group bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex flex-col">
+            <button type="button" onclick="openLightbox('assets/news-paglantaw.jpg', 'Paglantaw Award from Dr. Carl E. Balita Review Center')" class="relative block w-full aspect-[4/3] bg-marine-950 border-b border-slate-200 overflow-hidden cursor-zoom-in">
+              <img
+                src="assets/news-paglantaw.jpg"
+                alt=""
+                aria-hidden="true"
+                onerror="this.style.display='none'"
+                class="absolute inset-0 w-full h-full object-cover scale-125 blur-lg brightness-90 pointer-events-none"
+              />
+              <img
+                src="assets/news-paglantaw.jpg"
+                alt="ZSCMST receiving the Paglantaw Award from Dr. Carl E. Balita Review Center"
+                onerror="this.style.display='none'"
+                class="absolute inset-0 z-10 w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </button>
+            <div class="p-6 flex flex-col flex-1">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2 py-0.5 bg-gold-100 text-marine-950 border border-gold-500/30 text-[10px] font-bold uppercase tracking-wider">
+                  Academic Award
+                </span>
+                <span class="text-[11px] font-medium text-slate-500">Dec 11, 2026</span>
+              </div>
+              <h3 class="font-academic font-bold text-base text-marine-900 leading-snug group-hover:text-marine-700 transition-colors">
+                ZSCMST Receives Paglantaw Award from CBRC
+              </h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Honored by Dr. Carl E. Balita Review Center for joining the Oct-Nov 2026 National Aptitude Test for Teacher Education (NANTE). Accepted in Quezon City by Dr. Roy Lim Valesco and Mr. Eric Villanueva, CPA.
+              </p>
+              <a href="https://www.facebook.com/share/p/19xZLRPqgp/" target="_blank" rel="noopener noreferrer" class="mt-auto pt-5 text-xs font-bold uppercase tracking-wider text-marine-800 hover:text-gold-600 inline-flex items-center gap-1 transition-colors">
+                Read on Facebook &nearr;
+              </a>
+            </div>
+          </article>
+
+          <!-- News 3 -->
+          <article class="group bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex flex-col">
+            <button type="button" onclick="openLightbox('assets/news-alumni-officers.jpg', 'ZSCMST Alumni Association Officers for 2026-2028')" class="relative block w-full aspect-[4/3] bg-marine-950 border-b border-slate-200 overflow-hidden cursor-zoom-in">
+              <img
+                src="assets/news-alumni-officers.jpg"
+                alt=""
+                aria-hidden="true"
+                onerror="this.style.display='none'"
+                class="absolute inset-0 w-full h-full object-cover scale-110 blur-lg brightness-90 pointer-events-none"
+              />
+              <img
+                src="assets/news-alumni-officers.jpg"
+                alt="Re-elected ZSCMST Alumni Association President Atty. Jovian P. Diesto and officers for 2026-2028"
+                onerror="this.style.display='none'"
+                class="absolute inset-0 z-10 w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </button>
+            <div class="p-6 flex flex-col flex-1">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2 py-0.5 bg-marine-100 text-marine-900 border border-marine-600/20 text-[10px] font-bold uppercase tracking-wider">
+                  Alumni &amp; Events
+                </span>
+                <span class="text-[11px] font-medium text-slate-500">Dec 12, 2026</span>
+              </div>
+              <h3 class="font-academic font-bold text-base text-marine-900 leading-snug group-hover:text-marine-700 transition-colors">
+                ZSCMST Alumni Association Officers Take Oath for 2026-2028
+              </h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Re-elected President Atty. Jovian P. Diesto and newly elected officers took their oath during the 67th Alumni Homecoming with College President Dr. Roy Valesco, backing ZSCMST's bid for University status.
+              </p>
+              <a href="https://www.facebook.com/share/p/151cCQd3Wpq/" target="_blank" rel="noopener noreferrer" class="mt-auto pt-5 text-xs font-bold uppercase tracking-wider text-marine-800 hover:text-gold-600 inline-flex items-center gap-1 transition-colors">
+                Read on Facebook &nearr;
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Vision, Mission & Core Values (Deep Navy Anchor Band) -->
+    <!-- TODO: Add official school motto here once confirmed by the group -->
+    <section id="mv-section" class="relative bg-marine-900 text-white py-14 lg:py-16 overflow-hidden">
+      <img
+        src="assets/campus.jpg"
+        alt=""
+        onerror="this.style.display='none'"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-[0.09] mix-blend-luminosity pointer-events-none"
+      />
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14">
+          <div class="border-t-2 border-gold-500 pt-6">
+            <h2 class="font-academic font-bold text-2xl sm:text-3xl text-white mb-3.5">Vision</h2>
+            <p class="text-sm sm:text-base text-marine-100 leading-relaxed">
+              The nation’s leading institution in marine sciences and technology, fostering innovation and shaping future leaders in ASEAN and beyond.
+            </p>
+          </div>
+          <div class="border-t-2 border-gold-500 pt-6">
+            <h2 class="font-academic font-bold text-2xl sm:text-3xl text-white mb-3.5">Mission</h2>
+            <p class="text-sm sm:text-base text-marine-100 leading-relaxed">
+              To produce globally competitive professionals in fisheries, marine sciences, maritime education, and other disciplines imbued with knowledge, skills, attitude, and values as future leaders that will foster the blue economy, and dedicated to community development and nation building through transformative education, research, and innovation.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-12 pt-10 border-t border-white/15">
+          <h2 class="font-academic font-bold text-xl sm:text-2xl text-white mb-7">Core Values</h2>
+          <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-7 lg:gap-0 lg:divide-x divide-white/15">
+            <li class="lg:pr-6">
+              <span class="block font-academic font-bold text-lg text-gold-500 mb-1">01</span>
+              <p class="text-xs font-bold uppercase tracking-widest text-white">Integrity</p>
+              <p class="text-xs sm:text-sm text-marine-100/85 leading-relaxed mt-2">The Anchor of Trust and Ethical Stewardship.</p>
+            </li>
+            <li class="lg:px-6">
+              <span class="block font-academic font-bold text-lg text-gold-500 mb-1">02</span>
+              <p class="text-xs font-bold uppercase tracking-widest text-white">Equity</p>
+              <p class="text-xs sm:text-sm text-marine-100/85 leading-relaxed mt-2">The Compass of Inclusion and Social Justice.</p>
+            </li>
+            <li class="lg:px-6">
+              <span class="block font-academic font-bold text-lg text-gold-500 mb-1">03</span>
+              <p class="text-xs font-bold uppercase tracking-widest text-white">Zeal</p>
+              <p class="text-xs sm:text-sm text-marine-100/85 leading-relaxed mt-2">The Wind That Propels Passion and Purpose.</p>
+            </li>
+            <li class="lg:px-6">
+              <span class="block font-academic font-bold text-lg text-gold-500 mb-1">04</span>
+              <p class="text-xs font-bold uppercase tracking-widest text-white">Excellence</p>
+              <p class="text-xs sm:text-sm text-marine-100/85 leading-relaxed mt-2">The North Star of Quality and Continuous Improvement.</p>
+            </li>
+            <li class="lg:pl-6">
+              <span class="block font-academic font-bold text-lg text-gold-500 mb-1">05</span>
+              <p class="text-xs font-bold uppercase tracking-widest text-white">Resilience</p>
+              <p class="text-xs sm:text-sm text-marine-100/85 leading-relaxed mt-2">The Spirit of Adaptability and Endurance.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Message from the President -->
+    <section id="president-message" class="bg-white py-14 lg:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+          <div class="lg:col-span-4 bg-marine-900 text-white border-t-4 border-gold-500 p-7 sm:p-8 shadow-xl">
+            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-marine-800 border-2 border-gold-500 ring-2 ring-gold-500/35 ring-offset-4 ring-offset-marine-900 overflow-hidden mx-auto">
+              <!-- Remove the inline style below once president.jpeg is cropped into a square headshot -->
+              <img
+                src="assets/president.jpeg"
+                alt="College President Roy L. Valesco, Ph.D."
+                onerror="this.style.display='none'"
+                style="object-position: 48% 28%; transform-origin: 48% 30%; transform: scale(1.9);"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <div class="text-center mt-6">
+              <p class="font-academic font-bold text-lg text-white">ROY L. VALESCO, Ph.D.</p>
+              <p class="text-xs font-bold uppercase tracking-widest text-gold-500 mt-1">College President</p>
+              <p class="text-xs text-marine-100/80 mt-1.5 leading-relaxed">
+                Zamboanga State College of Marine Sciences and Technology
+              </p>
+            </div>
+
+            <blockquote class="mt-6 pt-6 border-t border-white/15 text-sm italic text-slate-200 leading-relaxed text-center">
+              “Together, let us continue building a future anchored on excellence, innovation, and service.”
+            </blockquote>
+          </div>
+
+          <div class="lg:col-span-8 lg:pt-2">
+            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-marine-600">
+              Office of the College President
+            </p>
+            <h2 class="font-academic font-bold text-2xl sm:text-3xl text-marine-900 mt-1">
+              Message from the President
+            </h2>
+            <div class="w-12 h-1 bg-gold-500 mt-3 mb-6"></div>
+
+            <div class="space-y-4 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+              <p class="font-semibold text-marine-900">
+                Warm greetings and welcome to the Zamboanga State College of Marine Sciences and Technology (ZSCMST)!
+              </p>
+              <p>
+                Since opening its doors in 1956, ZSCMST has remained committed to providing quality education and producing competent graduates who contribute to the development of the fisheries, maritime, marine sciences, education, hospitality, tourism, and public service. What began as a fisheries school has grown into a respected state college recognized for its academic and service excellence.
+              </p>
+              <p>
+                Throughout the years, the College has continuously expanded its academic programs, strengthened its research and extension initiatives, and established partnerships that respond to the changing needs of society. Today, ZSCMST is recognized as a Center of Excellence in Fisheries and continues to uphold high standards in higher education.
+              </p>
+              <p>
+                As you explore our website, I invite you to learn more about our academic programs, research initiatives, student services, and the many opportunities that await you at ZSCMST. Whether you are a prospective student, a parent, an alumnus, a partner institution, or a visitor, we are pleased to welcome you to our growing academic community.
+              </p>
+              <p>
+                Together, let us continue building a future anchored on excellence, innovation, and service.
+              </p>
+              <p class="font-semibold text-marine-900 pt-1">
+                Once again, welcome to ZSCMST!
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Quality Policy -->
+    <section id="quality-policy" class="bg-marine-50/70 border-t border-slate-200 py-12 lg:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white border border-slate-200 border-l-4 border-l-gold-500 shadow-md p-7 sm:p-9">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+            <div class="max-w-3xl">
+              <h2 class="font-academic font-bold text-xl sm:text-2xl text-marine-900 mb-2.5">
+                Quality Policy Statement
+              </h2>
+              <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                The Zamboanga State College of Marine Sciences and Technology (ZSCMST) is committed to excellence in tertiary and graduate education by aligning its programs and services with its mandate and strategic direction. We set and pursue measurable quality objectives, comply with applicable statutory and regulatory requirements, and continually improve our Quality Management System to ensure relevance, effectiveness, and global competitiveness.
+              </p>
+            </div>
+            <div class="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
+              <a href="admission.html" class="px-6 py-3 bg-marine-900 hover:bg-marine-800 text-white text-xs font-bold uppercase tracking-wider text-center shadow-sm transition-colors">
+                Explore Admissions &rarr;
+              </a>
+              <a href="careers.html" class="px-6 py-3 bg-gold-500 hover:bg-gold-600 text-marine-950 text-xs font-bold uppercase tracking-wider text-center shadow-sm transition-colors">
+                View Open Careers
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-[60] bg-marine-950/90 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="max-w-5xl w-full bg-marine-900 border border-gold-500/70 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between gap-4 px-5 py-3 bg-marine-950 border-b border-white/15">
+        <p id="lightboxCaption" class="text-xs sm:text-sm font-medium text-white truncate">Poster Preview</p>
+        <button type="button" onclick="closeLightbox()" aria-label="Close preview" class="text-slate-300 hover:text-gold-500 text-2xl leading-none px-1 shrink-0">
+          &times;
+        </button>
+      </div>
+      <div class="bg-marine-950 flex items-center justify-center p-2 sm:p-4 max-h-[82vh]">
+        <img id="lightboxImg" src="" alt="" class="max-h-[76vh] w-auto max-w-full object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer (matched to index.html) -->
+  <footer class="bg-marine-950 text-slate-300 border-t-4 border-gold-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h4 class="font-academic font-bold text-white text-base">
+            Zamboanga State College of Marine Sciences and Technology
+          </h4>
+          <p class="text-xs text-gold-500 uppercase tracking-wider mt-1">
+            Office of the Vice President for Research, Innovation and Extension
+          </p>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+            Fort Pilar, Zamboanga City, Philippines 7000
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gold-500 mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://zscmst.edu.ph/" class="hover:text-white transition-colors">ZSCMST Main Home</a></li>
+            <li><a href="index.html#mission-vision" class="hover:text-white transition-colors">RIE Mission &amp; Vision</a></li>
+            <li><a href="index.html#offices-section" class="hover:text-white transition-colors">RIE Offices &amp; Centers</a></li>
+            <li><a href="index.html#funded-research-ledger" class="hover:text-white transition-colors">Research Projects</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gold-500 mb-3">Official Portals</h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="https://research.zscmst.edu.ph/currents/index.php/currents/index" target="_blank" rel="noopener noreferrer" class="hover:text-white">
+                Currents Research Journal &nearr;
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/ZSCMSTPICO" target="_blank" rel="noopener noreferrer" class="hover:text-white">
+                ZSCMST Facebook Page &nearr;
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/10 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p>&copy; 2026 Zamboanga State College of Marine Sciences and Technology. All Rights Reserved.</p>
+        <p>Transparency Seal &bull; Freedom of Information</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileMenuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    function closeMobileMenu() {
+      mobileMenu.classList.add("hidden");
+    }
+
+    // Alumni poster switcher
+    const alumniPosters = [
+      {
+        src: "assets/alumni-1.jpeg",
+        label: "Poster 1 of 2 · Click to view full size",
+        caption: "October 2026 Fisheries Professionals Licensure Examination, Poster 1 (Top 8: Aljaver A. Jammang)"
+      },
+      {
+        src: "assets/alumni-2.jpeg",
+        label: "Poster 2 of 2 · Click to view full size",
+        caption: "October 2026 Fisheries Professionals Licensure Examination, Poster 2"
+      }
+    ];
+    let currentAlumniPoster = 0;
+
+    function selectAlumniPoster(index) {
+      currentAlumniPoster = index;
+      const poster = alumniPosters[index];
+      const img = document.getElementById("alumniPosterImg");
+      img.style.display = "block";
+      img.src = poster.src;
+      img.alt = poster.caption;
+      document.getElementById("alumniPosterLabel").textContent = poster.label;
+
+      document.querySelectorAll("[data-poster-btn]").forEach(btn => {
+        const active = Number(btn.dataset.posterBtn) === index;
+        btn.className = active
+          ? "px-4 py-2 text-xs font-bold uppercase tracking-wider bg-gold-500 text-marine-950 shadow-sm transition-colors"
+          : "px-4 py-2 text-xs font-bold uppercase tracking-wider bg-white/10 text-slate-200 hover:bg-white/20 border border-white/25 transition-colors";
+      });
+      resetAutoSlide();
+    }
+
+    function openCurrentAlumniLightbox() {
+      const poster = alumniPosters[currentAlumniPoster];
+      openLightbox(poster.src, poster.caption);
+    }
+
+    // Lightbox modal
+    const lightboxModal = document.getElementById("lightboxModal");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    let lightboxOpen = false;
+
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxImg.alt = caption;
+      lightboxCaption.textContent = caption;
+      lightboxModal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      lightboxOpen = true;
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+      lightboxImg.src = "";
+      lightboxOpen = false;
+    }
+
+    lightboxModal.addEventListener("click", (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightboxOpen) closeLightbox();
+    });
+
+    // Hero carousel
+    const slides = document.querySelectorAll(".slide-item");
+    const heroTabs = document.querySelectorAll(".hero-tab");
+    const heroSection = document.getElementById("heroCarousel");
+    let currentSlide = 0;
+    let isPaused = false;
+    let slideTimer = null;
+
+    function showSlide(index, reset) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === currentSlide));
+      heroTabs.forEach((tab, i) => {
+        const active = i === currentSlide;
+        tab.className = active
+          ? "hero-tab px-5 py-3.5 text-xs font-bold uppercase tracking-wider bg-marine-900/80 text-gold-500 border-b-2 border-gold-500 transition-colors"
+          : "hero-tab px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-slate-300 border-b-2 border-transparent hover:text-white hover:bg-white/5 transition-colors";
+      });
+      if (reset) resetAutoSlide();
+    }
+
+    function startAutoSlide() {
+      slideTimer = setInterval(() => {
+        if (!isPaused && !lightboxOpen) showSlide(currentSlide + 1, false);
+      }, 6500);
+    }
+
+    function resetAutoSlide() {
+      clearInterval(slideTimer);
+      startAutoSlide();
+    }
+
+    heroTabs.forEach((tab, i) => tab.addEventListener("click", () => showSlide(i, true)));
+    document.getElementById("prevSlide").addEventListener("click", () => showSlide(currentSlide - 1, true));
+    document.getElementById("nextSlide").addEventListener("click", () => showSlide(currentSlide + 1, true));
+    heroSection.addEventListener("mouseenter", () => { isPaused = true; });
+    heroSection.addEventListener("mouseleave", () => { isPaused = false; });
+
+    startAutoSlide();
+  </script>
 </body>
 </html>
