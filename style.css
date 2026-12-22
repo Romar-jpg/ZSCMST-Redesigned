@@ -45,3 +45,240 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #00509D;
     }
+
+    /* Shared header component - edit this section to change the header design. */
+    .unified-header {
+      width: 100%;
+      min-height: 100px;
+      box-sizing: border-box;
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1000;
+      background: #002b5b;
+      color: #fff;
+      border-bottom: 4px solid #f4b400;
+      box-shadow: 0 6px 18px rgba(0, 27, 58, 0.28);
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    .unified-header__inner {
+      width: 100%;
+      box-sizing: border-box;
+      max-width: 1536px;
+      height: 96px !important;
+      min-height: 96px;
+      flex: 0 0 96px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .unified-header__brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      color: #fff;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .unified-header__logo {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .unified-header__name {
+      display: block;
+      max-width: 320px;
+      font-family: Merriweather, Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      transition: color 0.2s ease;
+    }
+
+    .unified-header__brand:hover .unified-header__name,
+    .unified-header__brand:focus-visible .unified-header__name {
+      color: #f4b400;
+    }
+
+    .unified-header__tagline {
+      display: block;
+      margin-top: 2px;
+      color: #e0f4fc;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .unified-header__nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 1;
+      gap: 6px;
+    }
+
+    .unified-header__link {
+      padding: 10px 14px;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.07em;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .unified-header__link:hover,
+    .unified-header__link:focus-visible {
+      color: #fff;
+      background: rgba(0, 80, 157, 0.7);
+      outline: none;
+    }
+
+    .unified-header__link.is-active {
+      color: #fff;
+      background: #00509d;
+      border-bottom: 2px solid #f4b400;
+    }
+
+    .unified-header__portal {
+      margin-left: 8px;
+      padding: 10px 16px;
+      background: #f4b400;
+      color: #001b3a;
+      border-radius: 4px;
+    }
+
+    .unified-header__portal:hover,
+    .unified-header__portal:focus-visible {
+      background: #d99b00;
+      color: #001b3a;
+    }
+
+    .unified-header__toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .unified-header__toggle:hover,
+    .unified-header__toggle:focus-visible {
+      background: #00509d;
+      outline: none;
+    }
+
+    .unified-header__toggle svg {
+      display: block;
+      width: 24px;
+      height: 24px;
+    }
+
+    .unified-header__mobile {
+      display: none;
+      padding: 16px;
+      background: #001b3a;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .unified-header__mobile.is-open {
+      display: block;
+    }
+
+    .unified-header__mobile .unified-header__link {
+      display: block;
+      padding: 10px 12px;
+    }
+
+    .unified-header__mobile .unified-header__link.is-active {
+      color: #f4b400;
+      background: #002b5b;
+      border-bottom: 0;
+    }
+
+    body.unified-header-active {
+      padding-top: 100px;
+    }
+
+    body.unified-header-active main#top {
+      padding-top: 0 !important;
+    }
+
+    @media (max-width: 1279px) {
+      .unified-header__inner {
+        padding: 0 24px;
+      }
+
+      .unified-header__nav {
+        display: none;
+      }
+
+      .unified-header__toggle {
+        display: block;
+      }
+    }
+
+    @media (min-width: 1280px) and (max-width: 1535px) {
+      .unified-header__nav {
+        gap: 2px;
+      }
+
+      .unified-header__link {
+        padding-right: 8px;
+        padding-left: 8px;
+        font-size: 11px;
+      }
+
+      .unified-header__portal {
+        margin-left: 4px;
+        padding-right: 12px;
+        padding-left: 12px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .unified-header__inner {
+        height: 96px !important;
+        min-height: 96px;
+        flex-basis: 96px;
+        padding: 0 16px;
+      }
+
+      .unified-header__logo {
+        width: 56px;
+        height: 56px;
+      }
+
+      .unified-header__name {
+        max-width: 270px;
+        font-size: 14px;
+      }
+
+      .unified-header__tagline {
+        font-size: 9px;
+      }
+
+      .unified-header__mobile .unified-header__portal {
+        margin: 8px 0 0;
+        text-align: center;
+      }
+
+      body.unified-header-active {
+        padding-top: 100px;
+      }
+    }
