@@ -25,7 +25,9 @@ This repository contains the frontend redesign prototype for the main website of
 
 ```text
 ├── assets/          # Local images and banner assets
-├── index.html       # Main semantic HTML layout and Tailwind utility classes
+├── research.html    # Research semantic HTML layout and Tailwind utility classes
+├── shared-header.js # Shared navigation component loaded on every page
+├── shared-header.css # Shared header layout and responsive styles
 ├── style.css        # Custom CSS rules, font pairings, and header transitions
 ├── script.js        # Smart-hiding header, project status filter, and modal carousel logic
 └── README.md        # Project documentation and academic disclaimer
@@ -35,6 +37,6 @@ This repository contains the frontend redesign prototype for the main website of
 
 ## Notes for Groupmates
 
-1. **Running Locally:** Open `index.html` using the **Live Server** extension in VS Code (`127.0.0.1:5500`) so relative paths in `assets/` load properly.
-2. **External Dependencies:** Styling uses the **Tailwind CSS CDN** and icons use **Lucide Icons** (`lucide.createIcons()`), both loaded in `index.html`—an internet connection is required when previewing locally.
+1. **Running Locally:** Open `hometab.html` using the **Live Server** extension in VS Code (`127.0.0.1:5500`) so relative paths in `assets/` load properly.
+2. **External Dependencies:** Styling uses the **Tailwind CSS CDN** and icons use **Lucide Icons** (`lucide.createIcons()`), both loaded in `research.html`—an internet connection is required when previewing locally.
 3. **Editing Modals & Carousels:** News articles and event photo arrays are stored inside `articleDatabase` in `script.js`.
