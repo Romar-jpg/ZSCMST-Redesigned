@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Career Opportunities | Zamboanga State College of Marine Sciences and Technology</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 
   <!-- Fonts matched to hometab.html and research.html -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,7 +12,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="shared-header.js" defer></script>
   <script>
     tailwind.config = {
       theme: {
@@ -452,14 +451,6 @@
   </footer>
 
   <script>
-    // Mobile menu
-    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-    const mobileMenu = document.getElementById("mobile-menu");
-    mobileMenuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
-    function closeMobileMenu() {
-      mobileMenu.classList.add("hidden");
-    }
-
     // Official links & verbatim requirements from the ZSCMST flyers and Facebook posts
     const FACULTY_FORM = "https://forms.gle/woLYdqAzpmSuou926";
     const NON_TEACHING_FORM = "https://forms.gle/6z2xfEDgH9b86onW6";
@@ -798,5 +789,6 @@
     // Initial render
     renderJobs();
   </script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

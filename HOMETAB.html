@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home | Zamboanga State College of Marine Sciences and Technology</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 
   <!-- Fonts matched to research.html -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,7 +12,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="shared-header.js" defer></script>
   <script>
     tailwind.config = {
       theme: {
@@ -742,14 +741,6 @@
   </footer>
 
   <script>
-    // Mobile menu
-    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-    const mobileMenu = document.getElementById("mobile-menu");
-    mobileMenuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
-    function closeMobileMenu() {
-      mobileMenu.classList.add("hidden");
-    }
-
     // Alumni poster switcher
     const alumniPosters = [
       {
@@ -856,5 +847,6 @@
 
     startAutoSlide();
   </script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
