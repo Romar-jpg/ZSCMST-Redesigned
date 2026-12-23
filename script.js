@@ -6,10 +6,10 @@
   const activePage =
     currentPage === "academics_cme.html" || currentPage === "college_viewer.html"
       ? "academics_main.html"
-      : currentPage || "hometab.html";
+      : currentPage || "index.html";
 
   const links = [
-    ["Home", "hometab.html"],
+    ["Home", "index.html"],
     ["History", "history.html"],
     ["Admission", "admission.html"],
     ["Academics", "academics_main.html"],
@@ -40,7 +40,7 @@
   header.id = "main-header";
   header.innerHTML = `
     <div class="unified-header__inner">
-      <a href="hometab.html" class="unified-header__brand" aria-label="ZSCMST Home">
+      <a href="index.html" class="unified-header__brand" aria-label="ZSCMST Home">
         <img src="https://zscmst.edu.ph/wp-content/uploads/2026/01/logo-1.png" alt="ZSCMST Official Seal" class="unified-header__logo">
         <span>
           <span class="unified-header__name">Zamboanga State College of Marine Sciences and Technology</span>

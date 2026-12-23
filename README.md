@@ -35,7 +35,7 @@ This repository contains the frontend redesign prototype for the main website of
 
 ## Notes for Groupmates
 
-1. **Running Locally:** Open `hometab.html` using the **Live Server** extension in VS Code (`127.0.0.1:5500`) so relative paths in `assets/` load properly.
+1. **Running Locally:** Open `index.html` using the **Live Server** extension in VS Code (`127.0.0.1:5500`) so relative paths in `assets/` load properly.
 2. **External Dependencies:** Styling uses the **Tailwind CSS CDN** and icons use **Lucide Icons** (`lucide.createIcons()`), both loaded in `research.html`—an internet connection is required when previewing locally.
 3. **Editing Modals & Carousels:** News articles and event photo arrays are stored inside `articleDatabase` in `script.js`.
 4. **Editing the Header:** Change only the shared header section in `style.css` to update the header design across every page. The shared component is loaded through `script.js`; individual HTML files do not need separate header edits.
