@@ -400,52 +400,117 @@
     </div>
   </div>
 
-  <!-- Footer (matched to hometab.html and research.html) -->
-  <footer class="bg-marine-950 text-slate-300 border-t-4 border-gold-500">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div>
-          <h4 class="font-academic font-bold text-white text-base">
-            Zamboanga State College of Marine Sciences and Technology
-          </h4>
-          <p class="text-xs text-gold-500 uppercase tracking-wider mt-1">
-            Office of the Vice President for Research, Innovation and Extension
+<footer class="zscmst-footer" aria-label="Site Footer">
+    <div class="zscmst-footer-inner">
+      <div class="zscmst-footer-grid">
+
+        <!-- Column 1: University Identity & Address -->
+        <div class="zscmst-footer-brand">
+          <div class="zscmst-footer-brand-head">
+            <img
+              src="assets/zscmst_logo.jpg"
+              onerror="this.onerror=null;this.src='https://zscmst.edu.ph/wp-content/uploads/2026/01/logo-1.png';"
+              alt="ZSCMST Official Seal"
+              class="zscmst-footer-seal"
+            />
+            <div>
+              <h4 class="zscmst-footer-org">
+                Zamboanga State College of Marine Sciences and Technology
+              </h4>
+              <p class="zscmst-footer-tagline">
+                Center of Excellence in Fisheries
+              </p>
+            </div>
+          </div>
+          <p class="zscmst-footer-address">
+            Fort Pilar, Zamboanga City, Philippines 7000<br />
+            Western Mindanao &bull; Established 1956
           </p>
-          <p class="text-sm text-slate-400 mt-3 leading-relaxed">
-            Fort Pilar, Zamboanga City, Philippines 7000
-          </p>
+          <a href="hometab.html#quality-policy" class="zscmst-footer-policy-link">
+            View Quality Policy Statement &rarr;
+          </a>
         </div>
 
+        <!-- Column 2: Main Site Navigation -->
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-widest text-gold-500 mb-3">Quick Links</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="https://zscmst.edu.ph/" class="hover:text-white transition-colors">ZSCMST Main Home</a></li>
-            <li><a href="research.html#mission-vision" class="hover:text-white transition-colors">RIE Mission &amp; Vision</a></li>
-            <li><a href="research.html#offices-section" class="hover:text-white transition-colors">RIE Offices &amp; Centers</a></li>
-            <li><a href="research.html#funded-research-ledger" class="hover:text-white transition-colors">Research Projects</a></li>
+          <h4 class="zscmst-footer-heading">Explore ZSCMST</h4>
+          <ul class="zscmst-footer-list zscmst-footer-list-two-col">
+            <li><a href="hometab.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="admission.html">Admission</a></li>
+            <li><a href="academics_main.html">Academics</a></li>
+            <li><a href="careers.html">Career Opportunities</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="procurement.html">Procurement</a></li>
           </ul>
         </div>
 
+        <!-- Column 3: Online Portals -->
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-widest text-gold-500 mb-3">Official Portals</h4>
-          <ul class="space-y-2 text-sm">
+          <h4 class="zscmst-footer-heading">Online Portals</h4>
+          <ul class="zscmst-footer-list">
             <li>
-              <a href="https://research.zscmst.edu.ph/currents/index.php/currents/index" target="_blank" rel="noopener noreferrer" class="hover:text-white">
-                Currents Research Journal &nearr;
+              <a href="https://admission.zsmis.ph/" target="_blank" rel="noopener noreferrer">
+                Online Admission Portal &#8599;
               </a>
             </li>
             <li>
-              <a href="https://www.facebook.com/ZSCMSTPICO" target="_blank" rel="noopener noreferrer" class="hover:text-white">
-                ZSCMST PICO Facebook Page &nearr;
+              <a href="https://student.zsmis.ph/student-access">
+                Student Portal (ZSMIS) &#8599;
+              </a>
+            </li>
+            <li>
+              <a href="https://research.zscmst.edu.ph/currents/index.php/currents/index" target="_blank" rel="noopener noreferrer">
+                Currents Research Journal &#8599;
+              </a>
+            </li>
+            <li>
+              <a href="https://zscmst.edu.ph/" target="_blank" rel="noopener noreferrer">
+                Official ZSCMST Portal &#8599;
               </a>
             </li>
           </ul>
         </div>
+
+        <!-- Column 4: Social Channels & Governance Badges -->
+        <div>
+          <h4 class="zscmst-footer-heading">Connect &amp; Compliance</h4>
+          <ul class="zscmst-footer-list">
+            <li>
+              <a href="https://www.facebook.com/ZSCMSTPICO" target="_blank" rel="noopener noreferrer">
+                ZSCMST Official (PICO) &#8599;
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/zscmst.admissionoffice" target="_blank" rel="noopener noreferrer">
+                ZSCMST Admission Office &#8599;
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 5: Governance & Accreditation Seals (Stacked on the right) -->
+        <div class="zscmst-footer-badges" aria-label="Government Transparency and Ranking Seals">
+          <span class="zscmst-footer-badge">
+            <img src="assets/footer/transparency_seal.png" alt="Philippine Transparency Seal" />
+          </span>
+          <span class="zscmst-footer-badge">
+            <img src="assets/freedom_of_info.png" alt="Freedom Of Information">
+          </span>
+          <span class="zscmst-footer-badge">
+            <img src="assets/footer/citizens_charter.png" alt="Citizen's Charter"> 
+          </span>
+          <span class="zscmst-footer-badge">
+            <img src="assets/footer/wuri.png" alt="wuri-ranked"> 
+          </span>
+        </div>  
+
       </div>
 
-      <div class="mt-10 pt-6 border-t border-white/10 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <!-- Bottom Legal / Copyright Bar -->
+      <div class="zscmst-footer-bottom">
         <p>&copy; 2026 Zamboanga State College of Marine Sciences and Technology. All Rights Reserved.</p>
-        <p>Transparency Seal &bull; Freedom of Information</p>
+        <p>Republic of the Philippines &bull; Fort Pilar, Zamboanga City</p>
       </div>
     </div>
   </footer>
